@@ -1,0 +1,31 @@
+{
+  "model_version": "1.0.0",
+  "model_type": "RandomForestRegressor",
+  "target": "weight_kg",
+  "horizon_days": 30,
+  "features": [
+    "age_days",
+    "sex",
+    "weight_kg",
+    "previous_weight_kg",
+    "weight_change_kg",
+    "days_since_previous"
+  ],
+  "training_population": "Describe cohort, country, inclusion criteria and age range.",
+  "evaluation": {
+    "test_mae_kg": null,
+    "test_rmse_kg": null,
+    "baseline_test_mae_kg": null,
+    "baseline_test_rmse_kg": null,
+    "validation_mae_kg": null,
+    "validation_rmse_kg": null,
+    "baseline_validation_mae_kg": null,
+    "baseline_validation_rmse_kg": null,
+    "split_method": "grouped by child_id; keep children exclusive to one split",
+    "test_children": null,
+    "validation_population": "Describe validation cohort"
+  },
+  "trained_at": "YYYY-MM-DD",
+  "data_version": "dataset release/version",
+  "notes": "Experimental 30-day weight estimate. Not a malnutrition diagnosis."
+}

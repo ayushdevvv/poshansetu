@@ -1,0 +1,40 @@
+{
+  "model_version": "external_open-30d-v1",
+  "data_kind": "external_open",
+  "selected_model": "random_forest",
+  "features": [
+    "age_days",
+    "latest_weight_kg",
+    "previous_weight_kg",
+    "days_between",
+    "recent_weight_change_kg"
+  ],
+  "sex_policy": "omitted by default; consistent deployment coding not established",
+  "forecast_days": 30,
+  "target_window_days": [
+    23,
+    37
+  ],
+  "seed": 42,
+  "sklearn_version": "1.8.0",
+  "clinical_use": false,
+  "decision_rule": "RF must beat baseline on both MAE and RMSE on validation and final test; no test tuning",
+  "deployment_status": "requires_independent_validation_and_approval",
+  "model_type": "random_forest",
+  "target": "weight_kg",
+  "horizon_days": 30,
+  "training_population": "CONTENT Peru and SMOCC Netherlands; demonstration only",
+  "evaluation": {
+    "test_mae_kg": 0.20566433593108902,
+    "baseline_test_mae_kg": 0.5033571428571428,
+    "test_rmse_kg": 0.2562191774922165,
+    "baseline_test_rmse_kg": 0.6021454696887345,
+    "validation_mae_kg": 0.2339913310851685,
+    "baseline_validation_mae_kg": 0.5032530120481927,
+    "validation_rmse_kg": 0.2922307506879427,
+    "baseline_validation_rmse_kg": 0.6022290522096233,
+    "split_method": "child-level 70/15/15",
+    "test_children": 41
+  },
+  "demo_only": true
+}

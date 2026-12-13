@@ -1,0 +1,61 @@
+# PoshanSetu
+
+A decision-support workspace for nutrition data quality, child growth monitoring and follow-up operations.
+
+## Workspaces
+
+- **District Administrator:** district overview, Data Trust Lab, pseudonymous growth register, actions and referral management, schematic 3D district twin, operational what-if simulation, CSV data imports and growth-model readiness.
+- **Anganwadi Worker:** assigned centre, daily follow-ups, pseudonymous child register, measurement entry and referral updates.
+
+## Run locally
+
+See `docs/DEPLOYMENT.md` for complete Windows instructions.
+
+- API: Python 3.12+, FastAPI, SQLAlchemy and PostgreSQL/SQLite for local development.
+- Web: React 19, TypeScript, Vite and Three.js.
+- Simulation: SimPy with 8 scenarios, 3 demand levels and repeatable seeds.
+
+For local synthetic demo accounts only, set `DEMO_MODE=true` in `api/.env` and `VITE_DEMO_MODE=true` in `frontend/.env.local`.
+
+Local demo credentials:
+
+- District administrator: `admin@poshansetu.demo` / `ChangeMeAdmin2026!`
+- Anganwadi worker: `worker@poshansetu.demo` / `ChangeMeWorker2026!`
+
+Do not expose these demo credentials on a public deployment. Production starts with `DEMO_MODE=false`, no prefilled login credentials and a first admin created from Render's `BOOTSTRAP_ADMIN_EMAIL` / `BOOTSTRAP_ADMIN_PASSWORD` values.
+
+## Model handoff
+
+Place the reviewed `random_forest_30d.joblib` and its `model_metadata.json` in `models/child_growth/artifacts/`. The application validates horizon, target, feature names and evaluation metadata before enabling forecasts. See `docs/ML_MODEL_HANDOFF.md`. No forecast is fabricated while the model is absent or invalid.
+
+## Deployment
+
+- Vercel project root: `frontend`.
+- Render Blueprint: `render.yaml`.
+- Render Postgres, API and a 15-minute scheduled escalation job are defined in the Blueprint.
+
+Follow `docs/DEPLOYMENT.md` before deploying.
+
+## Data and safety boundaries
+
+- Demo child and centre records are fictional and visibly labelled.
+- District CSV imports retain their source name and URL.
+- Child measurements must use authorised pseudonymous records; direct identifiers are blocked from CSV imports.
+- The Data Confidence Score is provisional and is not a probability of correctness or a staff-performance rating.
+- The 30-day growth estimate remains experimental and is not a malnutrition diagnosis or automatic alert.
+- The 3D map uses schematic centre positions until verified geographic coordinates are supplied.
+- The What-if simulator is assumption-driven until calibrated with district operational observations.
+
+See `docs/DATA_AND_SAFETY.md` and `docs/ML_MODEL_HANDOFF.md`.
+
+## Guest exploration
+
+The public landing page opens either role without an account. Guest records are isolated, fictional browser fixtures, never read from the production database. Guest sessions persist within a browser tab; protected changes prompt sign-in and must be repeated after authentication. Scenario comparison uses a bounded public simulation route (five or fewer repeated runs per scenario); authenticated comparisons use the configured run count. Real records, imports and account administration require an assigned account. The public simulation throttle is per process and should be replaced with a shared limiter before a high-traffic launch.
+
+The UI uses the supplied BriefReady visual reference for spacious cards, rounded controls, typography and feedback, with PoshanSetu's own green palette.
+
+### Direct API connection (BriefReady pattern)
+Set `VITE_API_URL=https://poshansetu-api.onrender.com/api/v1` in Vercel (use your actual Render hostname). Set `ALLOWED_ORIGINS=https://your-vercel-project.vercel.app,http://localhost:5173,http://127.0.0.1:5173` in Render. Origins must not contain paths. Redeploy both services after changing environment variables. Bearer authentication uses no cross-site cookies.
+
+## Techfest demonstration update
+The supplied combined-cohort Random Forest is enabled for fictional records only, including both guest workspaces. Real records remain excluded. The artifact uses scikit-learn 1.8.0 and its original five feature names. Public guest estimates are generated from fixed fictional records, not user-supplied health data. The district library exposes the supplied historical observations; these are not independently verified. Guest changes still require sign-in. The synthetic experiment in `models/research/synthetic_experiment` compares direct and gain-based estimators using disjoint child splits; the validation-selected candidate did not beat direct RF on the synthetic test, so it was not promoted. No new real training data was supplied, and no improved real-world accuracy is claimed. Run `python models/research/synthetic_experiment/evaluate.py` to reproduce the experiment.

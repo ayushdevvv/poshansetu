@@ -1,0 +1,39 @@
+import { useEffect, useMemo, useState } from 'react'
+import { Activity, Bell, BookOpenCheck, ChartNoAxesCombined, ChevronDown, CircleHelp, ClipboardCheck, Database, FileInput, HeartPulse, LayoutDashboard, LogOut, Map, Menu, Settings, ShieldCheck, Sparkles, Users, X } from 'lucide-react'
+import { api,setToken } from './lib/api'
+import type { Action, Child, Overview, Referral, User } from './lib/types'
+import AdminOverview from './pages/AdminOverview'
+import WorkerWorkspace from './pages/WorkerWorkspace'
+import { ActionCentre, ChildDirectory, DataTrust, DistrictData, ImportData, ModelReadiness, SimulationPage, TwinPage, UserAccess } from './pages/AdminTools'
+import { useToast } from './components/Toast'
+import { PageLoading } from './components/Feedback'
+
+const adminNav=[
+ {id:'overview',label:'Overview',icon:LayoutDashboard,group:'WORKSPACE'},
+ {id:'trust',label:'Data Trust Lab',icon:ShieldCheck,group:'INTELLIGENCE'},
+ {id:'children',label:'Growth register',icon:Users,group:'INTELLIGENCE'},
+ {id:'actions',label:'Actions & referrals',icon:ClipboardCheck,group:'OPERATIONS'},
+ {id:'twin',label:'District twin',icon:Map,group:'OPERATIONS'},
+ {id:'simulation',label:'What if lab',icon:ChartNoAxesCombined,group:'OPERATIONS'},
+ {id:'import',label:'Data imports',icon:FileInput,group:'DATA'},
+ {id:'model',label:'Growth estimates',icon:Activity,group:'DATA'},
+ {id:'district-data',label:'District data',icon:Database,group:'DATA'},
+ {id:'access',label:'People & access',icon:Users,group:'SETTINGS'},
+]
+export default function Workspace({user,onLogout,guest=false,onSignIn,onSwitch}:{user:User;onLogout:()=>void;guest?:boolean;onSignIn:()=>void;onSwitch:()=>void}){
+ const [page,setPage]=useState(user.role==='worker'?'worker':'overview'),[overview,setOverview]=useState<Overview|null>(null),[children,setChildren]=useState<Child[]>([]),[busy,setBusy]=useState(true),[failed,setFailed]=useState(false),[menuOpen,setMenuOpen]=useState(false),[actions,setActions]=useState<Action[]>([]),[referrals,setReferrals]=useState<Referral[]>([]);const {show}=useToast()
+ const isWorker=user.role==='worker'
+ const workspaceRole=user.role==='cdpo'?'CDPO':user.role==='district_officer'?'District Officer':user.role==='supervisor'?'Supervisor':user.role==='admin'?'District Administrator':'Anganwadi Worker'
+ async function refresh(){
+  if(isWorker){return}
+  try{setFailed(false);const [o,c,a,r]=await Promise.all([api<Overview>('/admin/overview'),api<Child[]>('/admin/children?limit=500'),api<Action[]>('/admin/actions'),api<Referral[]>('/admin/referrals')]);setOverview(o);setChildren(c);setActions(a);setReferrals(r)}catch(e:any){setFailed(true);show('Could not refresh the workspace',e.message,'error');throw e}
+ }
+ useEffect(()=>{let alive=true;setBusy(true);(async()=>{try{if(isWorker){setPage('worker')}else await refresh()}catch{}finally{if(alive)setBusy(false)}})();return()=>{alive=false}},[user.id])
+ const title=useMemo(()=>[...adminNav,{id:'worker',label:'My daily view'}].find(x=>x.id===page)?.label||'My daily view',[page])
+ const visibleNav=adminNav.filter(item=>{if(guest&&['access','import'].includes(item.id))return false;if(user.role!=='admin'&&(item.id==='import'||item.id==='access'))return false;if(user.role==='supervisor'&&item.id==='simulation')return false;return true})
+ const groups=visibleNav.reduce<Record<string,typeof adminNav>>((acc,item)=>{acc[item.group]=[...(acc[item.group]||[]),item];return acc}, {})
+ function navigate(id:string){setPage(id);setMenuOpen(false)}
+ if(busy)return <PageLoading label="Preparing your workspace"/>
+ if(failed&&!overview&&!isWorker)return <div className="page-loading"><strong>Could not open your workspace</strong><button className="button button-primary" onClick={()=>{setBusy(true);refresh().catch(()=>{}).finally(()=>setBusy(false))}}>Try again</button><button className="button button-secondary" onClick={onLogout}>Go back</button></div>
+ return <div className="app-shell"><aside className={`sidebar ${menuOpen?'open':''}`}><div className="brand"><span className="brand-mark"><HeartPulse size={20}/></span><span>poshansetu</span><button className="sidebar-close" onClick={()=>setMenuOpen(false)}><X size={18}/></button></div><div className="workspace-switch"><span className="workspace-avatar">{isWorker?'AW':'DA'}</span><span><strong>{isWorker?'Anganwadi workspace':user.role==='cdpo'?'Block workspace':'District workspace'}</strong><small>{isWorker?'Field team':user.role==='cdpo'?'Assigned block':user.role==='district_officer'?'Assigned district':'Administrator access'}</small></span><ChevronDown size={15}/></div><nav className="side-nav">{isWorker?<><div className="nav-label">MY WORKSPACE</div><button className={`nav-item ${page==='worker'?'selected':''}`} onClick={()=>navigate('worker')}><BookOpenCheck size={17}/>My daily view</button></>:Object.entries(groups).map(([group,items])=><div key={group}><div className="nav-label">{group}</div>{items.map(item=><button key={item.id} className={`nav-item ${page===item.id?'selected':''}`} onClick={()=>navigate(item.id)}><item.icon size={17}/>{item.label}{item.id==='actions'&&actions.length>0&&<span className="nav-count">{actions.length}</span>}</button>)}</div>)}</nav><div className="sidebar-bottom"><div className="privacy-mini"><ShieldCheck size={16}/><span><strong>Privacy by design</strong><small>Minimum necessary information</small></span></div><button className="nav-item" onClick={()=>show('Help and support','Contact your project administrator for account or data support.','info')}><CircleHelp size={17}/>Help & support</button><button className="nav-item" onClick={onLogout}><LogOut size={17}/>{guest?'Exit workspace':'Sign out'}</button></div></aside><div className="main-area"><header className="topbar"><button className="mobile-menu" onClick={()=>setMenuOpen(true)}><Menu size={20}/></button><div className="breadcrumb"><span>PoshanSetu</span><span>/</span><strong>{title}</strong></div><div className="topbar-actions"><span className="topbar-tag"><span className="pulse-dot"/>{guest?'Guest workspace':'Workspace active'}</span><button className="icon-button" title="Notifications" onClick={()=>navigate(isWorker?'worker':'actions')}><Bell size={18}/></button><div className="user-menu"><span className="user-avatar">{user.full_name?.split(' ').map(x=>x[0]).slice(0,2).join('')||'PS'}</span><span><strong>{user.full_name}</strong><small>{workspaceRole}</small></span><button className="icon-button" onClick={onLogout}><LogOut size={16}/></button></div></div></header><main className="main-content">{guest&&<div className="guest-banner"><div><strong>Explore freely</strong><p>Explore and edit fictional records freely. Changes stay in this session.</p></div><button className="button button-secondary" onClick={onSwitch}>Switch view</button><button className="button button-primary" onClick={onSignIn}>Sign in</button></div>}{isWorker?<WorkerWorkspace onReload={refresh}/>:<>{page==='overview'&&<AdminOverview data={overview} onNavigate={navigate}/ >}{page==='trust'&&<DataTrust centres={overview?.centres||[]} onRefresh={refresh} canRecalculate={user.role==='admin'||user.role==='supervisor'}/ >}{page==='children'&&<ChildDirectory children={children} onReload={refresh}/ >}{page==='actions'&&<ActionCentre actions={actions} referrals={referrals} onReload={refresh}/ >}{page==='twin'&&<TwinPage centres={overview?.centres||[]}/ >}{page==='simulation'&&<SimulationPage/>}{page==='import'&&<ImportData onImported={refresh}/ >}{page==='model'&&<ModelReadiness/>}{page==='district-data'&&<DistrictData/>}{page==='access'&&<UserAccess centres={overview?.centres||[]}/>}</>}</main><footer className="app-footer"><span>PoshanSetu · Decision support, not clinical diagnosis</span><span>Demo and imported records are labelled by source</span></footer></div>{menuOpen&&<button className="mobile-overlay" onClick={()=>setMenuOpen(false)} aria-label="Close menu"/>}</div>
+}

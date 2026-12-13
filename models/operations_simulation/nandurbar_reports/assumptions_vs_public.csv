@@ -1,0 +1,17 @@
+name,kind,low,base,high,status
+followup_visits_per_SUW_child_per_month,assumption,1.0,2.0,4.0,ASSUMPTION - not observed
+followup_visits_per_MUW_child_per_month,assumption,0.25,0.5,1.0,ASSUMPTION - not observed
+aww_availability_fraction_of_shift,assumption,0.4,0.25,0.15,ASSUMPTION - not observed
+travel_minutes_one_way_estimate,assumption,20.0,35.0,60.0,ASSUMPTION - not observed
+visit_minutes,assumption,30.0,40.0,50.0,ASSUMPTION - not observed
+referral_probability,assumption,0.15,0.25,0.35,ASSUMPTION - not observed
+facility_referral_slots_per_day_cluster,assumption,12.0,12.0,12.0,ASSUMPTION - not observed
+supervisor_acknowledgement_minutes,assumption,10.0,15.0,20.0,ASSUMPTION - not observed
+awcs_per_sector,derived_from_public,,26.9789,,DERIVED from public counts
+aww_in_position_ratio,derived_from_public,,0.975,,DERIVED from public counts
+supervisor_in_position_ratio,derived_from_public,,0.6737,,DERIVED from public counts
+suw_per_awc,derived_from_public,,4.5084,,DERIVED from public counts
+muw_per_awc,derived_from_public,,14.2091,,DERIVED from public counts
+sub_centres_per_sector,derived_from_public,,3.0842,,DERIVED from public counts
+referral_facilities_per_sector,derived_from_public,,0.8,,DERIVED from public counts
+underweight_share_of_weighed,derived_from_public,,0.3246,,DERIVED from public counts

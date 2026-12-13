@@ -1,0 +1,107 @@
+[
+  {
+    "dataset": "combined",
+    "test_children": 41,
+    "test_examples": 84,
+    "baseline": {
+      "n": 84,
+      "mae_kg": 0.5033571428571428,
+      "rmse_kg": 0.6021454696887345,
+      "bias_kg": -0.48152380952380963,
+      "overprediction_pct": 8.333333333333332,
+      "underprediction_pct": 91.66666666666666,
+      "exact_pct": 0.0
+    },
+    "random_forest": {
+      "n": 84,
+      "mae_kg": 0.20566433593108902,
+      "rmse_kg": 0.25621917749221657,
+      "bias_kg": 0.055313267045403534,
+      "overprediction_pct": 61.904761904761905,
+      "underprediction_pct": 38.095238095238095,
+      "exact_pct": 0.0
+    },
+    "selected": "random_forest",
+    "checks": {
+      "unique_split_ids": true,
+      "all_test_ids_match": true,
+      "all_horizons_valid": true,
+      "date_horizons_match": true,
+      "baseline_equals_latest": true,
+      "metrics_match": true,
+      "selection_matches": true
+    },
+    "all_checks_pass": true,
+    "note": "Recomputed from supplied prediction CSV; original raw training data unavailable; no new fit."
+  },
+  {
+    "dataset": "content",
+    "test_children": 15,
+    "test_examples": 37,
+    "baseline": {
+      "n": 37,
+      "mae_kg": 0.3340810810810811,
+      "rmse_kg": 0.4320642156977207,
+      "bias_kg": -0.28170270270270276,
+      "overprediction_pct": 10.81081081081081,
+      "underprediction_pct": 89.1891891891892,
+      "exact_pct": 0.0
+    },
+    "random_forest": {
+      "n": 37,
+      "mae_kg": 0.3102625475875527,
+      "rmse_kg": 0.5134408949087665,
+      "bias_kg": 0.06838780754044003,
+      "overprediction_pct": 56.75675675675676,
+      "underprediction_pct": 43.24324324324324,
+      "exact_pct": 0.0
+    },
+    "selected": "persistence_baseline",
+    "checks": {
+      "unique_split_ids": true,
+      "all_test_ids_match": true,
+      "all_horizons_valid": true,
+      "date_horizons_match": true,
+      "baseline_equals_latest": true,
+      "metrics_match": true,
+      "selection_matches": true
+    },
+    "all_checks_pass": true,
+    "note": "Recomputed from supplied prediction CSV; original raw training data unavailable; no new fit."
+  },
+  {
+    "dataset": "smocc",
+    "test_children": 27,
+    "test_examples": 45,
+    "baseline": {
+      "n": 45,
+      "mae_kg": 0.7997777777777777,
+      "rmse_kg": 0.838261428327835,
+      "bias_kg": -0.7997777777777777,
+      "overprediction_pct": 0.0,
+      "underprediction_pct": 100.0,
+      "exact_pct": 0.0
+    },
+    "random_forest": {
+      "n": 45,
+      "mae_kg": 0.2797963318531638,
+      "rmse_kg": 0.43517545144667763,
+      "bias_kg": -0.03731886599998144,
+      "overprediction_pct": 44.44444444444444,
+      "underprediction_pct": 55.55555555555556,
+      "exact_pct": 0.0
+    },
+    "selected": "random_forest",
+    "checks": {
+      "unique_split_ids": true,
+      "all_test_ids_match": true,
+      "all_horizons_valid": true,
+      "date_horizons_match": true,
+      "baseline_equals_latest": true,
+      "metrics_match": true,
+      "selection_matches": true
+    },
+    "all_checks_pass": true,
+    "note": "Recomputed from supplied prediction CSV; original raw training data unavailable; no new fit."
+  }
+]

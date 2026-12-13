@@ -1,0 +1,20 @@
+.env
+*.db
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+dist/
+.vite/
+*.joblib
+*.pkl
+*.model
+.DS_Store
+.pytest_cache/
+
+# Reviewed model artifact is required at deploy time; do not add untrusted pickle files.
+!models/child_growth/artifacts/random_forest_30d.joblib
+!models/child_growth/artifacts/model_metadata.json
+
+!models/research/child_growth/random_forest_30d.joblib

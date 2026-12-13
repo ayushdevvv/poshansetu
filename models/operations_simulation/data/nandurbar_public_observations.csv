@@ -1,0 +1,16 @@
+id,metric,value,unit,type,source,report_month,reference_date,note
+P01,icds_projects,13,count,observation,Zilla Parishad Nandurbar WCD page (guide source A),not stated in guide,not stated in guide,Taken from team guide; not independently re-verified
+P02,icds_sectors,95,count,observation,Zilla Parishad Nandurbar WCD page (guide source A),not stated in guide,not stated in guide,Taken from team guide; not independently re-verified
+P03,anganwadi_centres,2563,count,observation,Zilla Parishad Nandurbar WCD page (guide source A),not stated in guide,not stated in guide,Taken from team guide; not independently re-verified
+P04,functional_awcs,2563,count,observation,Maharashtra ICDS MPR (guide source B),2024-06,2024-06,Taken from team guide; not independently re-verified
+P05,aww_in_position,2499,count,observation,Maharashtra ICDS MPR (guide source B),2024-06,2024-06,Taken from team guide; not independently re-verified
+P06,supervisors_in_position,64,count,observation,Maharashtra ICDS MPR (guide source B),2024-06,2024-06,Sanctioned 95 sectors; Taken from team guide
+P07,children_weighed,147802,children per month,observation,Maharashtra ICDS MPR (guide source B),2024-06,2024-06,Taken from team guide; not independently re-verified
+P08,moderately_underweight_MUW,36418,children,observation,Maharashtra ICDS MPR (guide source B),2024-06,2024-06,Taken from team guide; not independently re-verified
+P09,severely_underweight_SUW,11555,children,observation,Maharashtra ICDS MPR (guide source B),2024-06,2024-06,Taken from team guide; not independently re-verified
+P10,rural_sub_centres,293,count,observation,MoHFW Health Dynamics 2023-24 (guide source C),2024-03,2024-03-31,Taken from team guide; not independently re-verified
+P11,rural_phcs,61,count,observation,MoHFW Health Dynamics 2023-24 (guide source C),2024-03,2024-03-31,Taken from team guide; not independently re-verified
+P12,urban_phcs,3,count,observation,MoHFW Health Dynamics 2023-24 (guide source C),2024-03,2024-03-31,Taken from team guide; not independently re-verified
+P13,rural_chcs,12,count,observation,MoHFW Health Dynamics 2023-24 (guide source C),2024-03,2024-03-31,Taken from team guide; not independently re-verified
+P14,sub_divisional_hospitals,2,count,observation,MoHFW Health Dynamics 2023-24 (guide source C),2024-03,2024-03-31,Taken from team guide; not independently re-verified
+P15,district_hospitals,1,count,observation,MoHFW Health Dynamics 2023-24 (guide source C),2024-03,2024-03-31,Taken from team guide; not independently re-verified
