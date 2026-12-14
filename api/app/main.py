@@ -344,8 +344,9 @@ def admin_update_referral(referral_id: int,payload: ReferralUpdateIn,db: Session
     audit(db,user.id,"referral_updated","referral",r.id,{"status":r.status}); db.commit(); return referral_out(r,db)
 
 @app.get("/api/v1/worker/overview")
-def worker_overview(db: Session=Depends(get_db),user: User=Depends(require_roles("worker","admin"))):
-    centre_id=user.centre_id
+def worker_overview(centre_id: int | None = None, db: Session=Depends(get_db),user: User=Depends(require_roles("worker","admin"))):
+    if user.role != "admin" or centre_id is None: centre_id=user.centre_id
+    if centre_id is not None and not db.get(Centre,centre_id): raise HTTPException(404,"Centre not found.")
     apply_due_escalations(db,user.id,[centre_id] if centre_id is not None else []); db.commit()
     if centre_id is None: raise HTTPException(409,"This account is not assigned to an Anganwadi Centre.")
     c=db.get(Centre,centre_id)

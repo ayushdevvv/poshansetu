@@ -1,3 +1,6 @@
+import { tr } from './lib/language'
+import Landing from './Landing'
+import { LanguageTools } from './lib/language'
 import { useEffect, useState } from 'react'
 import { HeartPulse, ArrowRight, ShieldCheck, Users, Activity, Map } from 'lucide-react'
 import Login from './pages/Login'
@@ -7,14 +10,13 @@ import { setGuestRole, type GuestRole } from './lib/guest'
 import { ToastProvider } from './components/Toast'
 import { PageLoading } from './components/Feedback'
 import type { User } from './lib/types'
-function Landing({onExplore,onLogin}:{onExplore:(r:GuestRole)=>void;onLogin:()=>void}){return <div className="public-home"><header className="public-nav"><div className="brand"><span className="brand-mark"><HeartPulse size={22}/></span>poshansetu</div><button className="button button-secondary" onClick={onLogin}>Sign in</button></header><main className="public-main"><section className="public-hero"><div><span className="eyebrow">NUTRITION INTELLIGENCE</span><h1>Better data.<br/><em>Timely care.</em></h1><p>Make growth records trustworthy, identify follow-ups and coordinate nutrition services across your district.</p><div className="button-row"><button className="button button-primary" onClick={()=>onExplore('admin')}>Explore workspace <ArrowRight size={18}/></button><button className="button button-secondary" onClick={()=>onExplore('worker')}>Anganwadi view</button></div><p className="public-note"><ShieldCheck size={17}/> No account needed to explore fictional sample records.</p></div><div className="public-preview"><div className="eyebrow">YOUR WORKSPACE</div><h2>From insight to action</h2>{[{icon:ShieldCheck,title:'Data trust',text:'Review measurement quality and centre confidence.'},{icon:Activity,title:'Growth monitoring',text:'Follow growth histories and review concerns.'},{icon:Users,title:'Field operations',text:'Coordinate visits and referral follow-up.'},{icon:Map,title:'District planning',text:'Explore centres and compare resource scenarios.'}].map(x=><div className="preview-row" key={x.title}><span><x.icon size={23}/></span><div><strong>{x.title}</strong><p>{x.text}</p></div></div>)}</div></section></main><footer className="public-footer">PoshanSetu · Decision support for nutrition teams</footer></div>}
 function AppContent(){const [user,setUser]=useState<User|null>(null),[loading,setLoading]=useState(true),[guest,setGuest]=useState<GuestRole|null>(null),[login,setLogin]=useState(false)
  function explore(r:GuestRole){setToken(null);setUser(null);setGuestRole(r);setGuest(r);setLogin(false);sessionStorage.setItem('poshan_guest',r)}
  function exit(){setToken(null);setUser(null);setGuestRole(null);setGuest(null);setLogin(false);sessionStorage.removeItem('poshan_guest')}
  useEffect(()=>{let alive=true;const unauthorized=()=>{setUser(null);setLogin(true);setLoading(false)};const required=()=>setLogin(true);window.addEventListener('poshan:unauthorized',unauthorized);window.addEventListener('poshan:signin-required',required);if(getToken()){api<User>('/auth/me').then(u=>{if(alive)setUser(u)}).catch(()=>setToken(null)).finally(()=>{if(alive)setLoading(false)})}else{const saved=sessionStorage.getItem('poshan_guest');if(saved==='admin'||saved==='worker'){setGuestRole(saved);setGuest(saved)}setLoading(false)}return()=>{alive=false;window.removeEventListener('poshan:unauthorized',unauthorized);window.removeEventListener('poshan:signin-required',required)}},[])
- if(loading)return <PageLoading label="Opening PoshanSetu"/>
+ if(loading)return <PageLoading label={tr("Opening PoshanSetu")}/>
  const modal=login?<Login onBack={()=>setLogin(false)} onLogin={u=>{setGuestRole(null);setGuest(null);sessionStorage.removeItem('poshan_guest');setUser(u);setLogin(false)}}/>:null
  if(user||guest){const identity=user||{id:guest==='admin'?-1:-2,email:'',full_name:'Guest',role:guest!,centre_id:guest==='worker'?1:null};return <><Workspace key={identity.id} user={identity} guest={!!guest} onLogout={exit} onSignIn={()=>setLogin(true)} onSwitch={()=>explore(guest==='admin'?'worker':'admin')}/>{modal}</>}
- return <><Landing onExplore={explore} onLogin={()=>setLogin(true)}/>{modal}</>
+ return <><Landing onLaunch={()=>explore('admin')} onWorker={()=>explore('worker')} onLogin={()=>setLogin(true)}/>{modal}</>
 }
-export default function App(){return <ToastProvider><AppContent/></ToastProvider>}
+export default function App(){return <ToastProvider><LanguageTools/><AppContent/></ToastProvider>}

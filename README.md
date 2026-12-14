@@ -50,7 +50,7 @@ See `docs/DATA_AND_SAFETY.md` and `docs/ML_MODEL_HANDOFF.md`.
 
 ## Guest exploration
 
-The public landing page opens either role without an account. Guest records are isolated, fictional browser fixtures, never read from the production database. Guest sessions persist within a browser tab; protected changes prompt sign-in and must be repeated after authentication. Scenario comparison uses a bounded public simulation route (five or fewer repeated runs per scenario); authenticated comparisons use the configured run count. Real records, imports and account administration require an assigned account. The public simulation throttle is per process and should be replaced with a shared limiter before a high-traffic launch.
+The public landing page opens either role without an account. Guest records are isolated, fictional browser fixtures, never read from the production database. Guest sessions persist within a browser tab; demo edits persist in browser session storage; official changes require authentication. Scenario comparison uses a bounded public simulation route (five or fewer repeated runs per scenario); authenticated comparisons use the configured run count. Real records, imports and account administration require an assigned account. The public simulation throttle is per process and should be replaced with a shared limiter before a high-traffic launch.
 
 The UI uses the supplied BriefReady visual reference for spacious cards, rounded controls, typography and feedback, with PoshanSetu's own green palette.
 
@@ -58,4 +58,16 @@ The UI uses the supplied BriefReady visual reference for spacious cards, rounded
 Set `VITE_API_URL=https://poshansetu-api.onrender.com/api/v1` in Vercel (use your actual Render hostname). Set `ALLOWED_ORIGINS=https://your-vercel-project.vercel.app,http://localhost:5173,http://127.0.0.1:5173` in Render. Origins must not contain paths. Redeploy both services after changing environment variables. Bearer authentication uses no cross-site cookies.
 
 ## Techfest demonstration update
-The supplied combined-cohort Random Forest is enabled for fictional records only, including both guest workspaces. Real records remain excluded. The artifact uses scikit-learn 1.8.0 and its original five feature names. Public guest estimates are generated from fixed fictional records, not user-supplied health data. The district library exposes the supplied historical observations; these are not independently verified. Guest changes still require sign-in. The synthetic experiment in `models/research/synthetic_experiment` compares direct and gain-based estimators using disjoint child splits; the validation-selected candidate did not beat direct RF on the synthetic test, so it was not promoted. No new real training data was supplied, and no improved real-world accuracy is claimed. Run `python models/research/synthetic_experiment/evaluate.py` to reproduce the experiment.
+The supplied combined-cohort Random Forest is enabled for fictional records only, including both guest workspaces. Real records remain excluded. The artifact uses scikit-learn 1.8.0 and its original five feature names. Public guest estimates are generated from fixed fictional records, not user-supplied health data. The district library exposes the supplied historical observations; these are not independently verified. Guest edits remain isolated in browser session storage. The synthetic experiment in `models/research/synthetic_experiment` compares direct and gain-based estimators using disjoint child splits; the validation-selected candidate did not beat direct RF on the synthetic test, so it was not promoted. No new real training data was supplied, and no improved real-world accuracy is claimed. Run `python models/research/synthetic_experiment/evaluate.py` to reproduce the experiment.
+
+## Native Python deployment
+
+Render uses Python 3.12.10 directly. Keep the Render root directory at the repository root so the model artifacts remain accessible.
+
+Build command: `pip install -r api/requirements.txt`
+
+Start command: `cd api && alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers`
+
+Scheduled job command: `cd api && python -m app.jobs`
+
+No container tooling is required.

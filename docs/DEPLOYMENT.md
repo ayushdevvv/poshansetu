@@ -96,7 +96,19 @@ The template values are examples only and are not Nandurbar facts. `map_x` and `
 
 ## Public preview release checks
 
-Open the deployed Vercel site in a private browser window. Explore both guest roles, run a scenario, and attempt a protected change (sign-in should open). Verify a guest cannot read the protected record endpoints directly. Confirm VITE_API_URL matches the actual Render service URL and ALLOWED_ORIGINS includes the exact Vercel origin. Run `npm install` and `npm run build` before release; commit the generated lockfile. The current environment could not complete npm dependency installation, so browser rendering and full typechecking remain release gates. Render's supplied database, web service and scheduled job use paid plans; review pricing before creating the Blueprint.
+Open the deployed Vercel site in a private browser window. Explore both guest roles, run a scenario, and edit a fictional measurement, then attempt an official import (sign-in should open). Verify a guest cannot read the protected record endpoints directly. Confirm VITE_API_URL matches the actual Render service URL and ALLOWED_ORIGINS includes the exact Vercel origin. Run `npm install` and `npm run build` before release; commit the generated lockfile. The current environment could not complete npm dependency installation, so browser rendering and full typechecking remain release gates. Render's supplied database, web service and scheduled job use paid plans; review pricing before creating the Blueprint.
 
 ### Direct API connection (BriefReady pattern)
 Set `VITE_API_URL=https://poshansetu-api.onrender.com/api/v1` in Vercel (use your actual Render hostname). Set `ALLOWED_ORIGINS=https://your-vercel-project.vercel.app,http://localhost:5173,http://127.0.0.1:5173` in Render. Origins must not contain paths. Redeploy both services after changing environment variables. Bearer authentication uses no cross-site cookies.
+
+## Native Python deployment
+
+Render uses Python 3.12.10 directly. Keep the Render root directory at the repository root so the model artifacts remain accessible.
+
+Build command: `pip install -r api/requirements.txt`
+
+Start command: `cd api && alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers`
+
+Scheduled job command: `cd api && python -m app.jobs`
+
+No container tooling is required.

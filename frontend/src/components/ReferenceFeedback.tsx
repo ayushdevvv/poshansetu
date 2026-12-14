@@ -1,3 +1,4 @@
+import { tr } from '../lib/language'
 import React, { useEffect, useState } from 'react'
 import { AlertCircle, CheckCircle2, Info, X } from 'lucide-react'
 import './feedback.css'
@@ -36,7 +37,7 @@ export function LoadingSpinner(props: SpinnerProps) {
     <div className="fb-spinner">
       <span className="fb-ring fb-ring-outer" />
       <span className="fb-ring fb-ring-inner" />
-      <span className="fb-core">P</span>
+      <span className="fb-core">{tr("P")}</span>
     </div>
     <strong className="fb-loader-title">{props.title || 'PoshanSetu'}</strong>
     <div className="fb-message-window">
@@ -80,7 +81,7 @@ export function CenterToast(props: ToastProps) {
 
   return <div className="fb-toast-wrap" onClick={props.onClose}>
     <div className={'fb-toast fb-toast-' + props.kind} role="alert" key={props.message} onClick={function stop(event) { event.stopPropagation() }}>
-      <button className="fb-toast-close" type="button" onClick={props.onClose} aria-label="Dismiss"><X size={15} /></button>
+      <button className="fb-toast-close" type="button" onClick={props.onClose} aria-label={tr("Dismiss")}><X size={15} /></button>
       <div className="fb-toast-icon"><Icon size={30} strokeWidth={2.2} /></div>
       <strong>{title}</strong>
       <p>{props.message}</p>

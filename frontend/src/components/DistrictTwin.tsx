@@ -1,3 +1,4 @@
+import { tr } from '../lib/language'
 import { Canvas } from '@react-three/fiber'
 import { OrbitControls, Float, Text, ContactShadows } from '@react-three/drei'
 import { useMemo } from 'react'
@@ -13,5 +14,5 @@ function Scene({centres,selected,onSelect}:{centres:Centre[];selected:number|nul
  return <><color attach="background" args={['#eef2ed']}/><ambientLight intensity={1.3}/><directionalLight position={[7,10,5]} intensity={2.1}/><mesh rotation={[-Math.PI/2,0,0]} position={[0,-.2,0]}><planeGeometry args={[34,22,24,16]}/><meshStandardMaterial color="#e4ebe3" roughness={1}/></mesh>{Array.from({length:8}).map((_,i)=><mesh key={i} position={[-12+i*3.4,-.14,-2+(i%2)*3]} rotation={[-Math.PI/2,0,0]}><boxGeometry args={[.035,15,.035]}/><meshStandardMaterial color="#cbd7ce"/></mesh>)}{nodes}<ContactShadows position={[0,-.18,0]} opacity={.23} scale={30} blur={2}/><OrbitControls enablePan enableZoom minDistance={8} maxDistance={30} maxPolarAngle={Math.PI/2.05}/></>
 }
 export default function DistrictTwin({centres,onSelect,selected}:{centres:Centre[];onSelect:(id:number)=>void;selected:number|null}){
- return <div className="twin-canvas"><Canvas camera={{position:[12,15,20],fov:42}} dpr={[1,1.6]}><Scene centres={centres} selected={selected} onSelect={onSelect}/></Canvas><div className="twin-legend"><span><i className="dot good"/> Adequate</span><span><i className="dot watch"/> Watch</span><span><i className="dot risk"/> Support review</span><span><i className="dot neutral"/> Not calculated</span></div><div className="twin-note">Schematic demonstration view. Marker positions are illustrative, not geographic coordinates.</div></div>
+ return <div className="twin-canvas"><Canvas camera={{position:[12,15,20],fov:42}} dpr={[1,1.6]}><Scene centres={centres} selected={selected} onSelect={onSelect}/></Canvas><div className="twin-legend"><span><i className="dot good"/> {tr("Adequate")}</span><span><i className="dot watch"/> {tr("Watch")}</span><span><i className="dot risk"/> {tr("Support review")}</span><span><i className="dot neutral"/> {tr("Not calculated")}</span></div><div className="twin-note">{tr("Schematic demonstration view. Marker positions are illustrative, not geographic coordinates.")}</div></div>
 }
