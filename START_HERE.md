@@ -1,30 +1,41 @@
-# PoshanSetu | Techfest release candidate
+# PoshanSetu field care edition
 
-## Render first
-1. Push this entire folder to GitHub. Create a Render Blueprint from the repository (paid services in render.yaml).
-2. Enter BOOTSTRAP_ADMIN_EMAIL, BOOTSTRAP_ADMIN_PASSWORD (strong, unique), and ALLOWED_ORIGINS (your planned Vercel HTTPS origin, plus local origins if needed). SECRET_KEY is generated.
-3. Wait for /api/v1/health/ready on the Render service. Copy its HTTPS hostname.
+## Run the app
 
-## Vercel
-1. Import the same repository. Root directory: frontend. Framework: Vite. Node: 22.
-2. Set VITE_API_URL=https://YOUR-RENDER-HOST/api/v1 and deploy.
-3. If the actual Vercel URL differs, update Render ALLOWED_ORIGINS and redeploy. Use comma-separated origins without paths. No proxy or cookies required.
+Extract the entire ZIP. On Windows with Python 3.12 and the Python launcher installed, double click **Start_Windows.bat**. The first run creates a private Python environment and downloads the API dependencies. When the server is ready, open **http://127.0.0.1:8000** in Chrome or Edge. Leave that terminal running. Stop with Ctrl+C.
 
-## Demo
-Explore either role without signing in. Fictional records are isolated from official records. Guest edits persist within the browser session. Sign in only for official records and imports. Administrators provision worker accounts; public self-registration and migration of fictional health records are deliberately disabled.
+The bundled frontend and API use one local origin. The launcher always uses a separate fictional SQLite database at `api/local-care-demo.db`. It ignores production database settings. Keep demo credentials local.
 
-## Release gates
-Run npm install and npm run build in frontend; run pytest in api after installing requirements and pytest/httpx. Test both guest views, sign-in, data imports, referrals, forecasts and simulation against the deployed service. Confirm CORS OPTIONS requests from the actual Vercel origin. See docs/DEPLOYMENT.md for details. The full frontend build and deployed workflows were not verified in the packaging environment. Experimental forecasts and simulation results are not clinical validation.
-Guest workspace edits are isolated in browser session storage. Official imports and account management require login. Guest DCS refresh uses illustrative scores; forecasts use the supplied model with edited fictional history.
+For manual setup, run these commands from the extracted folder with Python 3.12.
 
-## Native Python deployment
+```sh
+python -m venv .venv
+# On Windows use .venv\Scripts\activate
+# On macOS or Linux use source .venv/bin/activate
+python -m pip install -r api/requirements.txt
+python start_demo.py
+```
 
-Render uses Python 3.12.10 directly. Keep the Render root directory at the repository root so the model artifacts remain accessible.
+## Try the six features
 
-Build command: `pip install -r api/requirements.txt`
+1. Choose **Start now**. Use the role picker in the guest banner to switch among the district, Anganwadi, ASHA and ANM views. Fictional guest changes stay in this browser. All three field roles share sample centre 1.
+2. Choose **ASHA** and open **My assignments**. Select MAT-001, choose **Record service**, enter a home visit note and a follow-up date, then assign **ANM**. Switch to ANM and open MAT-001. Record an immunisation with the documented vaccine and dose, and choose **Anganwadi Worker** as the next team. Save a nutrition service there and send the follow-up back to ASHA. Review **Mother & Child Timeline** for SAMPLE-1-1.
+3. **Maternal care** supports new pregnancy references, dates and optional child links. Each saved service keeps the previous history. The next team sees an assignment. ANM or an administrator can close a pregnancy with a documented outcome. Use fictional codes only in the demo.
+4. In the Anganwadi view choose **Play briefing**, then **Add measurement** and **Guide me**. Step through date, weight, optional height and review. Only the save button submits a measurement. Task and referral rows include spoken instructions. Change languages in the top bar. Switching languages reloads the page, so save any open form first.
+5. In the district view open **Resource Allocation** and play the event log. Adjust workers and cases, run again and compare queues. **What if lab** compares eight scenarios and replays first-day visits from baseline seed zero for the chosen demand level. The replay is a single run. Summary metrics average repeated runs.
+6. Test server sync with a signed-in demo account below. Load **My daily view** and **Maternal care** while online. After the service worker installs, go offline in browser developer tools. Save a measurement for a date that has no measurement or register a pregnancy. Reload and open the sync badge. Reconnect and the queue drains. If another device changed the record, review the draft and server version. Keep the server record with **Discard draft** or retry the same request. Corrected details can be entered after refreshing. A stale draft never silently replaces a newer entry.
 
-Start command: `cd api && alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers`
+## Local demo accounts
 
-Scheduled job command: `cd api && python -m app.jobs`
+| Role | Email | Password |
+| --- | --- | --- |
+| District administrator | admin@poshansetu.demo | ChangeMeAdmin2026! |
+| Anganwadi worker | worker@poshansetu.demo | ChangeMeWorker2026! |
+| ASHA | asha@poshansetu.demo | ChangeMeASHA2026! |
+| ANM | anm@poshansetu.demo | ChangeMeANM2026! |
 
-No container tooling is required.
+Guest and signed-in examples are separate. Signed-in field accounts share the first demo centre. Register a new case to begin its handoff. Other centres require their own team accounts. Existing installations keep their users. Add ASHA and ANM accounts in **People & access** and choose the same centre for each team.
+
+## Update an existing deployment
+
+Back up the database. Deploy the included API and frontend together. In `api` run `alembic upgrade head` before starting the server. The included Render start command does this. Production requires `DEMO_MODE=false`, a secret key, bootstrap settings on first launch and allowed frontend origins. Use `frontend` as the Vercel root, set `VITE_API_URL` to the HTTPS API URL ending in `/api/v1`, and build with Node 22.12 or later using `npm ci` and `npm run build`. The included dist is for local testing. See `docs/DEPLOYMENT.md` and `docs/RELEASE_STATUS.md` before any real use.

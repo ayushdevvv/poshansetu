@@ -1,0 +1,3982 @@
+{
+ "Opening PoshanSetu": [
+  "Opening PoshanSetu",
+  "पोषणसेतु खुल रहा है",
+  "पोषणसेतू उघडत आहे"
+ ],
+ "Data Trust Lab": [
+  "Data Trust Lab",
+  "डेटा विश्वसनीयता",
+  "डेटा विश्वासार्हता"
+ ],
+ "Growth monitoring": [
+  "Growth monitoring",
+  "विकास निगरानी",
+  "वाढीचे निरीक्षण"
+ ],
+ "What if simulation": [
+  "What if simulation",
+  "परिदृश्य सिमुलेशन",
+  "परिस्थितीचे अनुकरण"
+ ],
+ "Referral coordination": [
+  "Referral coordination",
+  "रेफरल समन्वय",
+  "संदर्भ समन्वय"
+ ],
+ "District twin": [
+  "District twin",
+  "जिला डिजिटल मॉडल",
+  "जिल्ह्याचे डिजिटल प्रारूप"
+ ],
+ "Anganwadi workspace": [
+  "Anganwadi workspace",
+  "आंगनवाड़ी कार्यक्षेत्र",
+  "अंगणवाडी कार्यक्षेत्र"
+ ],
+ "District view": [
+  "District view",
+  "जिला दृश्य",
+  "जिल्हा दृश्य"
+ ],
+ "Worker view": [
+  "Worker view",
+  "कार्यकर्ता दृश्य",
+  "सेविका दृश्य"
+ ],
+ "Data quality": [
+  "Data quality",
+  "डेटा गुणवत्ता",
+  "माहितीची गुणवत्ता"
+ ],
+ "Referral tracking": [
+  "Referral tracking",
+  "रेफरल निगरानी",
+  "संदर्भाचा मागोवा"
+ ],
+ "P": [
+  "P",
+  "प",
+  "प"
+ ],
+ "PoshanSetu": [
+  "PoshanSetu",
+  "पोषणसेतु",
+  "पोषणसेतू"
+ ],
+ "NUTRITION INTELLIGENCE": [
+  "NUTRITION INTELLIGENCE",
+  "पोषण विश्लेषण",
+  "पोषण विश्लेषण"
+ ],
+ "Features": [
+  "Features",
+  "विशेषताएँ",
+  "वैशिष्ट्ये"
+ ],
+ "Why it works": [
+  "Why it works",
+  "यह कैसे काम करता है",
+  "हे कसे कार्य करते"
+ ],
+ "Sign in": [
+  "Sign in",
+  "साइन इन",
+  "साइन इन"
+ ],
+ "Start now": [
+  "Start now",
+  "अभी शुरू करें",
+  "आता सुरू करा"
+ ],
+ "Menu": [
+  "Menu",
+  "मेन्यू",
+  "मेनू"
+ ],
+ "Close": [
+  "Close",
+  "बंद करें",
+  "बंद करा"
+ ],
+ "Evidence first nutrition support": [
+  "Evidence first nutrition support",
+  "प्रमाण आधारित पोषण सहायता",
+  "पुराव्यावर आधारित पोषण सहाय्य"
+ ],
+ "Better data.": [
+  "Better data.",
+  "बेहतर डेटा।",
+  "उत्तम माहिती."
+ ],
+ "Timely": [
+  "Timely",
+  "समय पर",
+  "वेळेवर"
+ ],
+ "care.": [
+  "care.",
+  "देखभाल।",
+  "काळजी."
+ ],
+ "Support Anganwadi teams with trustworthy growth records, timely follow-ups and district planning.": [
+  "Support Anganwadi teams with trustworthy growth records, timely follow-ups and district planning.",
+  "विश्वसनीय विकास रिकॉर्ड, समय पर अनुवर्ती कार्य और जिला योजना से आंगनवाड़ी टीमों की सहायता करें।",
+  "विश्वसनीय वाढ नोंदी, वेळेवर पाठपुरावा आणि जिल्हा नियोजनासाठी अंगणवाडी पथकांना मदत करा."
+ ],
+ "No sign up needed": [
+  "No sign up needed",
+  "पंजीकरण आवश्यक नहीं",
+  "नोंदणीची गरज नाही"
+ ],
+ "Guest records on this device": [
+  "Guest records on this device",
+  "इस उपकरण पर अतिथि रिकॉर्ड",
+  "या उपकरणावरील अतिथी नोंदी"
+ ],
+ "Human approved changes": [
+  "Human approved changes",
+  "मानव द्वारा स्वीकृत बदलाव",
+  "व्यक्तीने मंजूर केलेले बदल"
+ ],
+ "YOUR WORKSPACE": [
+  "YOUR WORKSPACE",
+  "आपका कार्यक्षेत्र",
+  "तुमचे कार्यक्षेत्र"
+ ],
+ "Review growth records": [
+  "Review growth records",
+  "विकास रिकॉर्ड जाँचें",
+  "वाढीच्या नोंदी तपासा"
+ ],
+ "Explore fictional child records": [
+  "Explore fictional child records",
+  "काल्पनिक बाल रिकॉर्ड देखें",
+  "बालकांच्या काल्पनिक नोंदी पाहा"
+ ],
+ "Growth records": [
+  "Growth records",
+  "विकास रिकॉर्ड",
+  "वाढ नोंदी"
+ ],
+ "Review recent measurements": [
+  "Review recent measurements",
+  "हाल के माप जाँचें",
+  "अलीकडील मोजमापे तपासा"
+ ],
+ "Preview": [
+  "Preview",
+  "पूर्वावलोकन",
+  "पूर्वदृश्य"
+ ],
+ "Follow-ups": [
+  "Follow-ups",
+  "अनुवर्ती कार्य",
+  "पाठपुरावा"
+ ],
+ "Review assigned tasks": [
+  "Review assigned tasks",
+  "सौंपे गए काम देखें",
+  "सोपवलेली कामे पाहा"
+ ],
+ "Referrals": [
+  "Referrals",
+  "रेफरल",
+  "संदर्भ"
+ ],
+ "Track verified outcomes": [
+  "Track verified outcomes",
+  "सत्यापित परिणाम देखें",
+  "पडताळलेले परिणाम पाहा"
+ ],
+ "Guest workspace": [
+  "Guest workspace",
+  "अतिथि कार्यक्षेत्र",
+  "अतिथी कार्यक्षेत्र"
+ ],
+ "No account required": [
+  "No account required",
+  "खाता आवश्यक नहीं",
+  "खात्याची गरज नाही"
+ ],
+ "Your district": [
+  "Your district",
+  "आपका जिला",
+  "तुमचा जिल्हा"
+ ],
+ "Start with a centre": [
+  "Start with a centre",
+  "एक केंद्र से शुरू करें",
+  "एका केंद्रापासून सुरू करा"
+ ],
+ "FEATURES": [
+  "FEATURES",
+  "विशेषताएँ",
+  "वैशिष्ट्ये"
+ ],
+ "From reliable records to timely care": [
+  "From reliable records to timely care",
+  "विश्वसनीय रिकॉर्ड से समय पर देखभाल",
+  "विश्वासार्ह नोंदींपासून वेळेवर सेवेकडे"
+ ],
+ "Tools for nutrition monitoring and district coordination.": [
+  "Tools for nutrition monitoring and district coordination.",
+  "पोषण निगरानी और जिला समन्वय के साधन।",
+  "पोषण निरीक्षण आणि जिल्हा समन्वयासाठी साधने."
+ ],
+ "WHY IT WORKS": [
+  "WHY IT WORKS",
+  "यह कैसे काम करता है",
+  "हे कसे कार्य करते"
+ ],
+ "Better information supports better decisions.": [
+  "Better information supports better decisions.",
+  "बेहतर जानकारी से बेहतर निर्णय।",
+  "योग्य माहितीने निर्णय सुधारतात."
+ ],
+ "Review data quality and operational capacity separately.": [
+  "Review data quality and operational capacity separately.",
+  "डेटा की गुणवत्ता और कार्य क्षमता अलग जाँचें।",
+  "माहितीची गुणवत्ता आणि कामाची क्षमता स्वतंत्रपणे तपासा."
+ ],
+ "Data quality and service capacity, measured apart": [
+  "Data quality and service capacity, measured apart",
+  "डेटा गुणवत्ता और सेवा क्षमता का अलग आकलन",
+  "माहितीची गुणवत्ता आणि सेवा क्षमता यांचे स्वतंत्र मापन"
+ ],
+ "Human review before care decisions": [
+  "Human review before care decisions",
+  "देखभाल के निर्णय से पहले मानवीय समीक्षा",
+  "सेवेचा निर्णय घेण्यापूर्वी मानवी आढावा"
+ ],
+ "Simulations never change official records": [
+  "Simulations never change official records",
+  "सिमुलेशन से आधिकारिक रिकॉर्ड नहीं बदलते",
+  "अनुकरणामुळे अधिकृत नोंदी बदलत नाहीत"
+ ],
+ "Data confidence": [
+  "Data confidence",
+  "डेटा विश्वसनीयता",
+  "माहितीची विश्वासार्हता"
+ ],
+ "Based on records": [
+  "Based on records",
+  "रिकॉर्ड के आधार पर",
+  "नोंदींवर आधारित"
+ ],
+ "Review the quality of recorded measurements.": [
+  "Review the quality of recorded measurements.",
+  "दर्ज मापों की गुणवत्ता जाँचें।",
+  "नोंदवलेल्या मोजमापांची गुणवत्ता तपासा."
+ ],
+ "Service readiness": [
+  "Service readiness",
+  "सेवा तैयारी",
+  "सेवा सज्जता"
+ ],
+ "Based on service needs": [
+  "Based on service needs",
+  "सेवा जरूरतों के आधार पर",
+  "सेवेच्या गरजांवर आधारित"
+ ],
+ "Review follow-ups and available resources.": [
+  "Review follow-ups and available resources.",
+  "अनुवर्ती कार्य और उपलब्ध संसाधन देखें।",
+  "पाठपुरावा आणि उपलब्ध साधने पाहा."
+ ],
+ "Better data. Better care.": [
+  "Better data. Better care.",
+  "बेहतर डेटा। बेहतर देखभाल।",
+  "उत्तम माहिती. उत्तम काळजी."
+ ],
+ "Explore all four workspaces with fictional records. No account is needed.": [
+  "Explore all four workspaces with fictional records. No account is needed.",
+  "बिना खाते के काल्पनिक रिकॉर्ड से चारों कार्यक्षेत्र देखें।",
+  "खात्याशिवाय काल्पनिक नोंदींसह चारही कार्यक्षेत्रे पाहा."
+ ],
+ "Decision support, not diagnosis.": [
+  "Decision support, not diagnosis.",
+  "निर्णय सहायता, निदान नहीं।",
+  "निर्णयास सहाय्य, निदान नाही."
+ ],
+ "INTELLIGENCE": [
+  "INTELLIGENCE",
+  "विश्लेषण",
+  "विश्लेषण"
+ ],
+ "Overview": [
+  "Overview",
+  "अवलोकन",
+  "आढावा"
+ ],
+ "WORKSPACE": [
+  "WORKSPACE",
+  "कार्यक्षेत्र",
+  "कार्यक्षेत्र"
+ ],
+ "Growth register": [
+  "Growth register",
+  "विकास रजिस्टर",
+  "वाढ नोंदवही"
+ ],
+ "Actions & referrals": [
+  "Actions & referrals",
+  "कार्य और रेफरल",
+  "कामे आणि संदर्भ"
+ ],
+ "OPERATIONS": [
+  "OPERATIONS",
+  "संचालन",
+  "कामकाज"
+ ],
+ "What if lab": [
+  "What if lab",
+  "परिदृश्य परीक्षण",
+  "पर्याय चाचणी"
+ ],
+ "Data imports": [
+  "Data imports",
+  "डेटा आयात",
+  "माहिती आयात"
+ ],
+ "DATA": [
+  "DATA",
+  "डेटा",
+  "माहिती"
+ ],
+ "Growth estimates": [
+  "Growth estimates",
+  "विकास अनुमान",
+  "वाढीचे अंदाज"
+ ],
+ "District data": [
+  "District data",
+  "जिला डेटा",
+  "जिल्हा माहिती"
+ ],
+ "People & access": [
+  "People & access",
+  "लोग और पहुँच",
+  "सदस्य आणि प्रवेश"
+ ],
+ "SETTINGS": [
+  "SETTINGS",
+  "सेटिंग्स",
+  "सेटिंग्ज"
+ ],
+ "Could not refresh the workspace": [
+  "Could not refresh the workspace",
+  "कार्यक्षेत्र अपडेट नहीं हुआ",
+  "कार्यक्षेत्र अद्ययावत झाले नाही"
+ ],
+ "Maternal care": [
+  "Maternal care",
+  "मातृ देखभाल",
+  "माता सेवा"
+ ],
+ "My assignments": [
+  "My assignments",
+  "मेरे काम",
+  "माझी कामे"
+ ],
+ "My daily view": [
+  "My daily view",
+  "मेरे दैनिक कार्य",
+  "माझे दैनंदिन काम"
+ ],
+ "Preparing your workspace": [
+  "Preparing your workspace",
+  "कार्यक्षेत्र तैयार हो रहा है",
+  "कार्यक्षेत्र तयार होत आहे"
+ ],
+ "Could not open your workspace": [
+  "Could not open your workspace",
+  "कार्यक्षेत्र नहीं खुला",
+  "कार्यक्षेत्र उघडले नाही"
+ ],
+ "Try again": [
+  "Try again",
+  "फिर प्रयास करें",
+  "पुन्हा प्रयत्न करा"
+ ],
+ "Go back": [
+  "Go back",
+  "वापस जाएँ",
+  "मागे जा"
+ ],
+ "poshansetu": [
+  "poshansetu",
+  "पोषणसेतु",
+  "पोषणसेतू"
+ ],
+ "Block workspace": [
+  "Block workspace",
+  "ब्लॉक कार्यक्षेत्र",
+  "तालुका कार्यक्षेत्र"
+ ],
+ "District workspace": [
+  "District workspace",
+  "जिला कार्यक्षेत्र",
+  "जिल्हा कार्यक्षेत्र"
+ ],
+ "Field team": [
+  "Field team",
+  "क्षेत्रीय टीम",
+  "क्षेत्रीय पथक"
+ ],
+ "Assigned block": [
+  "Assigned block",
+  "निर्धारित ब्लॉक",
+  "नेमलेला तालुका"
+ ],
+ "Assigned district": [
+  "Assigned district",
+  "निर्धारित जिला",
+  "नेमलेला जिल्हा"
+ ],
+ "Administrator access": [
+  "Administrator access",
+  "प्रशासक पहुँच",
+  "प्रशासक प्रवेश"
+ ],
+ "MY WORKSPACE": [
+  "MY WORKSPACE",
+  "मेरा कार्यक्षेत्र",
+  "माझे कार्यक्षेत्र"
+ ],
+ "Privacy by design": [
+  "Privacy by design",
+  "गोपनीयता सुरक्षा",
+  "गोपनीयता संरक्षण"
+ ],
+ "Minimum necessary information": [
+  "Minimum necessary information",
+  "केवल आवश्यक जानकारी",
+  "केवळ आवश्यक माहिती"
+ ],
+ "Help and support": [
+  "Help and support",
+  "सहायता और समर्थन",
+  "मदत आणि सहाय्य"
+ ],
+ "Help & support": [
+  "Help & support",
+  "सहायता",
+  "मदत"
+ ],
+ "Exit workspace": [
+  "Exit workspace",
+  "बाहर निकलें",
+  "बाहेर पडा"
+ ],
+ "Sign out": [
+  "Sign out",
+  "साइन आउट",
+  "साइन आउट"
+ ],
+ "Workspace active": [
+  "Workspace active",
+  "कार्यक्षेत्र सक्रिय",
+  "कार्यक्षेत्र सक्रिय"
+ ],
+ "Notifications": [
+  "Notifications",
+  "सूचनाएँ",
+  "सूचना"
+ ],
+ "Explore freely": [
+  "Explore freely",
+  "बिना खाते के देखें",
+  "मुक्तपणे पाहा"
+ ],
+ "Fictional records stay on this device.": [
+  "Fictional records stay on this device.",
+  "काल्पनिक रिकॉर्ड इसी उपकरण पर रहते हैं।",
+  "काल्पनिक नोंदी याच उपकरणावर राहतात."
+ ],
+ "Switch view": [
+  "Switch view",
+  "दृश्य बदलें",
+  "दृश्य बदला"
+ ],
+ "Assigned centre": [
+  "Assigned centre",
+  "निर्धारित केंद्र",
+  "नेमलेले केंद्र"
+ ],
+ "Choose centre": [
+  "Choose centre",
+  "केंद्र चुनें",
+  "केंद्र निवडा"
+ ],
+ "PoshanSetu · Decision support, not clinical diagnosis": [
+  "PoshanSetu · Decision support, not clinical diagnosis",
+  "पोषणसेतु · निर्णय सहायता, चिकित्सीय निदान नहीं",
+  "पोषणसेतू · निर्णयास सहाय्य, वैद्यकीय निदान नाही"
+ ],
+ "Demo and imported records are labelled by source": [
+  "Demo and imported records are labelled by source",
+  "नमूना और आयातित रिकॉर्ड का स्रोत दिखाया गया है",
+  "नमुना आणि आयात नोंदींचे स्रोत दर्शवले आहेत"
+ ],
+ "Close menu": [
+  "Close menu",
+  "मेन्यू बंद करें",
+  "मेनू बंद करा"
+ ],
+ "Contact your project administrator for account or data support.": [
+  "Contact your project administrator for account or data support.",
+  "खाते या डेटा के लिए प्रशासक से संपर्क करें।",
+  "खाते किंवा माहितीसाठी प्रशासकाशी संपर्क साधा."
+ ],
+ "Adequate": [
+  "Adequate",
+  "पर्याप्त",
+  "पुरेसे"
+ ],
+ "Watch": [
+  "Watch",
+  "निगरानी",
+  "निरीक्षण"
+ ],
+ "Support review": [
+  "Support review",
+  "सहायता समीक्षा",
+  "सहाय्य आढावा"
+ ],
+ "Not calculated": [
+  "Not calculated",
+  "गणना नहीं हुई",
+  "गणना झालेली नाही"
+ ],
+ "Schematic demonstration view. Marker positions are illustrative, not geographic coordinates.": [
+  "Schematic demonstration view. Marker positions are illustrative, not geographic coordinates.",
+  "सांकेतिक दृश्य। चिह्न वास्तविक भौगोलिक स्थान नहीं हैं।",
+  "सांकेतिक दृश्य. चिन्हे खरी भौगोलिक स्थाने दाखवत नाहीत."
+ ],
+ "Please wait": [
+  "Please wait",
+  "कृपया प्रतीक्षा करें",
+  "कृपया थांबा"
+ ],
+ "Day one": [
+  "Day one",
+  "पहला दिन",
+  "पहिला दिवस"
+ ],
+ "Baseline": [
+  "Baseline",
+  "आधार स्थिति",
+  "मूळ स्थिती"
+ ],
+ "h": [
+  "h",
+  "घंटे",
+  "तास"
+ ],
+ "Simulation time": [
+  "Simulation time",
+  "सिमुलेशन समय",
+  "अनुकरण वेळ"
+ ],
+ "Start again": [
+  "Start again",
+  "फिर शुरू करें",
+  "पुन्हा सुरू करा"
+ ],
+ "Playback speed": [
+  "Playback speed",
+  "प्रदर्शन गति",
+  "दृश्याचा वेग"
+ ],
+ "hours per second": [
+  "hours per second",
+  "घंटे प्रति सेकंड",
+  "तास प्रति सेकंद"
+ ],
+ "Waiting": [
+  "Waiting",
+  "प्रतीक्षारत",
+  "प्रतीक्षेत"
+ ],
+ "Visits completed": [
+  "Visits completed",
+  "पूरी हुई भेंटें",
+  "पूर्ण भेटी"
+ ],
+ "Open referrals": [
+  "Open referrals",
+  "लंबित रेफरल",
+  "प्रलंबित संदर्भ"
+ ],
+ "Worker": [
+  "Worker",
+  "कार्यकर्ता",
+  "सेविका"
+ ],
+ "Simulated visits at schematic locations. No real addresses.": [
+  "Simulated visits at schematic locations. No real addresses.",
+  "काल्पनिक स्थानों पर सिमुलेटेड भेंटें। वास्तविक पते नहीं।",
+  "सांकेतिक ठिकाणी भेटींचे अनुकरण. खरे पत्ते नाहीत."
+ ],
+ "Local simulation": [
+  "Local simulation",
+  "स्थानीय सिमुलेशन",
+  "स्थानिक अनुकरण"
+ ],
+ "Field visit simulation": [
+  "Field visit simulation",
+  "क्षेत्रीय भेंट सिमुलेशन",
+  "क्षेत्रभेटींचे अनुकरण"
+ ],
+ "Available workers": [
+  "Available workers",
+  "उपलब्ध कार्यकर्ता",
+  "उपलब्ध कर्मचारी"
+ ],
+ "Cases": [
+  "Cases",
+  "मामले",
+  "प्रकरणे"
+ ],
+ "Run simulation": [
+  "Run simulation",
+  "सिमुलेशन चलाएँ",
+  "अनुकरण चालवा"
+ ],
+ "Dismiss": [
+  "Dismiss",
+  "हटाएँ",
+  "बंद करा"
+ ],
+ "kg": [
+  "kg",
+  "किग्रा",
+  "किलो"
+ ],
+ "cm": [
+  "cm",
+  "सेमी",
+  "सेमी"
+ ],
+ "Storage unavailable": [
+  "Storage unavailable",
+  "भंडारण उपलब्ध नहीं",
+  "साठवण उपलब्ध नाही"
+ ],
+ "Could not sync": [
+  "Could not sync",
+  "सिंक नहीं हुआ",
+  "समक्रमण झाले नाही"
+ ],
+ "Offline sync": [
+  "Offline sync",
+  "ऑफलाइन सिंक",
+  "ऑफलाइन समक्रमण"
+ ],
+ "Field changes sync automatically when this workspace is online.": [
+  "Field changes sync automatically when this workspace is online.",
+  "ऑनलाइन आते ही क्षेत्रीय बदलाव अपने आप सिंक होंगे।",
+  "कार्यक्षेत्र ऑनलाइन झाल्यावर बदल आपोआप समक्रमित होतील."
+ ],
+ "Sync now": [
+  "Sync now",
+  "अभी सिंक करें",
+  "आता समक्रमित करा"
+ ],
+ "No pending changes": [
+  "No pending changes",
+  "कोई बदलाव लंबित नहीं",
+  "प्रलंबित बदल नाहीत"
+ ],
+ "Review the saved record. Discard this draft and enter the corrected details, or retry unchanged.": [
+  "Review the saved record. Discard this draft and enter the corrected details, or retry unchanged.",
+  "सहेजा रिकॉर्ड देखें। मसौदा हटाकर सही विवरण भरें या फिर प्रयास करें।",
+  "जतन केलेली नोंद पाहा. मसुदा काढून योग्य तपशील भरा किंवा पुन्हा प्रयत्न करा."
+ ],
+ "Discard this local change?": [
+  "Discard this local change?",
+  "यह स्थानीय बदलाव हटाएँ?",
+  "हा स्थानिक बदल काढायचा का?"
+ ],
+ "Discard draft": [
+  "Discard draft",
+  "मसौदा हटाएँ",
+  "मसुदा काढा"
+ ],
+ "Audio unavailable": [
+  "Audio unavailable",
+  "आवाज़ उपलब्ध नहीं",
+  "आवाज उपलब्ध नाही"
+ ],
+ "Daily briefing": [
+  "Daily briefing",
+  "दैनिक सारांश",
+  "दैनिक आढावा"
+ ],
+ "Pending tasks": [
+  "Pending tasks",
+  "लंबित कार्य",
+  "प्रलंबित कामे"
+ ],
+ "Due by today": [
+  "Due by today",
+  "आज तक के बाकी काम",
+  "आजपर्यंतची बाकी कामे"
+ ],
+ "Guide me": [
+  "Guide me",
+  "मार्गदर्शन दें",
+  "मार्गदर्शन मिळवा"
+ ],
+ "Measurement guide": [
+  "Measurement guide",
+  "माप मार्गदर्शिका",
+  "मोजमाप मार्गदर्शक"
+ ],
+ "Read the instructions on screen.": [
+  "Read the instructions on screen.",
+  "स्क्रीन पर निर्देश पढ़ें।",
+  "पडद्यावरील सूचना वाचा."
+ ],
+ "Language": [
+  "Language",
+  "भाषा",
+  "भाषा"
+ ],
+ "DISTRICT OVERVIEW ·": [
+  "DISTRICT OVERVIEW ·",
+  "जिला अवलोकन ·",
+  "जिल्हा आढावा ·"
+ ],
+ "Good morning, team.": [
+  "Good morning, team.",
+  "सुप्रभात, टीम।",
+  "सुप्रभात, सहकाऱ्यांनो."
+ ],
+ "Here is the latest picture of centre activity and follow-up.": [
+  "Here is the latest picture of centre activity and follow-up.",
+  "केंद्र गतिविधियों और अनुवर्ती कार्यों का ताज़ा विवरण।",
+  "केंद्रातील कामे आणि पाठपुराव्याची ताजी माहिती."
+ ],
+ "Updated just now": [
+  "Updated just now",
+  "अभी अपडेट हुआ",
+  "नुकतेच अद्ययावत"
+ ],
+ "Data confidence trend": [
+  "Data confidence trend",
+  "डेटा विश्वसनीयता का रुझान",
+  "माहितीच्या विश्वासार्हतेचा कल"
+ ],
+ "Monthly centre quality index": [
+  "Monthly centre quality index",
+  "मासिक केंद्र गुणवत्ता सूचकांक",
+  "मासिक केंद्र गुणवत्ता निर्देशांक"
+ ],
+ "View data trust": [
+  "View data trust",
+  "डेटा विश्वसनीयता देखें",
+  "माहितीची विश्वासार्हता पाहा"
+ ],
+ "Monthly scores will appear after data is imported and reviewed.": [
+  "Monthly scores will appear after data is imported and reviewed.",
+  "डेटा आयात और समीक्षा के बाद मासिक अंक दिखेंगे।",
+  "आयात व तपासणीनंतर मासिक गुण दिसतील."
+ ],
+ "Centre confidence index": [
+  "Centre confidence index",
+  "केंद्र विश्वसनीयता सूचकांक",
+  "केंद्र विश्वासार्हता निर्देशांक"
+ ],
+ "Based on saved monthly DCS records": [
+  "Based on saved monthly DCS records",
+  "सहेजे मासिक डीसीएस रिकॉर्ड पर आधारित",
+  "जतन केलेल्या मासिक डीसीएस नोंदींवर आधारित"
+ ],
+ "Needs attention": [
+  "Needs attention",
+  "ध्यान दें",
+  "लक्ष द्या"
+ ],
+ "Items with a pending follow-up": [
+  "Items with a pending follow-up",
+  "लंबित अनुवर्ती कार्य",
+  "प्रलंबित पाठपुरावा"
+ ],
+ "All caught up": [
+  "All caught up",
+  "सभी काम पूरे",
+  "सर्व कामे पूर्ण"
+ ],
+ "No open follow-up actions are currently listed.": [
+  "No open follow-up actions are currently listed.",
+  "कोई अनुवर्ती कार्य बाकी नहीं है।",
+  "पाठपुराव्याचे कोणतेही काम बाकी नाही."
+ ],
+ "Open action centre": [
+  "Open action centre",
+  "कार्य केंद्र खोलें",
+  "कार्य केंद्र उघडा"
+ ],
+ "Centre snapshot": [
+  "Centre snapshot",
+  "केंद्र सारांश",
+  "केंद्र सारांश"
+ ],
+ "Current centre status across the selected district": [
+  "Current centre status across the selected district",
+  "चुने जिले के केंद्रों की स्थिति",
+  "निवडलेल्या जिल्ह्यातील केंद्रांची स्थिती"
+ ],
+ "Open district twin": [
+  "Open district twin",
+  "जिला मॉडल खोलें",
+  "जिल्हा प्रारूप उघडा"
+ ],
+ "Centre": [
+  "Centre",
+  "केंद्र",
+  "केंद्र"
+ ],
+ "Block": [
+  "Block",
+  "ब्लॉक",
+  "तालुका"
+ ],
+ "Children": [
+  "Children",
+  "बच्चे",
+  "बालके"
+ ],
+ "Open actions": [
+  "Open actions",
+  "खुले कार्य",
+  "प्रलंबित कामे"
+ ],
+ "Source": [
+  "Source",
+  "स्रोत",
+  "स्रोत"
+ ],
+ "Demo": [
+  "Demo",
+  "प्रदर्शन",
+  "नमुना"
+ ],
+ "Imported": [
+  "Imported",
+  "आयातित",
+  "आयात केलेले"
+ ],
+ "No centres yet": [
+  "No centres yet",
+  "अभी केंद्र नहीं हैं",
+  "अजून केंद्रे नाहीत"
+ ],
+ "Import a centre dataset to begin district monitoring.": [
+  "Import a centre dataset to begin district monitoring.",
+  "जिला निगरानी के लिए केंद्र डेटा आयात करें।",
+  "जिल्हा निरीक्षणासाठी केंद्रांची माहिती आयात करा."
+ ],
+ "Could not load DCS history": [
+  "Could not load DCS history",
+  "डीसीएस इतिहास नहीं मिला",
+  "डीसीएस इतिहास मिळाला नाही"
+ ],
+ "Data confidence refreshed": [
+  "Data confidence refreshed",
+  "डेटा विश्वसनीयता अपडेट हुई",
+  "माहितीची विश्वासार्हता अद्ययावत झाली"
+ ],
+ "Could not refresh scores": [
+  "Could not refresh scores",
+  "अंक अपडेट नहीं हुए",
+  "गुण अद्ययावत झाले नाहीत"
+ ],
+ "DATA QUALITY": [
+  "DATA QUALITY",
+  "डेटा गुणवत्ता",
+  "माहितीची गुणवत्ता"
+ ],
+ "Review measurement quality and centre-level reporting signals.": [
+  "Review measurement quality and centre-level reporting signals.",
+  "माप की गुणवत्ता और केंद्र की रिपोर्ट जाँचें।",
+  "मोजमापांची गुणवत्ता आणि केंद्राचे अहवाल तपासा."
+ ],
+ "Recalculate": [
+  "Recalculate",
+  "फिर गणना करें",
+  "पुन्हा गणना करा"
+ ],
+ "A supportive quality signal, not a performance penalty.": [
+  "A supportive quality signal, not a performance penalty.",
+  "गुणवत्ता संकेत सहायता के लिए है, दंड के लिए नहीं।",
+  "गुणवत्ता संकेत मदतीसाठी आहे, दंडासाठी नाही."
+ ],
+ "Scores are provisional engineering indicators. Benchmark fit and calibrated WHO/device checks remain unavailable until verified reference data and expert approval are supplied.": [
+  "Scores are provisional engineering indicators. Benchmark fit and calibrated WHO/device checks remain unavailable until verified reference data and expert approval are supplied.",
+  "अंक प्रारंभिक तकनीकी संकेत हैं। मानक मिलान और विश्व स्वास्थ्य संगठन व उपकरण की अंशांकित जाँच के लिए सत्यापित संदर्भ डेटा और विशेषज्ञ स्वीकृति आवश्यक हैं।",
+  "गुण हे प्राथमिक तांत्रिक संकेत आहेत. मानकाशी तुलना व जागतिक आरोग्य संघटना आणि उपकरणांच्या प्रमाणित तपासण्यांसाठी पडताळलेली संदर्भ माहिती व तज्ज्ञांची मान्यता आवश्यक आहे."
+ ],
+ "Centre quality overview": [
+  "Centre quality overview",
+  "केंद्र गुणवत्ता सारांश",
+  "केंद्र गुणवत्तेचा आढावा"
+ ],
+ "Latest saved period for each centre": [
+  "Latest saved period for each centre",
+  "हर केंद्र की नवीनतम सहेजी अवधि",
+  "प्रत्येक केंद्राचा शेवटचा जतन केलेला कालावधी"
+ ],
+ "Monthly index": [
+  "Monthly index",
+  "मासिक सूचकांक",
+  "मासिक निर्देशांक"
+ ],
+ "DCS": [
+  "DCS",
+  "डीसीएस",
+  "डीसीएस"
+ ],
+ "Plausibility": [
+  "Plausibility",
+  "संभाव्यता",
+  "संभाव्यता"
+ ],
+ "Heaping": [
+  "Heaping",
+  "अंक जमाव",
+  "अंकांची पुनरावृत्ती"
+ ],
+ "Velocity": [
+  "Velocity",
+  "बदलाव की गति",
+  "बदलाचा वेग"
+ ],
+ "Benchmark": [
+  "Benchmark",
+  "मानक",
+  "मानक"
+ ],
+ "Timeliness": [
+  "Timeliness",
+  "समयबद्धता",
+  "वेळेचे पालन"
+ ],
+ "Status": [
+  "Status",
+  "स्थिति",
+  "स्थिती"
+ ],
+ "/5 available": [
+  "/5 available",
+  "/5 उपलब्ध",
+  "/5 उपलब्ध"
+ ],
+ "Monthly DCS history": [
+  "Monthly DCS history",
+  "मासिक डीसीएस इतिहास",
+  "मासिक डीसीएस इतिहास"
+ ],
+ "Historical records are shown only after monthly recalculation.": [
+  "Historical records are shown only after monthly recalculation.",
+  "मासिक पुनर्गणना के बाद ही पुरानी प्रविष्टियाँ दिखेंगी।",
+  "मासिक पुनर्गणनेनंतरच जुन्या नोंदी दिसतील."
+ ],
+ "Centre ID": [
+  "Centre ID",
+  "केंद्र क्रमांक",
+  "केंद्र क्रमांक"
+ ],
+ "Period": [
+  "Period",
+  "अवधि",
+  "कालावधी"
+ ],
+ "Score": [
+  "Score",
+  "अंक",
+  "गुण"
+ ],
+ "Flags": [
+  "Flags",
+  "संकेत",
+  "संकेत"
+ ],
+ "No monthly history yet": [
+  "No monthly history yet",
+  "अभी मासिक इतिहास नहीं है",
+  "अद्याप मासिक इतिहास नाही"
+ ],
+ "Choose a month and recalculate to create a saved quality snapshot.": [
+  "Choose a month and recalculate to create a saved quality snapshot.",
+  "मासिक गुणवत्ता सहेजने के लिए महीना चुनकर फिर गणना करें।",
+  "गुणवत्ता नोंद जतन करण्यासाठी महिना निवडून पुनर्गणना करा."
+ ],
+ "CHILD RECORDS": [
+  "CHILD RECORDS",
+  "बाल रिकॉर्ड",
+  "बालकांच्या नोंदी"
+ ],
+ "Pseudonymous profiles and recorded measurements. No direct identifiers are displayed.": [
+  "Pseudonymous profiles and recorded measurements. No direct identifiers are displayed.",
+  "कोड आधारित प्रोफ़ाइल और माप। सीधी पहचान नहीं दिखाई जाती।",
+  "संकेतांकावर आधारित नोंदी आणि मोजमापे. थेट ओळख दाखवली जात नाही."
+ ],
+ "Search child or centre": [
+  "Search child or centre",
+  "बच्चा या केंद्र खोजें",
+  "बालक किंवा केंद्र शोधा"
+ ],
+ "Child profiles": [
+  "Child profiles",
+  "बाल प्रोफ़ाइल",
+  "बालकांच्या नोंदी"
+ ],
+ "records in this view": [
+  "records in this view",
+  "रिकॉर्ड दिख रहे हैं",
+  "नोंदी दिसत आहेत"
+ ],
+ "Minimum necessary data": [
+  "Minimum necessary data",
+  "केवल आवश्यक डेटा",
+  "केवळ आवश्यक माहिती"
+ ],
+ "Child reference": [
+  "Child reference",
+  "बाल संदर्भ",
+  "बालक क्रमांक"
+ ],
+ "Age": [
+  "Age",
+  "आयु",
+  "वय"
+ ],
+ "Sex": [
+  "Sex",
+  "लिंग",
+  "लिंग"
+ ],
+ "Latest weight": [
+  "Latest weight",
+  "नवीनतम वजन",
+  "ताजे वजन"
+ ],
+ "Latest measurement": [
+  "Latest measurement",
+  "नवीनतम माप",
+  "ताजे मोजमाप"
+ ],
+ "months": [
+  "months",
+  "महीने",
+  "महिने"
+ ],
+ "View": [
+  "View",
+  "देखें",
+  "पाहा"
+ ],
+ "No matching children": [
+  "No matching children",
+  "कोई बच्चा नहीं मिला",
+  "बालक सापडले नाही"
+ ],
+ "Try another search term or import an approved pseudonymous dataset.": [
+  "Try another search term or import an approved pseudonymous dataset.",
+  "दूसरा शब्द खोजें या स्वीकृत कोड आधारित डेटा आयात करें।",
+  "वेगळा शब्द शोधा किंवा मंजूर संकेतांकित माहिती आयात करा."
+ ],
+ "Checking growth estimate": [
+  "Checking growth estimate",
+  "विकास अनुमान की जाँच",
+  "वाढीचा अंदाज तपासत आहे"
+ ],
+ "Forecast not available": [
+  "Forecast not available",
+  "पूर्वानुमान उपलब्ध नहीं",
+  "अंदाज उपलब्ध नाही"
+ ],
+ "30-day estimated weight:": [
+  "30-day estimated weight:",
+  "30 दिन का अनुमानित वजन",
+  "३० दिवसांनंतरचे अंदाजित वजन"
+ ],
+ "Experimental estimate · Not a clinical assessment.": [
+  "Experimental estimate · Not a clinical assessment.",
+  "प्रयोगात्मक अनुमान · चिकित्सीय आकलन नहीं।",
+  "प्रायोगिक अंदाज · वैद्यकीय मूल्यांकन नाही."
+ ],
+ "Select a forecast to view the available result.": [
+  "Select a forecast to view the available result.",
+  "परिणाम देखने के लिए पूर्वानुमान चुनें।",
+  "परिणाम पाहण्यासाठी अंदाज निवडा."
+ ],
+ "File checked": [
+  "File checked",
+  "फ़ाइल जाँची गई",
+  "फाइल तपासली"
+ ],
+ "Could not check file": [
+  "Could not check file",
+  "फ़ाइल जाँच नहीं हुई",
+  "फाइल तपासता आली नाही"
+ ],
+ "Import completed": [
+  "Import completed",
+  "आयात पूरा हुआ",
+  "आयात पूर्ण झाली"
+ ],
+ "Records saved": [
+  "Records saved",
+  "रिकॉर्ड सहेजे गए",
+  "नोंदी जतन केल्या"
+ ],
+ "Import failed": [
+  "Import failed",
+  "आयात असफल",
+  "आयात अयशस्वी"
+ ],
+ "DATA INTAKE": [
+  "DATA INTAKE",
+  "डेटा प्रविष्टि",
+  "माहिती संकलन"
+ ],
+ "Import records": [
+  "Import records",
+  "रिकॉर्ड आयात करें",
+  "नोंदी आयात करा"
+ ],
+ "Bring in public district aggregates or authorised pseudonymous measurements.": [
+  "Bring in public district aggregates or authorised pseudonymous measurements.",
+  "सार्वजनिक जिला आँकड़े या अधिकृत कोड आधारित माप जोड़ें।",
+  "सार्वजनिक जिल्हा आकडेवारी किंवा अधिकृत संकेतांकित मोजमापे जोडा."
+ ],
+ "CSV · UTF 8 · 10 MB max": [
+  "CSV · UTF 8 · 10 MB max",
+  "CSV · UTF 8 · अधिकतम 10 एमबी",
+  "CSV · UTF 8 · कमाल १० एमबी"
+ ],
+ "Choose a dataset": [
+  "Choose a dataset",
+  "डेटासेट चुनें",
+  "माहिती संच निवडा"
+ ],
+ "Direct identifiers are rejected. Please remove names, phone numbers, addresses and Aadhaar fields before selecting a file.": [
+  "Direct identifiers are rejected. Please remove names, phone numbers, addresses and Aadhaar fields before selecting a file.",
+  "सीधे पहचान वाले विवरण स्वीकार नहीं होंगे। फ़ाइल से नाम, फ़ोन, पते और आधार हटाएँ।",
+  "थेट ओळख दर्शवणारे तपशील स्वीकारले जाणार नाहीत. फाइलमधून नावे, फोन, पत्ते आणि आधार क्रमांक काढा."
+ ],
+ "Dataset type": [
+  "Dataset type",
+  "डेटा का प्रकार",
+  "माहितीचा प्रकार"
+ ],
+ "Anganwadi centre register": [
+  "Anganwadi centre register",
+  "आंगनवाड़ी केंद्र रजिस्टर",
+  "अंगणवाडी केंद्र नोंदवही"
+ ],
+ "District level aggregate indicators": [
+  "District level aggregate indicators",
+  "जिला स्तरीय समेकित संकेतक",
+  "जिल्हास्तरीय एकत्रित निर्देशक"
+ ],
+ "Pseudonymous child measurements": [
+  "Pseudonymous child measurements",
+  "कोड आधारित बाल माप",
+  "संकेतांकित बाल मोजमापे"
+ ],
+ "Source URL (optional but recommended)": [
+  "Source URL (optional but recommended)",
+  "स्रोत लिंक (वैकल्पिक, पर सुझाई गई)",
+  "स्रोत दुवा (ऐच्छिक, शिफारस केलेला)"
+ ],
+ "Check file": [
+  "Check file",
+  "फ़ाइल जाँचें",
+  "फाइल तपासा"
+ ],
+ "total": [
+  "total",
+  "कुल",
+  "एकूण"
+ ],
+ "valid": [
+  "valid",
+  "मान्य",
+  "वैध"
+ ],
+ "duplicates": [
+  "duplicates",
+  "दोहराव",
+  "दुबार"
+ ],
+ "errors": [
+  "errors",
+  "त्रुटियाँ",
+  "त्रुटी"
+ ],
+ "Row": [
+  "Row",
+  "पंक्ति",
+  "ओळ"
+ ],
+ "CSV column guide": [
+  "CSV column guide",
+  "सीएसवी कॉलम मार्गदर्शिका",
+  "सीएसव्ही स्तंभ मार्गदर्शक"
+ ],
+ "Download the matching template, then replace the example row with verified data.": [
+  "Download the matching template, then replace the example row with verified data.",
+  "सही टेम्पलेट डाउनलोड करें और नमूना पंक्ति की जगह सत्यापित डेटा भरें।",
+  "योग्य नमुना डाउनलोड करा व उदाहरणाच्या ओळीऐवजी पडताळलेली माहिती भरा."
+ ],
+ "Download template": [
+  "Download template",
+  "टेम्पलेट डाउनलोड करें",
+  "नमुना डाउनलोड करा"
+ ],
+ "Import centres first, then district aggregates and authorised pseudonymous measurements. map_x and map_y are optional schematic positions from 0 to 100, not geographic coordinates.": [
+  "Import centres first, then district aggregates and authorised pseudonymous measurements. map_x and map_y are optional schematic positions from 0 to 100, not geographic coordinates.",
+  "पहले केंद्र, फिर जिला आँकड़े और अधिकृत कोड आधारित माप आयात करें। map_x और map_y 0 से 100 के वैकल्पिक सांकेतिक स्थान हैं।",
+  "आधी केंद्रे, नंतर जिल्हा आकडेवारी व अधिकृत संकेतांकित मोजमापे आयात करा. map_x आणि map_y या ० ते १०० मधील ऐच्छिक सांकेतिक जागा आहेत."
+ ],
+ "Action updated": [
+  "Action updated",
+  "कार्य अपडेट हुआ",
+  "काम अद्ययावत झाले"
+ ],
+ "Could not update action": [
+  "Could not update action",
+  "कार्य अपडेट नहीं हुआ",
+  "काम अद्ययावत झाले नाही"
+ ],
+ "FIELD FOLLOW UP": [
+  "FIELD FOLLOW UP",
+  "क्षेत्रीय अनुवर्ती कार्य",
+  "क्षेत्रीय पाठपुरावा"
+ ],
+ "Action & referral centre": [
+  "Action & referral centre",
+  "कार्य और रेफरल केंद्र",
+  "काम व संदर्भ केंद्र"
+ ],
+ "Review assigned work and unresolved referral journeys.": [
+  "Review assigned work and unresolved referral journeys.",
+  "सौंपे गए कार्य और लंबित रेफरल जाँचें।",
+  "सोपवलेली कामे व प्रलंबित संदर्भ तपासा."
+ ],
+ "Actions": [
+  "Actions",
+  "कार्य",
+  "कामे"
+ ],
+ "Update status after the activity is completed.": [
+  "Update status after the activity is completed.",
+  "कार्य पूरा होने पर स्थिति बदलें।",
+  "काम पूर्ण झाल्यावर स्थिती बदला."
+ ],
+ "Due": [
+  "Due",
+  "नियत तारीख",
+  "नियोजित तारीख"
+ ],
+ "not set": [
+  "not set",
+  "तय नहीं",
+  "ठरलेले नाही"
+ ],
+ "· Owner:": [
+  "· Owner:",
+  "· ज़िम्मेदारी",
+  "· जबाबदारी"
+ ],
+ "Complete": [
+  "Complete",
+  "पूरा करें",
+  "पूर्ण करा"
+ ],
+ "No open actions": [
+  "No open actions",
+  "कोई लंबित कार्य नहीं",
+  "प्रलंबित कामे नाहीत"
+ ],
+ "New review tasks will appear here.": [
+  "New review tasks will appear here.",
+  "नए समीक्षा कार्य यहाँ दिखेंगे।",
+  "नवीन आढावा कामे येथे दिसतील."
+ ],
+ "Referral register": [
+  "Referral register",
+  "रेफरल रजिस्टर",
+  "संदर्भ नोंदवही"
+ ],
+ "See the latest status and outstanding follow-ups.": [
+  "See the latest status and outstanding follow-ups.",
+  "नवीनतम स्थिति और लंबित कार्य देखें।",
+  "ताजी स्थिती आणि बाकी पाठपुरावा पाहा."
+ ],
+ "Child": [
+  "Child",
+  "बच्चा",
+  "बालक"
+ ],
+ "Facility": [
+  "Facility",
+  "स्वास्थ्य संस्था",
+  "आरोग्य संस्था"
+ ],
+ "Referred": [
+  "Referred",
+  "रेफर किया गया",
+  "संदर्भित"
+ ],
+ "Last follow-up": [
+  "Last follow-up",
+  "अंतिम अनुवर्ती भेंट",
+  "मागील पाठपुरावा"
+ ],
+ "Enter the verified outcome": [
+  "Enter the verified outcome",
+  "सत्यापित परिणाम दर्ज करें",
+  "पडताळलेला परिणाम नोंदवा"
+ ],
+ "Outcome required": [
+  "Outcome required",
+  "परिणाम आवश्यक है",
+  "परिणाम आवश्यक आहे"
+ ],
+ "Referral updated": [
+  "Referral updated",
+  "रेफरल अपडेट हुआ",
+  "संदर्भ अद्ययावत झाला"
+ ],
+ "Could not update referral": [
+  "Could not update referral",
+  "रेफरल अपडेट नहीं हुआ",
+  "संदर्भ अद्ययावत झाला नाही"
+ ],
+ "Acknowledged": [
+  "Acknowledged",
+  "स्वीकृत",
+  "स्वीकारले"
+ ],
+ "Follow up": [
+  "Follow up",
+  "अनुवर्ती कार्य",
+  "पाठपुरावा"
+ ],
+ "Closed": [
+  "Closed",
+  "बंद",
+  "बंद"
+ ],
+ "Cancelled": [
+  "Cancelled",
+  "रद्द",
+  "रद्द"
+ ],
+ "No referrals": [
+  "No referrals",
+  "कोई रेफरल नहीं",
+  "संदर्भ नाहीत"
+ ],
+ "Referral records will appear here when created.": [
+  "Referral records will appear here when created.",
+  "नए रेफरल यहाँ दिखेंगे।",
+  "नवीन संदर्भ येथे दिसतील."
+ ],
+ "GROWTH INTELLIGENCE": [
+  "GROWTH INTELLIGENCE",
+  "विकास विश्लेषण",
+  "वाढीचे विश्लेषण"
+ ],
+ "Review the availability of 30-day weight estimates.": [
+  "Review the availability of 30-day weight estimates.",
+  "30 दिन के वजन अनुमान की उपलब्धता जाँचें।",
+  "३० दिवसांच्या वजन अंदाजाची उपलब्धता तपासा."
+ ],
+ "Estimates support professional review and do not establish a diagnosis.": [
+  "Estimates support professional review and do not establish a diagnosis.",
+  "अनुमान पेशेवर समीक्षा में सहायक हैं, निदान नहीं करते।",
+  "अंदाज तज्ज्ञांच्या आढाव्यासाठी आहेत. ते निदान करत नाहीत."
+ ],
+ "DISTRICT DIGITAL TWIN": [
+  "DISTRICT DIGITAL TWIN",
+  "जिला डिजिटल मॉडल",
+  "जिल्ह्याचे डिजिटल प्रारूप"
+ ],
+ "District operations view": [
+  "District operations view",
+  "जिला संचालन दृश्य",
+  "जिल्हा कामकाज दृश्य"
+ ],
+ "Explore centre status and operational coverage.": [
+  "Explore centre status and operational coverage.",
+  "केंद्र स्थिति और सेवा पहुँच देखें।",
+  "केंद्राची स्थिती व सेवा व्याप्ती पाहा."
+ ],
+ "Schematic locations": [
+  "Schematic locations",
+  "सांकेतिक स्थान",
+  "सांकेतिक स्थाने"
+ ],
+ "SELECTED CENTRE": [
+  "SELECTED CENTRE",
+  "चयनित केंद्र",
+  "निवडलेले केंद्र"
+ ],
+ "Enrolled children": [
+  "Enrolled children",
+  "पंजीकृत बच्चे",
+  "नोंदणीकृत बालके"
+ ],
+ "AWW count": [
+  "AWW count",
+  "आंगनवाड़ी कार्यकर्ता संख्या",
+  "अंगणवाडी सेविका संख्या"
+ ],
+ "Select a centre": [
+  "Select a centre",
+  "केंद्र चुनें",
+  "केंद्र निवडा"
+ ],
+ "Choose a marker in the district view.": [
+  "Choose a marker in the district view.",
+  "जिला दृश्य में चिह्न चुनें।",
+  "जिल्हा दृश्यात चिन्ह निवडा."
+ ],
+ "Geographic accuracy notice": [
+  "Geographic accuracy notice",
+  "भौगोलिक सटीकता सूचना",
+  "भौगोलिक अचूकतेची सूचना"
+ ],
+ "Marker positions are schematic until verified public geographic coordinates are loaded. Individual child records are never plotted on this view.": [
+  "Marker positions are schematic until verified public geographic coordinates are loaded. Individual child records are never plotted on this view.",
+  "सत्यापित निर्देशांक आने तक स्थान सांकेतिक हैं। व्यक्तिगत बाल रिकॉर्ड यहाँ नहीं दिखते।",
+  "पडताळलेले निर्देशांक मिळेपर्यंत स्थाने सांकेतिक आहेत. वैयक्तिक बाल नोंदी येथे दिसत नाहीत."
+ ],
+ "Could not open district study": [
+  "Could not open district study",
+  "जिला अध्ययन नहीं खुला",
+  "जिल्हा अभ्यास उघडला नाही"
+ ],
+ "Nandurbar district study": [
+  "Nandurbar district study",
+  "नंदुरबार जिला अध्ययन",
+  "नंदुरबार जिल्हा अभ्यास"
+ ],
+ "Historical public observations and illustrative scenario comparisons": [
+  "Historical public observations and illustrative scenario comparisons",
+  "पुराने सार्वजनिक आँकड़े और उदाहरण परिदृश्यों की तुलना",
+  "जुनी सार्वजनिक आकडेवारी व नमुना परिस्थितींची तुलना"
+ ],
+ "Explore district study": [
+  "Explore district study",
+  "जिला अध्ययन देखें",
+  "जिल्हा अभ्यास पाहा"
+ ],
+ "Demand assumptions": [
+  "Demand assumptions",
+  "मांग की मान्यताएँ",
+  "मागणीची गृहितके"
+ ],
+ "Low": [
+  "Low",
+  "कम",
+  "कमी"
+ ],
+ "Typical": [
+  "Typical",
+  "सामान्य",
+  "सामान्य"
+ ],
+ "High": [
+  "High",
+  "अधिक",
+  "जास्त"
+ ],
+ "20 repeated runs": [
+  "20 repeated runs",
+  "20 बार परीक्षण",
+  "२० चाचण्या"
+ ],
+ "within target": [
+  "within target",
+  "लक्ष्य के भीतर",
+  "लक्ष्यात"
+ ],
+ "median first visit": [
+  "median first visit",
+  "पहली भेंट का मध्यक",
+  "पहिल्या भेटीचा मध्यांक"
+ ],
+ "pending tasks": [
+  "pending tasks",
+  "लंबित काम",
+  "प्रलंबित कामे"
+ ],
+ "Scenarios completed": [
+  "Scenarios completed",
+  "परिदृश्य पूरे हुए",
+  "चाचण्या पूर्ण झाल्या"
+ ],
+ "Simulation could not run": [
+  "Simulation could not run",
+  "सिमुलेशन नहीं चला",
+  "अनुकरण चालले नाही"
+ ],
+ "WHAT IF LAB": [
+  "WHAT IF LAB",
+  "परिदृश्य परीक्षण",
+  "पर्याय चाचणी"
+ ],
+ "Explore operational scenarios": [
+  "Explore operational scenarios",
+  "संचालन के विकल्प देखें",
+  "कामकाजाचे पर्याय पाहा"
+ ],
+ "Adjust workload and resource assumptions to compare possible service patterns.": [
+  "Adjust workload and resource assumptions to compare possible service patterns.",
+  "कार्यभार और संसाधन बदलकर संभावित सेवा की तुलना करें।",
+  "कामाचा भार व साधने बदलून संभाव्य सेवांची तुलना करा."
+ ],
+ "Illustrative until calibrated": [
+  "Illustrative until calibrated",
+  "अंशांकन तक केवल उदाहरण",
+  "प्रमाणीकरणापर्यंत फक्त उदाहरण"
+ ],
+ "Scenario assumptions": [
+  "Scenario assumptions",
+  "परिदृश्य की मान्यताएँ",
+  "परिस्थितीची गृहितके"
+ ],
+ "Change one or more operating conditions.": [
+  "Change one or more operating conditions.",
+  "एक या अधिक स्थितियाँ बदलें।",
+  "एक किंवा अधिक अटी बदला."
+ ],
+ "Simulation horizon": [
+  "Simulation horizon",
+  "सिमुलेशन अवधि",
+  "अनुकरण कालावधी"
+ ],
+ "14 days": [
+  "14 days",
+  "14 दिन",
+  "१४ दिवस"
+ ],
+ "30 days": [
+  "30 days",
+  "30 दिन",
+  "३० दिवस"
+ ],
+ "60 days": [
+  "60 days",
+  "60 दिन",
+  "६० दिवस"
+ ],
+ "Run scenario comparison": [
+  "Run scenario comparison",
+  "परिदृश्यों की तुलना करें",
+  "परिस्थितींची तुलना करा"
+ ],
+ "Scenario comparison": [
+  "Scenario comparison",
+  "परिदृश्य तुलना",
+  "परिस्थितींची तुलना"
+ ],
+ "Eight scenarios · three demand levels · repeated scenario runs": [
+  "Eight scenarios · three demand levels · repeated scenario runs",
+  "आठ विकल्प · मांग के तीन स्तर · दोहराए परीक्षण",
+  "आठ पर्याय · मागणीचे तीन स्तर · पुनरावृत्त चाचण्या"
+ ],
+ "Scenario analysis": [
+  "Scenario analysis",
+  "परिदृश्य विश्लेषण",
+  "परिस्थिती विश्लेषण"
+ ],
+ "Running scenarios": [
+  "Running scenarios",
+  "परीक्षण चल रहे हैं",
+  "चाचण्या सुरू आहेत"
+ ],
+ "Demand level": [
+  "Demand level",
+  "मांग का स्तर",
+  "मागणीचा स्तर"
+ ],
+ "cases ·": [
+  "cases ·",
+  "मामले ·",
+  "प्रकरणे ·"
+ ],
+ "runs": [
+  "runs",
+  "परीक्षण",
+  "चाचण्या"
+ ],
+ "mean first visit": [
+  "mean first visit",
+  "पहली भेंट का औसत समय",
+  "पहिल्या भेटीची सरासरी वेळ"
+ ],
+ "worker use est.": [
+  "worker use est.",
+  "अनुमानित कार्यकर्ता उपयोग",
+  "अंदाजित कर्मचारी वापर"
+ ],
+ "Scenario order uses the same seed set for a fair comparison. Change assumptions and rerun to explore sensitivity.": [
+  "Scenario order uses the same seed set for a fair comparison. Change assumptions and rerun to explore sensitivity.",
+  "निष्पक्ष तुलना के लिए एक जैसे आरंभिक मान हैं। मान्यताएँ बदलकर दोबारा चलाएँ।",
+  "निष्पक्ष तुलनेसाठी समान आरंभिक मूल्ये आहेत. गृहितके बदलून पुन्हा चालवा."
+ ],
+ "No scenario run yet": [
+  "No scenario run yet",
+  "अभी परीक्षण नहीं हुआ",
+  "अद्याप चाचणी नाही"
+ ],
+ "Choose your assumptions and run the comparison to see the baseline and alternative operating scenarios.": [
+  "Choose your assumptions and run the comparison to see the baseline and alternative operating scenarios.",
+  "मूल और वैकल्पिक स्थितियाँ देखने के लिए मान्यताएँ चुनकर तुलना करें।",
+  "मूळ व पर्यायी परिस्थिती पाहण्यासाठी गृहितके निवडून तुलना करा."
+ ],
+ "Could not load accounts": [
+  "Could not load accounts",
+  "खाते नहीं मिले",
+  "खाती मिळाली नाहीत"
+ ],
+ "Account created": [
+  "Account created",
+  "खाता बनाया गया",
+  "खाते तयार झाले"
+ ],
+ "Could not create account": [
+  "Could not create account",
+  "खाता नहीं बना",
+  "खाते तयार झाले नाही"
+ ],
+ "TEAM ACCESS": [
+  "TEAM ACCESS",
+  "टीम की पहुँच",
+  "पथकाचा प्रवेश"
+ ],
+ "Create accounts and assign each person to the right workspace.": [
+  "Create accounts and assign each person to the right workspace.",
+  "खाते बनाएँ और हर सदस्य को सही कार्यक्षेत्र दें।",
+  "खाती तयार करा व प्रत्येकाला योग्य कार्यक्षेत्र द्या."
+ ],
+ "Administrator managed": [
+  "Administrator managed",
+  "प्रशासक द्वारा प्रबंधित",
+  "प्रशासकाच्या नियंत्रणात"
+ ],
+ "Create an account": [
+  "Create an account",
+  "खाता बनाएँ",
+  "खाते तयार करा"
+ ],
+ "Use a unique email and a strong password. Worker accounts need a centre. CDPO accounts are limited to one district and block.": [
+  "Use a unique email and a strong password. Worker accounts need a centre. CDPO accounts are limited to one district and block.",
+  "अलग ईमेल और मज़बूत पासवर्ड रखें। कार्यकर्ता के लिए केंद्र और सीडीपीओ के लिए एक जिला और ब्लॉक आवश्यक हैं।",
+  "वेगळा ईमेल आणि सुरक्षित पासवर्ड वापरा. कर्मचाऱ्यांना केंद्र आणि सीडीपीओला एक जिल्हा व तालुका आवश्यक आहे."
+ ],
+ "Full name": [
+  "Full name",
+  "पूरा नाम",
+  "पूर्ण नाव"
+ ],
+ "Team member name": [
+  "Team member name",
+  "टीम सदस्य का नाम",
+  "पथक सदस्याचे नाव"
+ ],
+ "Email address": [
+  "Email address",
+  "ईमेल पता",
+  "ईमेल पत्ता"
+ ],
+ "Temporary password": [
+  "Temporary password",
+  "अस्थायी पासवर्ड",
+  "तात्पुरता पासवर्ड"
+ ],
+ "At least 12 characters": [
+  "At least 12 characters",
+  "कम से कम 12 अक्षर",
+  "किमान १२ अक्षरे"
+ ],
+ "Role": [
+  "Role",
+  "भूमिका",
+  "भूमिका"
+ ],
+ "ASHA": [
+  "ASHA",
+  "आशा",
+  "आशा"
+ ],
+ "ANM": [
+  "ANM",
+  "एएनएम",
+  "एएनएम"
+ ],
+ "Anganwadi Worker": [
+  "Anganwadi Worker",
+  "आंगनवाड़ी कार्यकर्ता",
+  "अंगणवाडी सेविका"
+ ],
+ "Supervisor": [
+  "Supervisor",
+  "पर्यवेक्षक",
+  "पर्यवेक्षक"
+ ],
+ "CDPO": [
+  "CDPO",
+  "सीडीपीओ",
+  "सीडीपीओ"
+ ],
+ "District Officer": [
+  "District Officer",
+  "जिला अधिकारी",
+  "जिल्हा अधिकारी"
+ ],
+ "District Administrator": [
+  "District Administrator",
+  "जिला प्रशासक",
+  "जिल्हा प्रशासक"
+ ],
+ "Choose a centre": [
+  "Choose a centre",
+  "केंद्र चुनें",
+  "केंद्र निवडा"
+ ],
+ "Choose a district": [
+  "Choose a district",
+  "जिला चुनें",
+  "जिल्हा निवडा"
+ ],
+ "Choose a block": [
+  "Choose a block",
+  "ब्लॉक चुनें",
+  "तालुका निवडा"
+ ],
+ "Create account": [
+  "Create account",
+  "खाता बनाएँ",
+  "खाते तयार करा"
+ ],
+ "Import the centre register before creating Anganwadi Worker accounts.": [
+  "Import the centre register before creating Anganwadi Worker accounts.",
+  "कार्यकर्ता खाता बनाने से पहले केंद्र रजिस्टर आयात करें।",
+  "कर्मचारी खाते तयार करण्यापूर्वी केंद्र नोंदवही आयात करा."
+ ],
+ "Registered accounts": [
+  "Registered accounts",
+  "पंजीकृत खाते",
+  "नोंदणीकृत खाती"
+ ],
+ "Role, area and account status": [
+  "Role, area and account status",
+  "भूमिका, क्षेत्र और खाते की स्थिति",
+  "भूमिका, क्षेत्र आणि खात्याची स्थिती"
+ ],
+ "Refresh": [
+  "Refresh",
+  "ताज़ा करें",
+  "अद्ययावत करा"
+ ],
+ "Name": [
+  "Name",
+  "नाम",
+  "नाव"
+ ],
+ "Email": [
+  "Email",
+  "ईमेल",
+  "ईमेल"
+ ],
+ "Assigned area": [
+  "Assigned area",
+  "निर्धारित क्षेत्र",
+  "नेमलेले क्षेत्र"
+ ],
+ "No accounts": [
+  "No accounts",
+  "कोई खाता नहीं",
+  "खाती नाहीत"
+ ],
+ "Create the first team account above.": [
+  "Create the first team account above.",
+  "ऊपर पहला टीम खाता बनाएँ।",
+  "वर पथकाचे पहिले खाते तयार करा."
+ ],
+ "Could not load district data": [
+  "Could not load district data",
+  "जिला डेटा नहीं मिला",
+  "जिल्हा माहिती मिळाली नाही"
+ ],
+ "PUBLIC AGGREGATE DATA": [
+  "PUBLIC AGGREGATE DATA",
+  "सार्वजनिक समेकित डेटा",
+  "सार्वजनिक एकत्रित माहिती"
+ ],
+ "District data library": [
+  "District data library",
+  "जिला डेटा संग्रह",
+  "जिल्हा माहिती संग्रह"
+ ],
+ "Review imported district indicators with their source and reporting period.": [
+  "Review imported district indicators with their source and reporting period.",
+  "स्रोत और रिपोर्ट अवधि के साथ जिला संकेतक जाँचें।",
+  "स्रोत व अहवाल कालावधीसह जिल्हा निर्देशक तपासा."
+ ],
+ "Search district or indicator": [
+  "Search district or indicator",
+  "जिला या संकेतक खोजें",
+  "जिल्हा किंवा निर्देशक शोधा"
+ ],
+ "Imported indicators": [
+  "Imported indicators",
+  "आयातित संकेतक",
+  "आयात केलेले निर्देशक"
+ ],
+ "records shown · source provenance retained": [
+  "records shown · source provenance retained",
+  "रिकॉर्ड · स्रोत सुरक्षित",
+  "नोंदी · स्रोत जतन केले"
+ ],
+ "District": [
+  "District",
+  "जिला",
+  "जिल्हा"
+ ],
+ "Code": [
+  "Code",
+  "कोड",
+  "संकेतांक"
+ ],
+ "Indicator": [
+  "Indicator",
+  "संकेतक",
+  "निर्देशक"
+ ],
+ "Value": [
+  "Value",
+  "मान",
+  "मूल्य"
+ ],
+ "Provenance": [
+  "Provenance",
+  "मूल स्रोत",
+  "मूळ स्रोत"
+ ],
+ "No district indicators imported": [
+  "No district indicators imported",
+  "जिला संकेतक आयात नहीं हुए",
+  "जिल्हा निर्देशक आयात केलेले नाहीत"
+ ],
+ "Use Data imports to add a public monthly district CSV. The import preview will check its columns and values.": [
+  "Use Data imports to add a public monthly district CSV. The import preview will check its columns and values.",
+  "डेटा आयात से जिले की सार्वजनिक मासिक सीएसवी जोड़ें। पूर्वावलोकन में कॉलम और मान जाँचे जाएँगे।",
+  "माहिती आयातमधून जिल्ह्याची मासिक सार्वजनिक सीएसव्ही जोडा. पूर्वदृश्यात स्तंभ आणि मूल्ये तपासली जातील."
+ ],
+ "The import completed, but this page could not refresh. Use Refresh to load the latest view.": [
+  "The import completed, but this page could not refresh. Use Refresh to load the latest view.",
+  "आयात पूरा हुआ। नया डेटा देखने के लिए ताज़ा करें।",
+  "आयात पूर्ण झाली. नवीन माहितीसाठी पान अद्ययावत करा."
+ ],
+ "Add a short verified outcome before closing the referral.": [
+  "Add a short verified outcome before closing the referral.",
+  "रेफरल बंद करने से पहले संक्षिप्त सत्यापित परिणाम भरें।",
+  "संदर्भ बंद करण्यापूर्वी पडताळलेला परिणाम थोडक्यात नोंदवा."
+ ],
+ "Eight scenarios were compared across three demand levels.": [
+  "Eight scenarios were compared across three demand levels.",
+  "मांग के तीन स्तरों पर आठ विकल्पों की तुलना हुई।",
+  "मागणीच्या तीन स्तरांवर आठ पर्यायांची तुलना झाली."
+ ],
+ "The team member can now sign in.": [
+  "The team member can now sign in.",
+  "सदस्य अब साइन इन कर सकता है।",
+  "सदस्य आता साइन इन करू शकतो."
+ ],
+ "Enter service details": [
+  "Enter service details",
+  "सेवा विवरण भरें",
+  "सेवेचा तपशील भरा"
+ ],
+ "Could not save": [
+  "Could not save",
+  "सहेजा नहीं गया",
+  "जतन झाले नाही"
+ ],
+ "Register pregnancy": [
+  "Register pregnancy",
+  "गर्भावस्था दर्ज करें",
+  "गर्भधारणा नोंदवा"
+ ],
+ "Service": [
+  "Service",
+  "सेवा",
+  "सेवा"
+ ],
+ "Pregnancy reference": [
+  "Pregnancy reference",
+  "गर्भावस्था कोड",
+  "गर्भधारणा क्रमांक"
+ ],
+ "Expected delivery": [
+  "Expected delivery",
+  "संभावित प्रसव",
+  "अपेक्षित प्रसूती"
+ ],
+ "Link child": [
+  "Link child",
+  "बच्चा जोड़ें",
+  "बालक जोडा"
+ ],
+ "Optional": [
+  "Optional",
+  "वैकल्पिक",
+  "ऐच्छिक"
+ ],
+ "Use references only. Omit names and contact details.": [
+  "Use references only. Omit names and contact details.",
+  "केवल कोड लिखें। नाम और संपर्क विवरण न डालें।",
+  "फक्त संकेतांक वापरा. नावे आणि संपर्क तपशील टाळा."
+ ],
+ "Next team": [
+  "Next team",
+  "अगली टीम",
+  "पुढील पथक"
+ ],
+ "Follow-up date": [
+  "Follow-up date",
+  "अगली भेंट की तारीख",
+  "पुढील भेटीची तारीख"
+ ],
+ "Cancel": [
+  "Cancel",
+  "रद्द करें",
+  "रद्द करा"
+ ],
+ "Loading": [
+  "Loading",
+  "लोड हो रहा है",
+  "लोड होत आहे"
+ ],
+ "Search reference": [
+  "Search reference",
+  "कोड खोजें",
+  "क्रमांक शोधा"
+ ],
+ "No matching records": [
+  "No matching records",
+  "कोई रिकॉर्ड नहीं मिला",
+  "नोंद सापडली नाही"
+ ],
+ "Pending": [
+  "Pending",
+  "लंबित",
+  "प्रलंबित"
+ ],
+ "Select a record to review care history.": [
+  "Select a record to review care history.",
+  "देखभाल इतिहास के लिए रिकॉर्ड चुनें।",
+  "सेवेचा इतिहास पाहण्यासाठी नोंद निवडा."
+ ],
+ "Record service": [
+  "Record service",
+  "सेवा दर्ज करें",
+  "सेवा नोंदवा"
+ ],
+ "Linked child": [
+  "Linked child",
+  "जुड़ा बच्चा",
+  "जोडलेले बालक"
+ ],
+ "Next follow-up": [
+  "Next follow-up",
+  "अगली भेंट",
+  "पुढील भेट"
+ ],
+ "Care history": [
+  "Care history",
+  "देखभाल इतिहास",
+  "सेवेचा इतिहास"
+ ],
+ "Child referrals": [
+  "Child referrals",
+  "बाल रेफरल",
+  "बालकांचे संदर्भ"
+ ],
+ "No pending tasks": [
+  "No pending tasks",
+  "कोई लंबित काम नहीं",
+  "प्रलंबित कामे नाहीत"
+ ],
+ "Duplicate date": [
+  "Duplicate date",
+  "दोहराई गई तारीख",
+  "दुबार तारीख"
+ ],
+ "Large weight change": [
+  "Large weight change",
+  "वजन में बड़ा बदलाव",
+  "वजनात मोठा बदल"
+ ],
+ "Repeated weight": [
+  "Repeated weight",
+  "बार-बार समान वजन",
+  "वारंवार समान वजन"
+ ],
+ "Missing recent measurement": [
+  "Missing recent measurement",
+  "हाल का माप नहीं",
+  "अलीकडील मोजमाप नाही"
+ ],
+ "Could not load your centre": [
+  "Could not load your centre",
+  "केंद्र नहीं खुला",
+  "केंद्र उघडले नाही"
+ ],
+ "FICTIONAL DEMONSTRATION": [
+  "FICTIONAL DEMONSTRATION",
+  "काल्पनिक प्रदर्शन",
+  "काल्पनिक प्रात्यक्षिक"
+ ],
+ "ASSIGNED RECORDS": [
+  "ASSIGNED RECORDS",
+  "निर्धारित रिकॉर्ड",
+  "नेमलेल्या नोंदी"
+ ],
+ "Review evidence and coordinate professional follow-up. Not a diagnosis.": [
+  "Review evidence and coordinate professional follow-up. Not a diagnosis.",
+  "साक्ष्य जाँचें और पेशेवर अनुवर्ती कार्य तय करें। यह निदान नहीं है।",
+  "पुरावे तपासा व तज्ज्ञांच्या पाठपुराव्याचे नियोजन करा. हे निदान नाही."
+ ],
+ "Verification flags": [
+  "Verification flags",
+  "सत्यापन संकेत",
+  "पडताळणी संकेत"
+ ],
+ "Centre confidence and workload": [
+  "Centre confidence and workload",
+  "केंद्र विश्वसनीयता और कार्यभार",
+  "केंद्र विश्वासार्हता व कामाचा भार"
+ ],
+ "Evidence requiring review": [
+  "Evidence requiring review",
+  "समीक्षा योग्य साक्ष्य",
+  "तपासायचे पुरावे"
+ ],
+ "No gain across three records": [
+  "No gain across three records",
+  "तीन मापों में वजन नहीं बढ़ा",
+  "तीन मोजमापांत वजन वाढले नाही"
+ ],
+ "No flags in loaded records": [
+  "No flags in loaded records",
+  "इन रिकॉर्ड में कोई संकेत नहीं",
+  "या नोंदींमध्ये संकेत नाहीत"
+ ],
+ "Weight (kg)": [
+  "Weight (kg)",
+  "वजन (किलो)",
+  "वजन (किलो)"
+ ],
+ "Assigned work": [
+  "Assigned work",
+  "सौंपा गया काम",
+  "सोपवलेले काम"
+ ],
+ "Could not update task": [
+  "Could not update task",
+  "काम अपडेट नहीं हुआ",
+  "काम अद्ययावत झाले नाही"
+ ],
+ "Welcome to PoshanSetu": [
+  "Welcome to PoshanSetu",
+  "पोषणसेतु में स्वागत है",
+  "पोषणसेतूमध्ये स्वागत आहे"
+ ],
+ "Sign in failed": [
+  "Sign in failed",
+  "साइन इन असफल",
+  "साइन इन अयशस्वी"
+ ],
+ "Welcome back": [
+  "Welcome back",
+  "स्वागत है",
+  "पुन्हा स्वागत आहे"
+ ],
+ "Sign in to open your assigned workspace and save authorised records.": [
+  "Sign in to open your assigned workspace and save authorised records.",
+  "निर्धारित कार्यक्षेत्र खोलने और अधिकृत रिकॉर्ड सहेजने के लिए साइन इन करें।",
+  "नेमलेले कार्यक्षेत्र उघडण्यासाठी व अधिकृत नोंदी जतन करण्यासाठी साइन इन करा."
+ ],
+ "Password": [
+  "Password",
+  "पासवर्ड",
+  "पासवर्ड"
+ ],
+ "Your password": [
+  "Your password",
+  "आपका पासवर्ड",
+  "तुमचा पासवर्ड"
+ ],
+ "Accounts are assigned by your administrator. Fictional guest records are not transferred into official records.": [
+  "Accounts are assigned by your administrator. Fictional guest records are not transferred into official records.",
+  "प्रशासक खाते देता है। काल्पनिक अतिथि रिकॉर्ड आधिकारिक रिकॉर्ड में नहीं जाते।",
+  "प्रशासक खाते देतो. काल्पनिक अतिथी नोंदी अधिकृत नोंदींमध्ये जात नाहीत."
+ ],
+ "Your workspace is ready.": [
+  "Your workspace is ready.",
+  "आपका कार्यक्षेत्र तैयार है।",
+  "तुमचे कार्यक्षेत्र तयार आहे."
+ ],
+ "Estimate unavailable": [
+  "Estimate unavailable",
+  "अनुमान उपलब्ध नहीं",
+  "अंदाज उपलब्ध नाही"
+ ],
+ "Saved on device": [
+  "Saved on device",
+  "उपकरण पर सहेजा गया",
+  "उपकरणावर जतन केले"
+ ],
+ "Measurement saved": [
+  "Measurement saved",
+  "माप सहेजा गया",
+  "मोजमाप जतन केले"
+ ],
+ "Could not save measurement": [
+  "Could not save measurement",
+  "माप नहीं सहेजा गया",
+  "मोजमाप जतन झाले नाही"
+ ],
+ "Referral recorded": [
+  "Referral recorded",
+  "रेफरल दर्ज किया गया",
+  "संदर्भ नोंदवला"
+ ],
+ "Could not create referral": [
+  "Could not create referral",
+  "रेफरल नहीं बना",
+  "संदर्भ नोंदवता आला नाही"
+ ],
+ "Task updated": [
+  "Task updated",
+  "कार्य अपडेट हुआ",
+  "काम अद्ययावत झाले"
+ ],
+ "Centre information unavailable": [
+  "Centre information unavailable",
+  "केंद्र की जानकारी उपलब्ध नहीं",
+  "केंद्राची माहिती उपलब्ध नाही"
+ ],
+ "Your account may not be assigned to an active centre.": [
+  "Your account may not be assigned to an active centre.",
+  "आपके खाते से सक्रिय केंद्र नहीं जुड़ा हो सकता है।",
+  "तुमच्या खात्याला सक्रिय केंद्र जोडलेले नसावे."
+ ],
+ "ANGANWADI WORKSPACE ·": [
+  "ANGANWADI WORKSPACE ·",
+  "आंगनवाड़ी कार्यक्षेत्र ·",
+  "अंगणवाडी कार्यक्षेत्र ·"
+ ],
+ "Your daily view": [
+  "Your daily view",
+  "आपके दैनिक कार्य",
+  "तुमची दैनंदिन कामे"
+ ],
+ "Demo workspace": [
+  "Demo workspace",
+  "प्रदर्शन कार्यक्षेत्र",
+  "नमुना कार्यक्षेत्र"
+ ],
+ "New referral": [
+  "New referral",
+  "नया रेफरल",
+  "नवीन संदर्भ"
+ ],
+ "Children in register": [
+  "Children in register",
+  "पंजीकृत बच्चे",
+  "नोंदवहीतील बालके"
+ ],
+ "Active pseudonymous records": [
+  "Active pseudonymous records",
+  "सक्रिय कोड आधारित रिकॉर्ड",
+  "सक्रिय संकेतांकित नोंदी"
+ ],
+ "Assigned follow-ups": [
+  "Assigned follow-ups",
+  "निर्धारित अनुवर्ती कार्य",
+  "नेमलेला पाठपुरावा"
+ ],
+ "Awaiting update or closure": [
+  "Awaiting update or closure",
+  "अपडेट या समापन की प्रतीक्षा",
+  "बदल किंवा समारोपाच्या प्रतीक्षेत"
+ ],
+ "Today's follow-ups": [
+  "Today's follow-ups",
+  "आज के अनुवर्ती कार्य",
+  "आजचा पाठपुरावा"
+ ],
+ "Work that has been assigned to your centre": [
+  "Work that has been assigned to your centre",
+  "आपके केंद्र को सौंपे काम",
+  "तुमच्या केंद्राला दिलेली कामे"
+ ],
+ "· Due": [
+  "· Due",
+  "· नियत तारीख",
+  "· नियोजित तारीख"
+ ],
+ "Any new follow-up assigned to your centre will appear here.": [
+  "Any new follow-up assigned to your centre will appear here.",
+  "केंद्र के नए अनुवर्ती कार्य यहाँ दिखेंगे।",
+  "केंद्राचा नवीन पाठपुरावा येथे दिसेल."
+ ],
+ "Child register": [
+  "Child register",
+  "बाल रजिस्टर",
+  "बाल नोंदवही"
+ ],
+ "Record a measurement or review the recent history.": [
+  "Record a measurement or review the recent history.",
+  "माप दर्ज करें या हाल का इतिहास देखें।",
+  "मोजमाप नोंदवा किंवा अलीकडील इतिहास तपासा."
+ ],
+ "Service location": [
+  "Service location",
+  "सेवा स्थान",
+  "सेवा ठिकाण"
+ ],
+ "Last recorded": [
+  "Last recorded",
+  "अंतिम माप",
+  "शेवटची नोंद"
+ ],
+ "Add measurement": [
+  "Add measurement",
+  "माप जोड़ें",
+  "मोजमाप जोडा"
+ ],
+ "Growth estimate": [
+  "Growth estimate",
+  "विकास अनुमान",
+  "वाढीचा अंदाज"
+ ],
+ "No children assigned": [
+  "No children assigned",
+  "कोई बच्चा नहीं सौंपा गया",
+  "बालक नेमलेले नाही"
+ ],
+ "Ask your supervisor to confirm the centre register.": [
+  "Ask your supervisor to confirm the centre register.",
+  "पर्यवेक्षक से केंद्र रजिस्टर की पुष्टि करवाएँ।",
+  "पर्यवेक्षकाकडून केंद्र नोंदवहीची खात्री करा."
+ ],
+ "30 day growth estimate ·": [
+  "30 day growth estimate ·",
+  "30 दिन का विकास अनुमान ·",
+  "३० दिवसांचा वाढीचा अंदाज ·"
+ ],
+ "on": [
+  "on",
+  "दिनांक",
+  "दिनांक"
+ ],
+ "Experimental estimate for demonstration. Not a diagnosis.": [
+  "Experimental estimate for demonstration. Not a diagnosis.",
+  "प्रदर्शन के लिए प्रायोगिक अनुमान। यह निदान नहीं है।",
+  "प्रात्यक्षिकासाठी प्रायोगिक अंदाज. हे निदान नाही."
+ ],
+ "Referral follow-up": [
+  "Referral follow-up",
+  "रेफरल की समीक्षा",
+  "संदर्भ पाठपुरावा"
+ ],
+ "Keep each referral status up to date.": [
+  "Keep each referral status up to date.",
+  "हर रेफरल की स्थिति अपडेट रखें।",
+  "प्रत्येक संदर्भाची स्थिती अद्ययावत ठेवा."
+ ],
+ "No open referrals": [
+  "No open referrals",
+  "कोई लंबित रेफरल नहीं",
+  "प्रलंबित संदर्भ नाहीत"
+ ],
+ "New referral journeys will appear here.": [
+  "New referral journeys will appear here.",
+  "नए रेफरल यहाँ दिखेंगे।",
+  "नवीन संदर्भ येथे दिसतील."
+ ],
+ "NEW MEASUREMENT": [
+  "NEW MEASUREMENT",
+  "नया माप",
+  "नवीन मोजमाप"
+ ],
+ "Record the measurement as observed. Do not estimate or fill missing values.": [
+  "Record the measurement as observed. Do not estimate or fill missing values.",
+  "वास्तविक माप ही भरें। अनुमान न लगाएँ और छूटे मान न भरें।",
+  "प्रत्यक्ष मोजमाप नोंदवा. अंदाज लावू नका किंवा नसलेली मूल्ये भरू नका."
+ ],
+ "Date measured": [
+  "Date measured",
+  "माप की तारीख",
+  "मोजमापाची तारीख"
+ ],
+ "e.g. 8.25": [
+  "e.g. 8.25",
+  "जैसे 8.25",
+  "उदा. 8.25"
+ ],
+ "Length / height (cm), if measured": [
+  "Length / height (cm), if measured",
+  "लंबाई / ऊँचाई (सेमी), यदि मापी गई हो",
+  "लांबी / उंची (सेमी), मोजली असल्यास"
+ ],
+ "Save measurement": [
+  "Save measurement",
+  "माप सहेजें",
+  "मोजमाप जतन करा"
+ ],
+ "NEW REFERRAL": [
+  "NEW REFERRAL",
+  "नया रेफरल",
+  "नवीन संदर्भ"
+ ],
+ "Record referral": [
+  "Record referral",
+  "रेफरल दर्ज करें",
+  "संदर्भ नोंदवा"
+ ],
+ "Choose child": [
+  "Choose child",
+  "बच्चा चुनें",
+  "बालक निवडा"
+ ],
+ "Health facility": [
+  "Health facility",
+  "स्वास्थ्य केंद्र",
+  "आरोग्य केंद्र"
+ ],
+ "Facility name": [
+  "Facility name",
+  "संस्था का नाम",
+  "संस्थेचे नाव"
+ ],
+ "Reason for referral": [
+  "Reason for referral",
+  "रेफरल का कारण",
+  "संदर्भाचे कारण"
+ ],
+ "Brief factual reason": [
+  "Brief factual reason",
+  "संक्षिप्त तथ्यात्मक कारण",
+  "थोडक्यात खरे कारण"
+ ],
+ "Record the referral made by the appropriate health professional. This form does not determine clinical eligibility.": [
+  "Record the referral made by the appropriate health professional. This form does not determine clinical eligibility.",
+  "उपयुक्त स्वास्थ्यकर्मी का दिया रेफरल दर्ज करें। यह फ़ॉर्म चिकित्सीय पात्रता तय नहीं करता।",
+  "योग्य आरोग्य कर्मचाऱ्याने दिलेला संदर्भ नोंदवा. हा फॉर्म वैद्यकीय पात्रता ठरवत नाही."
+ ],
+ "Save referral": [
+  "Save referral",
+  "रेफरल सहेजें",
+  "संदर्भ जतन करा"
+ ],
+ "Any follow-up flag will be reviewed by the responsible team.": [
+  "Any follow-up flag will be reviewed by the responsible team.",
+  "संबंधित टीम अनुवर्ती संकेतों की समीक्षा करेगी।",
+  "संबंधित पथक पाठपुराव्याचे संकेत तपासेल."
+ ],
+ "The case is now in your follow-up list.": [
+  "The case is now in your follow-up list.",
+  "मामला अब आपकी अनुवर्ती सूची में है।",
+  "प्रकरण आता तुमच्या पाठपुरावा यादीत आहे."
+ ],
+ "Review measurement quality and centre confidence.": [
+  "Review measurement quality and centre confidence.",
+  "माप की गुणवत्ता और केंद्र का भरोसा जाँचें।",
+  "मोजमापांची गुणवत्ता आणि केंद्राची विश्वासार्हता तपासा."
+ ],
+ "Review child growth histories and experimental estimates.": [
+  "Review child growth histories and experimental estimates.",
+  "बाल विकास का इतिहास और प्रयोगात्मक अनुमान देखें।",
+  "बालकांच्या वाढीचा इतिहास व प्रायोगिक अंदाज पाहा."
+ ],
+ "Compare resource allocation scenarios.": [
+  "Compare resource allocation scenarios.",
+  "संसाधन आवंटन के विकल्पों की तुलना करें।",
+  "साधन वाटपाच्या पर्यायांची तुलना करा."
+ ],
+ "Track follow-ups and verified referral outcomes.": [
+  "Track follow-ups and verified referral outcomes.",
+  "अनुवर्ती कार्य और सत्यापित रेफरल परिणाम देखें।",
+  "पाठपुरावा आणि पडताळलेले संदर्भ परिणाम पाहा."
+ ],
+ "Explore centre coverage and operational needs.": [
+  "Explore centre coverage and operational needs.",
+  "केंद्र की पहुँच और संचालन की ज़रूरतें देखें।",
+  "केंद्राची व्याप्ती आणि कामकाजाच्या गरजा पाहा."
+ ],
+ "Record measurements and manage daily tasks.": [
+  "Record measurements and manage daily tasks.",
+  "माप दर्ज करें और दैनिक कार्य सँभालें।",
+  "मोजमापे नोंदवा व दैनंदिन कामे सांभाळा."
+ ],
+ "Data Quality Checker": [
+  "Data Quality Checker",
+  "डेटा गुणवत्ता जाँच",
+  "माहिती गुणवत्ता तपासणी"
+ ],
+ "Early Warning System": [
+  "Early Warning System",
+  "प्रारंभिक चेतावनी",
+  "पूर्वसूचना प्रणाली"
+ ],
+ "Automatic Task Assignment": [
+  "Automatic Task Assignment",
+  "स्वचालित कार्य आवंटन",
+  "स्वयंचलित काम वाटप"
+ ],
+ "Referral & Recovery": [
+  "Referral & Recovery",
+  "रेफरल और सुधार",
+  "संदर्भ व सुधारणा"
+ ],
+ "Mother & Child Timeline": [
+  "Mother & Child Timeline",
+  "माँ और बच्चे की समयरेखा",
+  "माता व बालक कालरेषा"
+ ],
+ "Field Assistant": [
+  "Field Assistant",
+  "क्षेत्रीय सहायक",
+  "क्षेत्रीय सहाय्यक"
+ ],
+ "Resource Allocation": [
+  "Resource Allocation",
+  "संसाधन आवंटन",
+  "साधन वाटप"
+ ],
+ "Government Monitoring": [
+  "Government Monitoring",
+  "सरकारी निगरानी",
+  "शासकीय निरीक्षण"
+ ],
+ "Open": [
+  "Open",
+  "खुला",
+  "सुरू"
+ ],
+ "In progress": [
+  "In progress",
+  "जारी",
+  "प्रगतीपथावर"
+ ],
+ "Completed": [
+  "Completed",
+  "पूरा",
+  "पूर्ण"
+ ],
+ "Guest": [
+  "Guest",
+  "अतिथि",
+  "अतिथी"
+ ],
+ "Sample centre": [
+  "Sample centre",
+  "नमूना केंद्र",
+  "नमुना केंद्र"
+ ],
+ "Illustrative district": [
+  "Illustrative district",
+  "काल्पनिक जिला",
+  "काल्पनिक जिल्हा"
+ ],
+ "Nandurbar (fictional study)": [
+  "Nandurbar (fictional study)",
+  "नंदुरबार (काल्पनिक अध्ययन)",
+  "नंदुरबार (काल्पनिक अभ्यास)"
+ ],
+ "Nandurbar (demonstration)": [
+  "Nandurbar (demonstration)",
+  "नंदुरबार (उदाहरण)",
+  "नंदुरबार (प्रात्यक्षिक)"
+ ],
+ "Sample health centre": [
+  "Sample health centre",
+  "नमूना स्वास्थ्य केंद्र",
+  "नमुना आरोग्य केंद्र"
+ ],
+ "Fictional follow-up": [
+  "Fictional follow-up",
+  "काल्पनिक अनुवर्ती कार्य",
+  "काल्पनिक पाठपुरावा"
+ ],
+ "Joint AWW / ASHA verification visit": [
+  "Joint AWW / ASHA verification visit",
+  "आंगनवाड़ी और आशा की संयुक्त सत्यापन भेंट",
+  "अंगणवाडी व आशा यांची संयुक्त पडताळणी भेट"
+ ],
+ "Growth pattern requires review": [
+  "Growth pattern requires review",
+  "विकास की समीक्षा आवश्यक",
+  "वाढीचा आढावा आवश्यक"
+ ],
+ "Measurement quality check": [
+  "Measurement quality check",
+  "माप की गुणवत्ता जाँच",
+  "मोजमाप गुणवत्ता तपासणी"
+ ],
+ "Demonstration follow-up. Verify the latest measurements and arrange a qualified review if needed.": [
+  "Demonstration follow-up. Verify the latest measurements and arrange a qualified review if needed.",
+  "नमूना अनुवर्ती कार्य। ताज़ा माप जाँचें और ज़रूरत पर विशेषज्ञ समीक्षा कराएँ।",
+  "नमुना पाठपुरावा. ताजी मोजमापे तपासा व आवश्यक असल्यास तज्ज्ञांचा आढावा घ्या."
+ ],
+ "Demonstration task to verify the weighing process and device condition.": [
+  "Demonstration task to verify the weighing process and device condition.",
+  "वजन प्रक्रिया और उपकरण जाँचने का नमूना कार्य।",
+  "वजन प्रक्रिया आणि उपकरण तपासण्याचे नमुना काम."
+ ],
+ "Fictional referral record for workflow demonstration": [
+  "Fictional referral record for workflow demonstration",
+  "कार्यप्रवाह के लिए काल्पनिक रेफरल",
+  "कार्यपद्धतीसाठी काल्पनिक संदर्भ"
+ ],
+ "Demonstration Primary Health Centre": [
+  "Demonstration Primary Health Centre",
+  "नमूना प्राथमिक स्वास्थ्य केंद्र",
+  "नमुना प्राथमिक आरोग्य केंद्र"
+ ],
+ "Demonstration Community Health Centre": [
+  "Demonstration Community Health Centre",
+  "नमूना सामुदायिक स्वास्थ्य केंद्र",
+  "नमुना सामुदायिक आरोग्य केंद्र"
+ ],
+ "No increase is recorded across the latest two measurements. Verify measurement quality and arrange qualified review. This is not a diagnosis.": [
+  "No increase is recorded across the latest two measurements. Verify measurement quality and arrange qualified review. This is not a diagnosis.",
+  "पिछले दो माप में वृद्धि नहीं है। माप जाँचें और विशेषज्ञ से समीक्षा कराएँ। यह निदान नहीं है।",
+  "मागील दोन मोजमापांत वाढ नाही. मोजमाप तपासा व तज्ज्ञांचा आढावा घ्या. हे निदान नाही."
+ ],
+ "Centre measurement quality review": [
+  "Centre measurement quality review",
+  "केंद्र माप गुणवत्ता समीक्षा",
+  "केंद्र मोजमाप गुणवत्ता आढावा"
+ ],
+ "Review measurement practice and equipment. A low score routes support, never a penalty.": [
+  "Review measurement practice and equipment. A low score routes support, never a penalty.",
+  "माप प्रक्रिया और उपकरण जाँचें। कम अंक सहायता के लिए हैं।",
+  "मोजमाप पद्धत व उपकरण तपासा. कमी गुण सहाय्यासाठी आहेत."
+ ],
+ "ASHA home visits": [
+  "ASHA home visits",
+  "आशा गृह भेंट",
+  "आशा गृहभेटी"
+ ],
+ "ANM service desk": [
+  "ANM service desk",
+  "एएनएम सेवा केंद्र",
+  "एएनएम सेवा कक्ष"
+ ],
+ "Record home visits and coordinate follow-ups.": [
+  "Record home visits and coordinate follow-ups.",
+  "गृह भेंट दर्ज करें और अगली भेंट का समन्वय करें।",
+  "गृहभेटी नोंदवा आणि पाठपुराव्याचे नियोजन करा."
+ ],
+ "Review pregnancies, immunisation and referral outcomes.": [
+  "Review pregnancies, immunisation and referral outcomes.",
+  "गर्भावस्था, टीकाकरण और रेफरल परिणामों की समीक्षा करें।",
+  "गर्भधारणा, लसीकरण व संदर्भ परिणाम तपासा."
+ ],
+ "Coordinate care across the centre team.": [
+  "Coordinate care across the centre team.",
+  "केंद्र की टीम के साथ देखभाल का समन्वय करें।",
+  "केंद्राच्या पथकासह सेवांचे नियोजन करा."
+ ],
+ "All records": [
+  "All records",
+  "सभी रिकॉर्ड",
+  "सर्व नोंदी"
+ ],
+ "Home visit": [
+  "Home visit",
+  "गृह भेंट",
+  "गृहभेट"
+ ],
+ "Nutrition service": [
+  "Nutrition service",
+  "पोषण सेवा",
+  "पोषण सेवा"
+ ],
+ "Immunisation": [
+  "Immunisation",
+  "टीकाकरण",
+  "लसीकरण"
+ ],
+ "Antenatal review": [
+  "Antenatal review",
+  "प्रसवपूर्व समीक्षा",
+  "प्रसूतीपूर्व आढावा"
+ ],
+ "Close pregnancy record": [
+  "Close pregnancy record",
+  "गर्भावस्था रिकॉर्ड बंद करें",
+  "गर्भधारणा नोंद बंद करा"
+ ],
+ "Registration": [
+  "Registration",
+  "पंजीकरण",
+  "नोंदणी"
+ ],
+ "Registration date": [
+  "Registration date",
+  "पंजीकरण की तारीख",
+  "नोंदणीची तारीख"
+ ],
+ "Service date": [
+  "Service date",
+  "सेवा की तारीख",
+  "सेवेची तारीख"
+ ],
+ "Vaccine and dose recorded": [
+  "Vaccine and dose recorded",
+  "दर्ज टीका और खुराक",
+  "नोंदवलेली लस आणि मात्रा"
+ ],
+ "Verified outcome": [
+  "Verified outcome",
+  "सत्यापित परिणाम",
+  "पडताळलेला परिणाम"
+ ],
+ "Service details": [
+  "Service details",
+  "सेवा विवरण",
+  "सेवेचा तपशील"
+ ],
+ "Save service": [
+  "Save service",
+  "सेवा सहेजें",
+  "सेवा जतन करा"
+ ],
+ "Care record saved": [
+  "Care record saved",
+  "देखभाल रिकॉर्ड सहेजा गया",
+  "सेवा नोंद जतन केली"
+ ],
+ "Task instructions": [
+  "Task instructions",
+  "कार्य के निर्देश",
+  "कामाच्या सूचना"
+ ],
+ "Listen": [
+  "Listen",
+  "सुनें",
+  "ऐका"
+ ],
+ "Stop": [
+  "Stop",
+  "रोकें",
+  "थांबा"
+ ],
+ "Replay": [
+  "Replay",
+  "फिर सुनें",
+  "पुन्हा ऐका"
+ ],
+ "Next step": [
+  "Next step",
+  "अगला चरण",
+  "पुढील पायरी"
+ ],
+ "Play briefing": [
+  "Play briefing",
+  "सारांश सुनें",
+  "आढावा ऐका"
+ ],
+ "Synced": [
+  "Synced",
+  "सिंक हुआ",
+  "समक्रमित"
+ ],
+ "Offline": [
+  "Offline",
+  "ऑफलाइन",
+  "ऑफलाइन"
+ ],
+ "Review changes": [
+  "Review changes",
+  "बदलाव जाँचें",
+  "बदल तपासा"
+ ],
+ "Saved view": [
+  "Saved view",
+  "सहेजा दृश्य",
+  "जतन केलेले दृश्य"
+ ],
+ "Needs review": [
+  "Needs review",
+  "समीक्षा आवश्यक",
+  "आढावा आवश्यक"
+ ],
+ "Referral": [
+  "Referral",
+  "रेफरल",
+  "संदर्भ"
+ ],
+ "Measurement": [
+  "Measurement",
+  "माप",
+  "मोजमाप"
+ ],
+ "Task": [
+  "Task",
+  "काम",
+  "काम"
+ ],
+ "Pause": [
+  "Pause",
+  "रोकें",
+  "थांबवा"
+ ],
+ "Play simulation": [
+  "Play simulation",
+  "सिमुलेशन चलाएँ",
+  "अनुकरण चालवा"
+ ],
+ "Travelling": [
+  "Travelling",
+  "रास्ते में",
+  "प्रवासात"
+ ],
+ "Returning": [
+  "Returning",
+  "वापसी",
+  "परत येत आहे"
+ ],
+ "Available": [
+  "Available",
+  "उपलब्ध",
+  "उपलब्ध"
+ ],
+ "Referral queue": [
+  "Referral queue",
+  "रेफरल कतार",
+  "संदर्भ रांग"
+ ],
+ "New follow-up cases per day": [
+  "New follow-up cases per day",
+  "प्रतिदिन नए अनुवर्ती मामले",
+  "दररोजची नवीन पाठपुरावा प्रकरणे"
+ ],
+ "Available field workers": [
+  "Available field workers",
+  "उपलब्ध क्षेत्रीय कार्यकर्ता",
+  "उपलब्ध क्षेत्रीय कर्मचारी"
+ ],
+ "Referral capacity slots": [
+  "Referral capacity slots",
+  "रेफरल क्षमता",
+  "संदर्भ क्षमता"
+ ],
+ "Visit duration (hours)": [
+  "Visit duration (hours)",
+  "भेंट अवधि (घंटे)",
+  "भेटीचा कालावधी (तास)"
+ ],
+ "Round-trip travel (hours)": [
+  "Round-trip travel (hours)",
+  "आने जाने का समय (घंटे)",
+  "येण्याजाण्याची वेळ (तास)"
+ ],
+ "Referral processing (hours)": [
+  "Referral processing (hours)",
+  "रेफरल प्रक्रिया (घंटे)",
+  "संदर्भ प्रक्रिया (तास)"
+ ],
+ "Share requiring referral": [
+  "Share requiring referral",
+  "रेफरल की ज़रूरत का अनुपात",
+  "संदर्भ आवश्यक असलेले प्रमाण"
+ ],
+ "Urgent share of cases": [
+  "Urgent share of cases",
+  "अत्यावश्यक मामलों का अनुपात",
+  "तातडीच्या प्रकरणांचे प्रमाण"
+ ],
+ "First visit target (hours)": [
+  "First visit target (hours)",
+  "पहली भेंट का लक्ष्य (घंटे)",
+  "पहिल्या भेटीचे लक्ष्य (तास)"
+ ],
+ "Low demand": [
+  "Low demand",
+  "कम मांग",
+  "कमी मागणी"
+ ],
+ "Typical demand": [
+  "Typical demand",
+  "सामान्य मांग",
+  "सामान्य मागणी"
+ ],
+ "High demand": [
+  "High demand",
+  "अधिक मांग",
+  "जास्त मागणी"
+ ],
+ "Priority first": [
+  "Priority first",
+  "प्राथमिकता पहले",
+  "प्राधान्य प्रथम"
+ ],
+ "Optimised visit routing": [
+  "Optimised visit routing",
+  "बेहतर भेंट मार्ग",
+  "सुधारित भेट मार्ग"
+ ],
+ "Add one field worker": [
+  "Add one field worker",
+  "एक कार्यकर्ता जोड़ें",
+  "एक कर्मचारी जोडा"
+ ],
+ "Add one referral slot": [
+  "Add one referral slot",
+  "एक रेफरल स्थान जोड़ें",
+  "एक संदर्भ जागा जोडा"
+ ],
+ "Priority + route optimisation": [
+  "Priority + route optimisation",
+  "प्राथमिकता और बेहतर मार्ग",
+  "प्राधान्य व सुधारित मार्ग"
+ ],
+ "Priority + extra worker + route": [
+  "Priority + extra worker + route",
+  "प्राथमिकता, अतिरिक्त कार्यकर्ता और मार्ग",
+  "प्राधान्य, अतिरिक्त कर्मचारी व मार्ग"
+ ],
+ "Combined operations": [
+  "Combined operations",
+  "संयुक्त संचालन",
+  "संयुक्त कामकाज"
+ ],
+ "Illustrative scenario results only. Operational inputs require district pilot calibration and must not be used to make staffing or clinical decisions.": [
+  "Illustrative scenario results only. Operational inputs require district pilot calibration and must not be used to make staffing or clinical decisions.",
+  "परिणाम केवल उदाहरण हैं। ज़िला पायलट से अंशांकन आवश्यक है। इनसे नियुक्ति या चिकित्सीय निर्णय न लें।",
+  "परिणाम फक्त उदाहरणे आहेत. जिल्हा चाचणीत प्रमाणीकरण आवश्यक आहे. कर्मचारी किंवा वैद्यकीय निर्णयांसाठी वापरू नका."
+ ],
+ "Historical public counts supplied by the team; not independently verified. Scenario results represent a modelled three-sector cluster, not measured district performance.": [
+  "Historical public counts supplied by the team; not independently verified. Scenario results represent a modelled three-sector cluster, not measured district performance.",
+  "टीम के पुराने सार्वजनिक आँकड़ों की स्वतंत्र जाँच नहीं हुई। नतीजे तीन क्षेत्रों के मॉडल के हैं, जिले का मापा प्रदर्शन नहीं।",
+  "पथकाच्या जुन्या सार्वजनिक आकड्यांची स्वतंत्र पडताळणी झालेली नाही. परिणाम तीन विभागांच्या प्रारूपाचे आहेत, जिल्ह्याची प्रत्यक्ष कामगिरी नाही."
+ ],
+ "Children monitored": [
+  "Children monitored",
+  "निगरानी में बच्चे",
+  "निरीक्षणातील बालके"
+ ],
+ "Pseudonymous profiles": [
+  "Pseudonymous profiles",
+  "कोड आधारित प्रोफ़ाइल",
+  "संकेतांकित नोंदी"
+ ],
+ "Anganwadi centres": [
+  "Anganwadi centres",
+  "आंगनवाड़ी केंद्र",
+  "अंगणवाडी केंद्रे"
+ ],
+ "Selected district": [
+  "Selected district",
+  "चुना जिला",
+  "निवडलेला जिल्हा"
+ ],
+ "Open follow-ups": [
+  "Open follow-ups",
+  "लंबित अनुवर्ती कार्य",
+  "प्रलंबित पाठपुरावा"
+ ],
+ "Actions requiring attention": [
+  "Actions requiring attention",
+  "ध्यान देने योग्य कार्य",
+  "लक्ष द्यायची कामे"
+ ],
+ "Awaiting closure": [
+  "Awaiting closure",
+  "समापन की प्रतीक्षा",
+  "समारोपाच्या प्रतीक्षेत"
+ ],
+ "Demonstration data": [
+  "Demonstration data",
+  "नमूना डेटा",
+  "नमुना माहिती"
+ ],
+ "Imported data": [
+  "Imported data",
+  "आयातित डेटा",
+  "आयात केलेली माहिती"
+ ],
+ "Working on it": [
+  "Working on it",
+  "कार्य जारी है",
+  "काम सुरू आहे"
+ ],
+ "Reviewing records": [
+  "Reviewing records",
+  "रिकॉर्ड की समीक्षा",
+  "नोंदी तपासत आहे"
+ ],
+ "Organising your view": [
+  "Organising your view",
+  "दृश्य तैयार हो रहा है",
+  "दृश्य तयार होत आहे"
+ ],
+ "Almost there": [
+  "Almost there",
+  "बस कुछ क्षण",
+  "आणखी काही क्षण"
+ ],
+ "Heads up": [
+  "Heads up",
+  "ध्यान दें",
+  "लक्ष द्या"
+ ],
+ "Done": [
+  "Done",
+  "पूरा हुआ",
+  "पूर्ण झाले"
+ ],
+ "Something went wrong": [
+  "Something went wrong",
+  "कुछ गलत हुआ",
+  "काहीतरी चुकले"
+ ],
+ "Centres": [
+  "Centres",
+  "केंद्र",
+  "केंद्रे"
+ ],
+ "In current workspace": [
+  "In current workspace",
+  "वर्तमान कार्यक्षेत्र में",
+  "सध्याच्या कार्यक्षेत्रात"
+ ],
+ "DCS at or above 75": [
+  "DCS at or above 75",
+  "डीसीएस 75 या अधिक",
+  "डीसीएस ७५ किंवा अधिक"
+ ],
+ "Not available": [
+  "Not available",
+  "उपलब्ध नहीं",
+  "उपलब्ध नाही"
+ ],
+ "Not set": [
+  "Not set",
+  "तय नहीं",
+  "ठरलेले नाही"
+ ],
+ "None": [
+  "None",
+  "कोई नहीं",
+  "काही नाही"
+ ],
+ "illustrative": [
+  "illustrative",
+  "उदाहरण",
+  "नमुना"
+ ],
+ "adequate": [
+  "adequate",
+  "पर्याप्त",
+  "पुरेसे"
+ ],
+ "watch": [
+  "watch",
+  "निगरानी",
+  "निरीक्षण"
+ ],
+ "support review": [
+  "support review",
+  "सहायता समीक्षा",
+  "सहाय्य आढावा"
+ ],
+ "insufficient data": [
+  "insufficient data",
+  "अपर्याप्त डेटा",
+  "अपुरा डेटा"
+ ],
+ "Fictional demonstration data": [
+  "Fictional demonstration data",
+  "काल्पनिक नमूना डेटा",
+  "काल्पनिक नमुना माहिती"
+ ],
+ "Imported centre information": [
+  "Imported centre information",
+  "आयातित केंद्र जानकारी",
+  "आयात केलेली केंद्र माहिती"
+ ],
+ "Growth estimates available": [
+  "Growth estimates available",
+  "विकास अनुमान उपलब्ध",
+  "वाढीचा अंदाज उपलब्ध"
+ ],
+ "Growth estimates not yet available": [
+  "Growth estimates not yet available",
+  "विकास अनुमान अभी उपलब्ध नहीं",
+  "वाढीचा अंदाज अद्याप उपलब्ध नाही"
+ ],
+ "Open a fictional child record to review an experimental estimate.": [
+  "Open a fictional child record to review an experimental estimate.",
+  "प्रयोगात्मक अनुमान के लिए काल्पनिक बाल रिकॉर्ड खोलें।",
+  "प्रायोगिक अंदाजासाठी काल्पनिक बाल नोंद उघडा."
+ ],
+ "You can continue reviewing recorded measurements and follow-ups.": [
+  "You can continue reviewing recorded measurements and follow-ups.",
+  "दर्ज माप और अनुवर्ती कार्य जाँच सकते हैं।",
+  "नोंदवलेली मोजमापे आणि पाठपुरावा तपासू शकता."
+ ],
+ "Active": [
+  "Active",
+  "सक्रिय",
+  "सक्रिय"
+ ],
+ "Inactive": [
+  "Inactive",
+  "निष्क्रिय",
+  "निष्क्रिय"
+ ],
+ "All centres": [
+  "All centres",
+  "सभी केंद्र",
+  "सर्व केंद्रे"
+ ],
+ "Centre not found": [
+  "Centre not found",
+  "केंद्र नहीं मिला",
+  "केंद्र सापडले नाही"
+ ],
+ "Choose a CSV file": [
+  "Choose a CSV file",
+  "सीएसवी फ़ाइल चुनें",
+  "सीएसव्ही फाइल निवडा"
+ ],
+ "Browse files from your device": [
+  "Browse files from your device",
+  "उपकरण की फ़ाइलें देखें",
+  "उपकरणावरील फाइल पाहा"
+ ],
+ "Ready to import": [
+  "Ready to import",
+  "आयात के लिए तैयार",
+  "आयातीसाठी तयार"
+ ],
+ "Please review this file": [
+  "Please review this file",
+  "फ़ाइल जाँचें",
+  "फाइल तपासा"
+ ],
+ "centres reviewed.": [
+  "centres reviewed.",
+  "केंद्र जाँचे गए।",
+  "केंद्रे तपासली."
+ ],
+ "usable rows found.": [
+  "usable rows found.",
+  "उपयोगी पंक्तियाँ मिलीं।",
+  "उपयुक्त ओळी मिळाल्या."
+ ],
+ "records added or refreshed.": [
+  "records added or refreshed.",
+  "रिकॉर्ड जोड़े या अपडेट हुए।",
+  "नोंदी जोडल्या किंवा अद्ययावत केल्या."
+ ],
+ "Supportive verification": [
+  "Supportive verification",
+  "सहायक सत्यापन",
+  "सहाय्यासाठी पडताळणी"
+ ],
+ "District wide": [
+  "District wide",
+  "पूरा जिला",
+  "संपूर्ण जिल्हा"
+ ],
+ "measurement_range_review": [
+  "measurement_range_review",
+  "माप सीमा जाँच",
+  "मोजमाप मर्यादा तपासणी"
+ ],
+ "digit_heaping_reference_not_available": [
+  "digit_heaping_reference_not_available",
+  "अंक जमाव संदर्भ उपलब्ध नहीं",
+  "अंक पुनरावृत्ती संदर्भ उपलब्ध नाही"
+ ],
+ "growth_velocity_review": [
+  "growth_velocity_review",
+  "विकास गति जाँच",
+  "वाढीचा वेग तपासा"
+ ],
+ "benchmark_not_available": [
+  "benchmark_not_available",
+  "मानक उपलब्ध नहीं",
+  "मानक उपलब्ध नाही"
+ ],
+ "limited_component_coverage": [
+  "limited_component_coverage",
+  "सीमित घटक",
+  "मर्यादित घटक"
+ ],
+ "fewer_than_10_measurements_in_month": [
+  "fewer_than_10_measurements_in_month",
+  "महीने में 10 से कम माप",
+  "महिन्यात १० पेक्षा कमी मोजमापे"
+ ],
+ "icds_sectors": [
+  "icds_sectors",
+  "आईसीडीएस क्षेत्र",
+  "एकात्मिक बालविकास क्षेत्रे"
+ ],
+ "anganwadi_centres": [
+  "anganwadi_centres",
+  "आंगनवाड़ी केंद्र",
+  "अंगणवाडी केंद्रे"
+ ],
+ "functional_awcs": [
+  "functional_awcs",
+  "कार्यरत आंगनवाड़ी केंद्र",
+  "कार्यरत अंगणवाडी केंद्रे"
+ ],
+ "aww_in_position": [
+  "aww_in_position",
+  "कार्यरत आंगनवाड़ी कार्यकर्ता",
+  "कार्यरत अंगणवाडी सेविका"
+ ],
+ "supervisors_in_position": [
+  "supervisors_in_position",
+  "कार्यरत पर्यवेक्षक",
+  "कार्यरत पर्यवेक्षक"
+ ],
+ "children_weighed": [
+  "children_weighed",
+  "वजन मापे गए बच्चे",
+  "वजन मोजलेली बालके"
+ ],
+ "moderately_underweight_MUW": [
+  "moderately_underweight_MUW",
+  "मध्यम कम वजन वाले बच्चे",
+  "मध्यम कमी वजनाची बालके"
+ ],
+ "severely_underweight_SUW": [
+  "severely_underweight_SUW",
+  "अत्यंत कम वजन वाले बच्चे",
+  "तीव्र कमी वजनाची बालके"
+ ],
+ "rural_sub_centres": [
+  "rural_sub_centres",
+  "ग्रामीण उपकेंद्र",
+  "ग्रामीण उपकेंद्रे"
+ ],
+ "rural_phcs": [
+  "rural_phcs",
+  "ग्रामीण प्राथमिक स्वास्थ्य केंद्र",
+  "ग्रामीण प्राथमिक आरोग्य केंद्रे"
+ ],
+ "urban_phcs": [
+  "urban_phcs",
+  "शहरी प्राथमिक स्वास्थ्य केंद्र",
+  "शहरी प्राथमिक आरोग्य केंद्रे"
+ ],
+ "rural_chcs": [
+  "rural_chcs",
+  "ग्रामीण सामुदायिक स्वास्थ्य केंद्र",
+  "ग्रामीण सामुदायिक आरोग्य केंद्रे"
+ ],
+ "sub_divisional_hospitals": [
+  "sub_divisional_hospitals",
+  "उपमंडल अस्पताल",
+  "उपविभागीय रुग्णालये"
+ ],
+ "district_hospitals": [
+  "district_hospitals",
+  "जिला अस्पताल",
+  "जिल्हा रुग्णालये"
+ ],
+ "add_ASHA_support_every_centre": [
+  "add_ASHA_support_every_centre",
+  "हर केंद्र में आशा सहयोग",
+  "प्रत्येक केंद्रात आशा मदत"
+ ],
+ "baseline_public_staffing": [
+  "baseline_public_staffing",
+  "मौजूदा सरकारी कर्मचारी",
+  "मूळ शासकीय कर्मचारी"
+ ],
+ "fill_AWW_vacancies": [
+  "fill_AWW_vacancies",
+  "आंगनवाड़ी के रिक्त पद भरें",
+  "अंगणवाडीच्या रिक्त जागा भरा"
+ ],
+ "fill_supervisor_vacancies": [
+  "fill_supervisor_vacancies",
+  "पर्यवेक्षक के रिक्त पद भरें",
+  "पर्यवेक्षकांच्या रिक्त जागा भरा"
+ ],
+ "neighbour_cover_for_vacant_AWCs": [
+  "neighbour_cover_for_vacant_AWCs",
+  "रिक्त केंद्रों में पास के केंद्र से सहयोग",
+  "रिक्त केंद्रांना शेजारील केंद्राची मदत"
+ ],
+ "priority_only": [
+  "priority_only",
+  "केवल प्राथमिकता",
+  "फक्त प्राधान्य"
+ ],
+ "route_allocation_only": [
+  "route_allocation_only",
+  "केवल मार्ग आवंटन",
+  "फक्त मार्ग वाटप"
+ ],
+ "count": [
+  "count",
+  "संख्या",
+  "संख्या"
+ ],
+ "children": [
+  "children",
+  "बच्चे",
+  "बालके"
+ ],
+ "children per month": [
+  "children per month",
+  "बच्चे प्रति माह",
+  "दर महिन्याची बालके"
+ ],
+ "Historical public report (team supplied)": [
+  "Historical public report (team supplied)",
+  "पुरानी सार्वजनिक रिपोर्ट (टीम द्वारा दी गई)",
+  "जुना सार्वजनिक अहवाल (पथकाने दिलेला)"
+ ],
+ "operational_awc_demo": [
+  "operational_awc_demo",
+  "कार्यरत केंद्र (नमूना)",
+  "कार्यरत केंद्रे (नमुना)"
+ ],
+ "synthetic_demo": [
+  "synthetic_demo",
+  "काल्पनिक नमूना",
+  "काल्पनिक नमुना"
+ ],
+ "public_aggregate": [
+  "public_aggregate",
+  "सार्वजनिक समेकित डेटा",
+  "सार्वजनिक एकत्रित माहिती"
+ ],
+ "PoshanSetu synthetic demo": [
+  "PoshanSetu synthetic demo",
+  "पोषणसेतु काल्पनिक प्रदर्शन",
+  "पोषणसेतू काल्पनिक नमुना"
+ ],
+ "This record has changed. Review the latest version.": [
+  "This record has changed. Review the latest version.",
+  "रिकॉर्ड बदल गया है। नया संस्करण जाँचें।",
+  "नोंद बदलली आहे. नवीन आवृत्ती तपासा."
+ ],
+ "This pregnancy reference already exists.": [
+  "This pregnancy reference already exists.",
+  "गर्भावस्था कोड पहले से है।",
+  "गर्भधारणा क्रमांक आधीच आहे."
+ ],
+ "Pregnancy record not found.": [
+  "Pregnancy record not found.",
+  "गर्भावस्था रिकॉर्ड नहीं मिला।",
+  "गर्भधारणा नोंद सापडली नाही."
+ ],
+ "This action is outside your assignment.": [
+  "This action is outside your assignment.",
+  "यह काम आपके अधिकार क्षेत्र में नहीं है।",
+  "हे काम तुमच्या अधिकारात नाही."
+ ],
+ "Check the registration and follow-up dates.": [
+  "Check the registration and follow-up dates.",
+  "पंजीकरण और अगली भेंट की तारीखें जाँचें।",
+  "नोंदणी व पुढील भेटीच्या तारखा तपासा."
+ ],
+ "Check the service date.": [
+  "Check the service date.",
+  "सेवा तारीख जाँचें।",
+  "सेवा तारीख तपासा."
+ ],
+ "A closed record cannot have a next visit.": [
+  "A closed record cannot have a next visit.",
+  "बंद रिकॉर्ड में अगली भेंट नहीं हो सकती।",
+  "बंद नोंदीत पुढील भेट असू शकत नाही."
+ ],
+ "Choose a team and follow-up date.": [
+  "Choose a team and follow-up date.",
+  "टीम और अगली भेंट की तारीख चुनें।",
+  "पथक व पुढील भेटीची तारीख निवडा."
+ ],
+ "Check the measurement date, weight and height.": [
+  "Check the measurement date, weight and height.",
+  "माप की तारीख, वजन और लंबाई जाँचें।",
+  "मोजमापाची तारीख, वजन व उंची तपासा."
+ ],
+ "A measurement already exists for this date.": [
+  "A measurement already exists for this date.",
+  "इस तारीख का माप पहले से है।",
+  "या तारखेचे मोजमाप आधीच आहे."
+ ],
+ "Enter a facility and reason.": [
+  "Enter a facility and reason.",
+  "संस्था और कारण लिखें।",
+  "संस्था व कारण भरा."
+ ],
+ "Record not found.": [
+  "Record not found.",
+  "रिकॉर्ड नहीं मिला।",
+  "नोंद सापडली नाही."
+ ],
+ "Invalid status.": [
+  "Invalid status.",
+  "अमान्य स्थिति।",
+  "अवैध स्थिती."
+ ],
+ "Add the verified follow-up outcome before closing this referral.": [
+  "Add the verified follow-up outcome before closing this referral.",
+  "रेफरल बंद करने से पहले सत्यापित परिणाम दें।",
+  "संदर्भ बंद करण्याआधी पडताळलेला परिणाम द्या."
+ ],
+ "Enter a follow-up outcome.": [
+  "Enter a follow-up outcome.",
+  "भेंट का परिणाम दें।",
+  "भेटीचा परिणाम द्या."
+ ],
+ "Complete the previous referral stage first.": [
+  "Complete the previous referral stage first.",
+  "पहले रेफरल का पिछला चरण पूरा करें।",
+  "प्रथम संदर्भाचा मागील टप्पा पूर्ण करा."
+ ],
+ "Review the pending change first.": [
+  "Review the pending change first.",
+  "पहले लंबित बदलाव जाँचें।",
+  "आधी प्रलंबित बदल तपासा."
+ ],
+ "Please check the entered information.": [
+  "Please check the entered information.",
+  "भरी जानकारी जाँचें।",
+  "भरलेली माहिती तपासा."
+ ],
+ "Please sign in again.": [
+  "Please sign in again.",
+  "फिर साइन इन करें।",
+  "पुन्हा साइन इन करा."
+ ],
+ "Your session has expired. Please sign in again.": [
+  "Your session has expired. Please sign in again.",
+  "सत्र समाप्त हुआ। फिर साइन इन करें।",
+  "सत्र संपले. पुन्हा साइन इन करा."
+ ],
+ "This request is taking longer than expected. Please retry.": [
+  "This request is taking longer than expected. Please retry.",
+  "अनुरोध में समय लग रहा है। फिर प्रयास करें।",
+  "विनंतीला जास्त वेळ लागत आहे. पुन्हा प्रयत्न करा."
+ ],
+ "The request was cancelled.": [
+  "The request was cancelled.",
+  "अनुरोध रद्द हुआ।",
+  "विनंती रद्द झाली."
+ ],
+ "Unable to reach PoshanSetu. Check your connection and try again.": [
+  "Unable to reach PoshanSetu. Check your connection and try again.",
+  "पोषणसेतु से संपर्क नहीं हुआ। कनेक्शन जाँचकर फिर कोशिश करें।",
+  "पोषणसेतूशी संपर्क झाला नाही. जोडणी तपासून पुन्हा प्रयत्न करा."
+ ],
+ "This feature is temporarily unavailable. Please try again.": [
+  "This feature is temporarily unavailable. Please try again.",
+  "यह सुविधा अभी उपलब्ध नहीं है। फिर प्रयास करें।",
+  "ही सुविधा सध्या उपलब्ध नाही. पुन्हा प्रयत्न करा."
+ ],
+ "Something went wrong. Please try again.": [
+  "Something went wrong. Please try again.",
+  "त्रुटि हुई। फिर प्रयास करें।",
+  "काहीतरी चुकले. पुन्हा प्रयत्न करा."
+ ],
+ "Email or password is incorrect.": [
+  "Email or password is incorrect.",
+  "ईमेल या पासवर्ड गलत है।",
+  "ईमेल किंवा पासवर्ड चुकीचा आहे."
+ ],
+ "Too many sign-in attempts. Please wait 15 minutes.": [
+  "Too many sign-in attempts. Please wait 15 minutes.",
+  "बहुत प्रयास हुए। 15 मिनट प्रतीक्षा करें।",
+  "अनेक प्रयत्न झाले. १५ मिनिटे थांबा."
+ ],
+ "An account with this email already exists.": [
+  "An account with this email already exists.",
+  "इस ईमेल से खाता पहले से है।",
+  "या ईमेलचे खाते आधीच आहे."
+ ],
+ "Child record not found.": [
+  "Child record not found.",
+  "बाल रिकॉर्ड नहीं मिला।",
+  "बाल नोंद सापडली नाही."
+ ],
+ "This record is outside your assigned area.": [
+  "This record is outside your assigned area.",
+  "रिकॉर्ड आपके क्षेत्र से बाहर है।",
+  "नोंद तुमच्या क्षेत्राबाहेर आहे."
+ ],
+ "Centre not found.": [
+  "Centre not found.",
+  "केंद्र नहीं मिला।",
+  "केंद्र सापडले नाही."
+ ],
+ "You do not have permission to perform this action.": [
+  "You do not have permission to perform this action.",
+  "यह कार्य करने की अनुमति नहीं है।",
+  "हे काम करण्यास परवानगी नाही."
+ ],
+ "This account is not active.": [
+  "This account is not active.",
+  "खाता सक्रिय नहीं है।",
+  "खाते सक्रिय नाही."
+ ],
+ "Please wait a moment before running another scenario.": [
+  "Please wait a moment before running another scenario.",
+  "अगले परीक्षण से पहले थोड़ा रुकें।",
+  "पुढील चाचणीपूर्वी थोडे थांबा."
+ ],
+ "Please upload a CSV file.": [
+  "Please upload a CSV file.",
+  "सीएसवी फ़ाइल अपलोड करें।",
+  "सीएसव्ही फाइल अपलोड करा."
+ ],
+ "Sample record not found.": [
+  "Sample record not found.",
+  "नमूना रिकॉर्ड नहीं मिला।",
+  "नमुना नोंद सापडली नाही."
+ ],
+ "A growth estimate is not available for this measurement history.": [
+  "A growth estimate is not available for this measurement history.",
+  "इन मापों से अनुमान उपलब्ध नहीं है।",
+  "या मोजमापांवरून अंदाज उपलब्ध नाही."
+ ],
+ "Check the sample measurement history.": [
+  "Check the sample measurement history.",
+  "नमूना माप इतिहास जाँचें।",
+  "नमुना मोजमाप इतिहास तपासा."
+ ],
+ "File exceeds the 10 MB upload limit.": [
+  "File exceeds the 10 MB upload limit.",
+  "फ़ाइल 10 एमबी से बड़ी है।",
+  "फाइल १० एमबीपेक्षा मोठी आहे."
+ ],
+ "Use a UTF-8 CSV file.": [
+  "Use a UTF-8 CSV file.",
+  "यूटीएफ 8 सीएसवी फ़ाइल लें।",
+  "यूटीएफ ८ सीएसव्ही फाइल वापरा."
+ ],
+ "The CSV needs a header row.": [
+  "The CSV needs a header row.",
+  "सीएसवी में शीर्षक पंक्ति चाहिए।",
+  "सीएसव्हीमध्ये शीर्षक ओळ हवी."
+ ],
+ "A single import is limited to 50,000 rows.": [
+  "A single import is limited to 50,000 rows.",
+  "एक बार में 50,000 पंक्तियाँ आयात करें।",
+  "एका वेळी ५०,००० ओळींची मर्यादा आहे."
+ ],
+ "Missing required columns": [
+  "Missing required columns",
+  "आवश्यक कॉलम गायब हैं",
+  "आवश्यक स्तंभ नाहीत"
+ ],
+ "Remove direct identifiers before importing": [
+  "Remove direct identifiers before importing",
+  "आयात से पहले पहचान वाले कॉलम हटाएँ",
+  "आयातीपूर्वी ओळख दर्शवणारे स्तंभ काढा"
+ ],
+ "Resolve the invalid rows before importing.": [
+  "Resolve the invalid rows before importing.",
+  "आयात से पहले गलत पंक्तियाँ सुधारें।",
+  "आयातीपूर्वी अवैध ओळी सुधारा."
+ ],
+ "measurement_date cannot be in the future": [
+  "measurement_date cannot be in the future",
+  "माप की तारीख भविष्य में नहीं हो सकती",
+  "मोजमापाची तारीख भविष्यातील नसावी"
+ ],
+ "weight outside broad import screening range": [
+  "weight outside broad import screening range",
+  "वजन आयात सीमा से बाहर",
+  "वजन आयात मर्यादेबाहेर"
+ ],
+ "provide age_months or birth_date for each child record": [
+  "provide age_months or birth_date for each child record",
+  "हर बच्चे की आयु या जन्मतिथि दें",
+  "प्रत्येक बालकाचे वय किंवा जन्मतारीख द्या"
+ ],
+ "birth_date cannot be after measurement_date": [
+  "birth_date cannot be after measurement_date",
+  "जन्मतिथि माप के बाद नहीं हो सकती",
+  "जन्मतारीख मोजमापानंतरची नसावी"
+ ],
+ "age exceeds 60 months": [
+  "age exceeds 60 months",
+  "आयु 60 महीने से अधिक",
+  "वय ६० महिन्यांपेक्षा जास्त"
+ ],
+ "age_months must be between 0 and 60 for this import template": [
+  "age_months must be between 0 and 60 for this import template",
+  "आयु 0 से 60 महीने होनी चाहिए",
+  "वय ० ते ६० महिने असावे"
+ ],
+ "height_cm outside broad import screening range": [
+  "height_cm outside broad import screening range",
+  "ऊँचाई आयात सीमा से बाहर",
+  "उंची आयात मर्यादेबाहेर"
+ ],
+ "device_resolution_kg must be between 0 and 1": [
+  "device_resolution_kg must be between 0 and 1",
+  "उपकरण विभेदन 0 से 1 के बीच हो",
+  "उपकरण विभेदन ० ते १ दरम्यान असावे"
+ ],
+ "sex must be M, F or U": [
+  "sex must be M, F or U",
+  "लिंग M, F या U हो",
+  "लिंग M, F किंवा U असावे"
+ ],
+ "centre_code and centre_name are required": [
+  "centre_code and centre_name are required",
+  "केंद्र कोड और नाम आवश्यक हैं",
+  "केंद्र क्रमांक व नाव आवश्यक आहे"
+ ],
+ "enrolled_children cannot be negative": [
+  "enrolled_children cannot be negative",
+  "बच्चों की संख्या ऋणात्मक नहीं हो सकती",
+  "बालकांची संख्या ऋण नसावी"
+ ],
+ "operational_awc must be true/false or 1/0": [
+  "operational_awc must be true/false or 1/0",
+  "सक्रियता true/false या 1/0 हो",
+  "सक्रियता true/false किंवा 1/0 असावी"
+ ],
+ "period must be YYYY-MM": [
+  "period must be YYYY-MM",
+  "अवधि YYYY-MM में दें",
+  "कालावधी YYYY-MM असा द्या"
+ ],
+ "value must be a finite number": [
+  "value must be a finite number",
+  "मान सीमित संख्या हो",
+  "मूल्य सांत संख्या असावे"
+ ],
+ "source_url must start with http:// or https://": [
+  "source_url must start with http:// or https://",
+  "स्रोत http:// या https:// से शुरू हो",
+  "स्रोत http:// किंवा https:// ने सुरू व्हावा"
+ ],
+ "M": [
+  "M",
+  "पुरुष",
+  "मुलगा"
+ ],
+ "F": [
+  "F",
+  "महिला",
+  "मुलगी"
+ ],
+ "U": [
+  "U",
+  "अज्ञात",
+  "अज्ञात"
+ ],
+ "Zilla Parishad Nandurbar WCD page (guide source A)": [
+  "Zilla Parishad Nandurbar WCD page (guide source A)",
+  "जिला परिषद नंदुरबार महिला एवं बाल विकास (स्रोत ए)",
+  "जिल्हा परिषद नंदुरबार महिला व बालविकास (स्रोत ए)"
+ ],
+ "Maharashtra ICDS MPR (guide source B)": [
+  "Maharashtra ICDS MPR (guide source B)",
+  "महाराष्ट्र बाल विकास मासिक रिपोर्ट (स्रोत बी)",
+  "महाराष्ट्र बालविकास मासिक अहवाल (स्रोत बी)"
+ ],
+ "MoHFW Health Dynamics 2023-24 (guide source C)": [
+  "MoHFW Health Dynamics 2023-24 (guide source C)",
+  "स्वास्थ्य मंत्रालय हेल्थ डायनेमिक्स 2023-24 (स्रोत सी)",
+  "आरोग्य मंत्रालय हेल्थ डायनॅमिक्स २०२३-२४ (स्रोत सी)"
+ ],
+ "Akrani North AWC": [
+  "Akrani North AWC",
+  "अक्राणी उत्तर आंगनवाड़ी",
+  "अक्राणी उत्तर अंगणवाडी"
+ ],
+ "Dhadgaon Central AWC": [
+  "Dhadgaon Central AWC",
+  "धड़गाँव मध्य आंगनवाड़ी",
+  "धडगाव मध्य अंगणवाडी"
+ ],
+ "Akkalkuwa East AWC": [
+  "Akkalkuwa East AWC",
+  "अक्कलकुवा पूर्व आंगनवाड़ी",
+  "अक्कलकुवा पूर्व अंगणवाडी"
+ ],
+ "Taloda Community AWC": [
+  "Taloda Community AWC",
+  "तलोदा सामुदायिक आंगनवाड़ी",
+  "तळोदा सामुदायिक अंगणवाडी"
+ ],
+ "Shahada South AWC": [
+  "Shahada South AWC",
+  "शहादा दक्षिण आंगनवाड़ी",
+  "शहादा दक्षिण अंगणवाडी"
+ ],
+ "Nandurbar Rural AWC": [
+  "Nandurbar Rural AWC",
+  "नंदुरबार ग्रामीण आंगनवाड़ी",
+  "नंदुरबार ग्रामीण अंगणवाडी"
+ ],
+ "Akrani": [
+  "Akrani",
+  "अक्राणी",
+  "अक्राणी"
+ ],
+ "Dhadgaon": [
+  "Dhadgaon",
+  "धड़गाँव",
+  "धडगाव"
+ ],
+ "Akkalkuwa": [
+  "Akkalkuwa",
+  "अक्कलकुवा",
+  "अक्कलकुवा"
+ ],
+ "Taloda": [
+  "Taloda",
+  "तलोदा",
+  "तळोदा"
+ ],
+ "Shahada": [
+  "Shahada",
+  "शहादा",
+  "शहादा"
+ ],
+ "Nandurbar": [
+  "Nandurbar",
+  "नंदुरबार",
+  "नंदुरबार"
+ ],
+ "At least three valid measurements are required before forecasting.": [
+  "At least three valid measurements are required before forecasting.",
+  "अनुमान के लिए तीन मान्य माप आवश्यक हैं।",
+  "अंदाजासाठी तीन वैध मोजमापे आवश्यक आहेत."
+ ],
+ "The latest measurements are too close together for this forecast.": [
+  "The latest measurements are too close together for this forecast.",
+  "हाल के मापों में समय का अंतर कम है।",
+  "मागील मोजमापांतील कालावधी खूप कमी आहे."
+ ],
+ "At least 30 days of measurement history are required.": [
+  "At least 30 days of measurement history are required.",
+  "कम से कम 30 दिन का माप इतिहास चाहिए।",
+  "किमान ३० दिवसांचा मोजमाप इतिहास आवश्यक आहे."
+ ],
+ "Estimates are currently limited to fictional demonstration records.": [
+  "Estimates are currently limited to fictional demonstration records.",
+  "अनुमान अभी केवल काल्पनिक रिकॉर्ड के लिए हैं।",
+  "अंदाज सध्या फक्त काल्पनिक नोंदींसाठी आहेत."
+ ],
+ "This research estimate is limited to children up to two years old.": [
+  "This research estimate is limited to children up to two years old.",
+  "यह शोध अनुमान केवल दो वर्ष तक के बच्चों के लिए है।",
+  "हा संशोधन अंदाज केवळ दोन वर्षांपर्यंतच्या बालकांसाठी आहे."
+ ],
+ "Latest server record": [
+  "Latest server record",
+  "सर्वर का नवीनतम रिकॉर्ड",
+  "सर्व्हरवरील ताजी नोंद"
+ ],
+ "Previous": [
+  "Previous",
+  "पिछला",
+  "मागील"
+ ],
+ "Next": [
+  "Next",
+  "अगला",
+  "पुढील"
+ ],
+ "centres": [
+  "centres",
+  "केंद्र",
+  "केंद्रे"
+ ],
+ "A centre is required for worker accounts.": [
+  "A centre is required for worker accounts.",
+  "कार्यकर्ता के लिए केंद्र ज़रूरी है।",
+  "कर्मचारी खात्यासाठी केंद्र आवश्यक आहे."
+ ],
+ "A district and block are required for CDPO accounts.": [
+  "A district and block are required for CDPO accounts.",
+  "सीडीपीओ के लिए जिला और ब्लॉक ज़रूरी हैं।",
+  "सीडीपीओ खात्यासाठी जिल्हा आणि तालुका आवश्यक आहे."
+ ],
+ "A district is required for District Officer accounts.": [
+  "A district is required for District Officer accounts.",
+  "जिला अधिकारी के लिए जिला चुनें।",
+  "जिल्हा अधिकाऱ्यासाठी जिल्हा निवडा."
+ ],
+ "A measurement already exists for this child on that date.": [
+  "A measurement already exists for this child on that date.",
+  "इस बच्चे का उस तारीख का माप पहले से है।",
+  "या बालकाचे त्या तारखेचे मोजमाप आधीच आहे."
+ ],
+ "Choose a smaller scenario to explore in the guest workspace.": [
+  "Choose a smaller scenario to explore in the guest workspace.",
+  "अतिथि कार्यक्षेत्र में छोटा परिदृश्य चुनें।",
+  "अतिथी कार्यक्षेत्रात लहान चाचणी निवडा."
+ ],
+ "Choose centres, district_metrics or measurements.": [
+  "Choose centres, district_metrics or measurements.",
+  "केंद्र, जिला आँकड़े या माप चुनें।",
+  "केंद्रे, जिल्हा आकडेवारी किंवा मोजमापे निवडा."
+ ],
+ "Each new child needs birth_date or age_months.": [
+  "Each new child needs birth_date or age_months.",
+  "हर नए बच्चे की जन्मतिथि या आयु दें।",
+  "प्रत्येक नवीन बालकाची जन्मतारीख किंवा वय द्या."
+ ],
+ "Growth estimate unavailable. Please try again later.": [
+  "Growth estimate unavailable. Please try again later.",
+  "विकास अनुमान उपलब्ध नहीं। बाद में प्रयास करें।",
+  "वाढीचा अंदाज उपलब्ध नाही. नंतर प्रयत्न करा."
+ ],
+ "Import centres for this district before creating the account.": [
+  "Import centres for this district before creating the account.",
+  "खाता बनाने से पहले जिले के केंद्र आयात करें।",
+  "खाते तयार करण्याआधी जिल्ह्यातील केंद्रे आयात करा."
+ ],
+ "Invalid role.": [
+  "Invalid role.",
+  "भूमिका अमान्य है।",
+  "भूमिका अवैध आहे."
+ ],
+ "Measurement date cannot be in the future.": [
+  "Measurement date cannot be in the future.",
+  "माप की तारीख भविष्य की नहीं हो सकती।",
+  "मोजमापाची तारीख भविष्यातील नसावी."
+ ],
+ "No imported centres match this district and block.": [
+  "No imported centres match this district and block.",
+  "इस जिला और ब्लॉक के केंद्र नहीं मिले।",
+  "या जिल्हा व तालुक्यातील केंद्रे सापडली नाहीत."
+ ],
+ "Period must be YYYY-MM.": [
+  "Period must be YYYY-MM.",
+  "अवधि YYYY-MM में लिखें।",
+  "कालावधी YYYY-MM असा लिहा."
+ ],
+ "The selected centre does not exist.": [
+  "The selected centre does not exist.",
+  "चुना हुआ केंद्र नहीं मिला।",
+  "निवडलेले केंद्र सापडले नाही."
+ ],
+ "This CDPO account needs a district and block assignment.": [
+  "This CDPO account needs a district and block assignment.",
+  "इस सीडीपीओ खाते के लिए जिला और ब्लॉक चुनें।",
+  "या सीडीपीओ खात्यासाठी जिल्हा व तालुका निवडा."
+ ],
+ "This District Officer account needs a district assignment.": [
+  "This District Officer account needs a district assignment.",
+  "जिला अधिकारी खाते को जिला दें।",
+  "जिल्हा अधिकारी खात्याला जिल्हा नेमा."
+ ],
+ "This account is not assigned to an Anganwadi Centre.": [
+  "This account is not assigned to an Anganwadi Centre.",
+  "इस खाते को आंगनवाड़ी केंद्र नहीं मिला है।",
+  "या खात्याला अंगणवाडी केंद्र नेमलेले नाही."
+ ],
+ "This child is not assigned to your centre.": [
+  "This child is not assigned to your centre.",
+  "बच्चा आपके केंद्र में पंजीकृत नहीं है।",
+  "बालक तुमच्या केंद्रात नोंदलेले नाही."
+ ],
+ "Unknown field action.": [
+  "Unknown field action.",
+  "अज्ञात क्षेत्रीय कार्य।",
+  "अज्ञात क्षेत्रीय कार्य."
+ ],
+ "Weight must be between 0.3 and 40 kg for import screening. This is not a WHO clinical threshold.": [
+  "Weight must be between 0.3 and 40 kg for import screening. This is not a WHO clinical threshold.",
+  "आयात के लिए वजन 0.3 से 40 किलो होना चाहिए। यह विश्व स्वास्थ्य संगठन की चिकित्सीय सीमा नहीं है।",
+  "आयातीसाठी वजन ०.३ ते ४० किलो असावे. ही जागतिक आरोग्य संघटनेची वैद्यकीय मर्यादा नाही."
+ ],
+ "Request identifier already used.": [
+  "Request identifier already used.",
+  "अनुरोध कोड पहले से उपयोग में है।",
+  "विनंती संकेतांक आधीच वापरला आहे."
+ ],
+ "Please sign in to continue.": [
+  "Please sign in to continue.",
+  "जारी रखने के लिए साइन इन करें।",
+  "पुढे जाण्यासाठी साइन इन करा."
+ ],
+ "Sign in to access this feature.": [
+  "Sign in to access this feature.",
+  "इस सुविधा के लिए साइन इन करें।",
+  "या सुविधेसाठी साइन इन करा."
+ ],
+ "This action is available only for authorised accounts.": [
+  "This action is available only for authorised accounts.",
+  "यह कार्य केवल अधिकृत खातों के लिए है।",
+  "हे काम केवळ अधिकृत खात्यांसाठी आहे."
+ ],
+ "Task not found.": [
+  "Task not found.",
+  "कार्य नहीं मिला।",
+  "काम सापडले नाही."
+ ],
+ "Referral not found.": [
+  "Referral not found.",
+  "रेफरल नहीं मिला।",
+  "संदर्भ सापडला नाही."
+ ],
+ "The model returned an invalid estimate. Please request a qualified review.": [
+  "The model returned an invalid estimate. Please request a qualified review.",
+  "अनुमान अमान्य है। विशेषज्ञ से समीक्षा कराएँ।",
+  "अंदाज अवैध आहे. तज्ज्ञांकडून तपासणी करून घ्या."
+ ],
+ "Growth estimates are not available in the sample workspace.": [
+  "Growth estimates are not available in the sample workspace.",
+  "नमूना कार्यक्षेत्र में अनुमान उपलब्ध नहीं हैं।",
+  "नमुना कार्यक्षेत्रात अंदाज उपलब्ध नाहीत."
+ ],
+ "Loading your workspace": [
+  "Loading your workspace",
+  "कार्यक्षेत्र खुल रहा है",
+  "कार्यक्षेत्र उघडत आहे"
+ ],
+ "https://official-source.gov.in/report.csv": [
+  "https://official-source.gov.in/report.csv",
+  "https://official-source.gov.in/report.csv",
+  "https://official-source.gov.in/report.csv"
+ ],
+ "centre_code,centre_name,district,state,block_name,enrolled_children,aww_count,asha_count,anm_count,operational_awc,map_x,map_y": [
+  "centre_code,centre_name,district,state,block_name,enrolled_children,aww_count,asha_count,anm_count,operational_awc,map_x,map_y",
+  "centre_code,centre_name,district,state,block_name,enrolled_children,aww_count,asha_count,anm_count,operational_awc,map_x,map_y",
+  "centre_code,centre_name,district,state,block_name,enrolled_children,aww_count,asha_count,anm_count,operational_awc,map_x,map_y"
+ ],
+ "district,district_code,period,indicator,value,unit,source,source_url": [
+  "district,district_code,period,indicator,value,unit,source,source_url",
+  "district,district_code,period,indicator,value,unit,source,source_url",
+  "district,district_code,period,indicator,value,unit,source,source_url"
+ ],
+ "centre_code,pseudonymous_id,measurement_date,weight_kg,age_months,sex,height_cm,device_resolution_kg": [
+  "centre_code,pseudonymous_id,measurement_date,weight_kg,age_months,sex,height_cm,device_resolution_kg",
+  "centre_code,pseudonymous_id,measurement_date,weight_kg,age_months,sex,height_cm,device_resolution_kg",
+  "centre_code,pseudonymous_id,measurement_date,weight_kg,age_months,sex,height_cm,device_resolution_kg"
+ ],
+ "name@example.org": [
+  "name@example.org",
+  "name@example.org",
+  "name@example.org"
+ ],
+ "you@example.com": [
+  "you@example.com",
+  "you@example.com",
+  "you@example.com"
+ ],
+ "open": [
+  "Open",
+  "खुला",
+  "सुरू"
+ ],
+ "in_progress": [
+  "In progress",
+  "जारी",
+  "प्रगतीपथावर"
+ ],
+ "completed": [
+  "Completed",
+  "पूरा",
+  "पूर्ण"
+ ],
+ "cancelled": [
+  "Cancelled",
+  "रद्द",
+  "रद्द"
+ ],
+ "referred": [
+  "Referred",
+  "रेफर किया गया",
+  "संदर्भित"
+ ],
+ "acknowledged": [
+  "Acknowledged",
+  "स्वीकृत",
+  "स्वीकारले"
+ ],
+ "follow_up": [
+  "Follow up",
+  "अनुवर्ती कार्य",
+  "पाठपुरावा"
+ ],
+ "closed": [
+  "Closed",
+  "बंद",
+  "बंद"
+ ],
+ "worker": [
+  "Anganwadi Worker",
+  "आंगनवाड़ी कार्यकर्ता",
+  "अंगणवाडी सेविका"
+ ],
+ "asha": [
+  "ASHA",
+  "आशा",
+  "आशा"
+ ],
+ "anm": [
+  "ANM",
+  "एएनएम",
+  "एएनएम"
+ ],
+ "admin": [
+  "District Administrator",
+  "जिला प्रशासक",
+  "जिल्हा प्रशासक"
+ ],
+ "supervisor": [
+  "Supervisor",
+  "पर्यवेक्षक",
+  "पर्यवेक्षक"
+ ],
+ "cdpo": [
+  "CDPO",
+  "सीडीपीओ",
+  "सीडीपीओ"
+ ],
+ "district_officer": [
+  "District Officer",
+  "जिला अधिकारी",
+  "जिल्हा अधिकारी"
+ ],
+ "follow up": [
+  "Follow up",
+  "अनुवर्ती कार्य",
+  "पाठपुरावा"
+ ],
+ "in progress": [
+  "In progress",
+  "जारी",
+  "प्रगतीपथावर"
+ ]
+}

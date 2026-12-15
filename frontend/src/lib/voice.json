@@ -1,0 +1,17 @@
+{
+ "brief":["Today’s briefing.","आज की जानकारी।","आजचा आढावा."],
+ "tasks":["Pending tasks.","लंबित काम।","प्रलंबित कामे."],
+ "refs":["Open referrals.","खुले रेफरल।","प्रलंबित संदर्भ."],
+ "due":["Follow-ups due today or overdue.","आज या पहले के बाकी फॉलो अप।","आजची किंवा मागील प्रलंबित भेटी."],
+ "visit":["Check the case reference. Record the home visit and assign the next follow-up.","केस का कोड जाँचें। घर की भेंट दर्ज करें और अगली भेंट सौंपें।","नोंद क्रमांक तपासा. गृहभेट नोंदवा आणि पुढील भेटीची जबाबदारी द्या."],
+ "review":["Check the service record. Enter the verified service and plan the next visit.","सेवा रिकॉर्ड जाँचें। सत्यापित सेवा दर्ज करें और अगली भेंट तय करें।","सेवा नोंद तपासा. खात्री केलेली सेवा नोंदवा आणि पुढील भेट ठरवा."],
+ "food":["Verify the nutrition service. Record what was provided and schedule follow-up.","पोषण सेवा की पुष्टि करें। दी गई सेवा दर्ज करें और अगली भेंट तय करें।","पोषण सेवा तपासा. दिलेली सेवा नोंदवा आणि पुढील भेट ठरवा."],
+ "check":["Check the child reference and the flagged measurements. Complete the task only after verification.","बच्चे का कोड और चिह्नित माप जाँचें। पुष्टि के बाद ही कार्य पूरा करें।","बालकाचा क्रमांक आणि चिन्हांकित मोजमाप तपासा. खात्री झाल्यावरच काम पूर्ण करा."],
+ "referred":["Check the facility and confirm receipt before acknowledging this referral.","स्वास्थ्य केंद्र और रेफरल मिलने की पुष्टि के बाद ही इसे स्वीकार करें।","आरोग्य केंद्र आणि संदर्भ मिळाल्याची खात्री झाल्यावरच तो स्वीकारा."],
+ "acknowledged":["Confirm the follow-up with the family and record the visit.","परिवार से संपर्क की पुष्टि करें और भेंट दर्ज करें।","कुटुंबाशी संपर्क झाल्याची खात्री करा आणि भेट नोंदवा."],
+ "follow_up":["Record a verified outcome before closing this referral.","रेफरल बंद करने से पहले सत्यापित परिणाम दर्ज करें।","संदर्भ बंद करण्यापूर्वी खात्री केलेला परिणाम नोंदवा."],
+ "date":["Confirm the child reference. Choose the date the measurement was taken.","बच्चे का कोड जाँचें। माप लेने की तारीख चुनें।","बालकाचा क्रमांक तपासा. मोजमाप घेतल्याची तारीख निवडा."],
+ "weight":["Enter the observed weight in kilograms. Do not estimate.","मापा गया वजन किलोग्राम में भरें। अनुमान न लगाएँ।","मोजलेले वजन किलोग्रॅममध्ये भरा. अंदाज लावू नका."],
+ "height":["Enter length or height in centimetres. If it was not measured, leave it blank.","लंबाई या ऊँचाई सेंटीमीटर में भरें। माप नहीं लिया तो खाली छोड़ें।","लांबी किंवा उंची सेंटीमीटरमध्ये भरा. मोजली नसल्यास रिकामे ठेवा."],
+ "confirm":["Review the date, values and units. Press save measurement only when correct.","तारीख, मान और इकाइयाँ जाँचें। सही होने पर ही माप सहेजें।","तारीख, मोजमाप आणि एकके तपासा. योग्य असल्यासच मोजमाप जतन करा."]
+}

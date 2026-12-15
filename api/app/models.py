@@ -1,8 +1,20 @@
 from datetime import datetime, date
-from sqlalchemy import String, Integer, Float, Boolean, Date, DateTime, ForeignKey, Text, UniqueConstraint, Index
+from sqlalchemy import (
+    String,
+    Integer,
+    Float,
+    Boolean,
+    Date,
+    DateTime,
+    ForeignKey,
+    Text,
+    UniqueConstraint,
+    Index,
+)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from .database import Base
 from .timeutils import utcnow
+
 
 class User(Base):
     __tablename__ = "users"
@@ -11,11 +23,14 @@ class User(Base):
     password_hash: Mapped[str] = mapped_column(String(512))
     full_name: Mapped[str] = mapped_column(String(160), default="")
     role: Mapped[str] = mapped_column(String(30), default="worker", index=True)
-    centre_id: Mapped[int | None] = mapped_column(ForeignKey("centres.id"), nullable=True)
+    centre_id: Mapped[int | None] = mapped_column(
+        ForeignKey("centres.id"), nullable=True
+    )
     scope_district: Mapped[str | None] = mapped_column(String(120), nullable=True)
     scope_block: Mapped[str | None] = mapped_column(String(120), nullable=True)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
 
 class Centre(Base):
     __tablename__ = "centres"
@@ -36,6 +51,7 @@ class Centre(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
     children = relationship("Child", back_populates="centre")
 
+
 class Child(Base):
     __tablename__ = "children"
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
@@ -47,11 +63,19 @@ class Child(Base):
     provenance: Mapped[str] = mapped_column(String(40), default="synthetic_demo")
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
     centre = relationship("Centre", back_populates="children")
-    measurements = relationship("Measurement", back_populates="child", cascade="all, delete-orphan")
+    measurements = relationship(
+        "Measurement", back_populates="child", cascade="all, delete-orphan"
+    )
+
 
 class Measurement(Base):
     __tablename__ = "measurements"
-    __table_args__ = (UniqueConstraint("child_id", "measurement_date", name="uq_child_measurement_date"), Index("ix_measurement_centre_date", "centre_id", "measurement_date"))
+    __table_args__ = (
+        UniqueConstraint(
+            "child_id", "measurement_date", name="uq_child_measurement_date"
+        ),
+        Index("ix_measurement_centre_date", "centre_id", "measurement_date"),
+    )
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     child_id: Mapped[int] = mapped_column(ForeignKey("children.id"), index=True)
     centre_id: Mapped[int] = mapped_column(ForeignKey("centres.id"), index=True)
@@ -63,9 +87,12 @@ class Measurement(Base):
     provenance: Mapped[str] = mapped_column(String(40), default="synthetic_demo")
     valid: Mapped[bool] = mapped_column(Boolean, default=True)
     flags_json: Mapped[str] = mapped_column(Text, default="[]")
-    recorded_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    recorded_by: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id"), nullable=True
+    )
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
     child = relationship("Child", back_populates="measurements")
+
 
 class DCSMonthly(Base):
     __tablename__ = "dcs_monthly"
@@ -79,6 +106,7 @@ class DCSMonthly(Base):
     flags_json: Mapped[str] = mapped_column(Text, default="[]")
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
 
+
 class Action(Base):
     __tablename__ = "actions"
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
@@ -88,13 +116,18 @@ class Action(Base):
     description: Mapped[str] = mapped_column(Text, default="")
     severity: Mapped[str] = mapped_column(String(20), default="amber", index=True)
     owner_role: Mapped[str] = mapped_column(String(30), default="worker")
-    owner_user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    owner_user_id: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id"), nullable=True
+    )
     due_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     status: Mapped[str] = mapped_column(String(30), default="open", index=True)
     escalation_level: Mapped[int] = mapped_column(Integer, default=0)
     provenance: Mapped[str] = mapped_column(String(40), default="synthetic_demo")
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
-    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime, default=utcnow, onupdate=utcnow
+    )
+
 
 class Referral(Base):
     __tablename__ = "referrals"
@@ -111,9 +144,14 @@ class Referral(Base):
     outcome_note: Mapped[str] = mapped_column(Text, default="")
     provenance: Mapped[str] = mapped_column(String(40), default="synthetic_demo")
 
+
 class DistrictMetric(Base):
     __tablename__ = "district_metrics"
-    __table_args__ = (UniqueConstraint("district_code", "period", "indicator", "source", name="uq_district_metric"),)
+    __table_args__ = (
+        UniqueConstraint(
+            "district_code", "period", "indicator", "source", name="uq_district_metric"
+        ),
+    )
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     district: Mapped[str] = mapped_column(String(120), index=True)
     district_code: Mapped[str] = mapped_column(String(30), index=True)
@@ -126,6 +164,7 @@ class DistrictMetric(Base):
     provenance: Mapped[str] = mapped_column(String(40), default="public_aggregate")
     imported_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
 
+
 class AuditLog(Base):
     __tablename__ = "audit_logs"
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
@@ -135,3 +174,41 @@ class AuditLog(Base):
     entity_id: Mapped[str] = mapped_column(String(80), default="")
     detail: Mapped[str] = mapped_column(Text, default="{}")
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, index=True)
+
+
+class Pregnancy(Base):
+    __tablename__ = "pregnancies"
+    __table_args__ = (UniqueConstraint("centre_id", "code", name="uq_pregnancy_code"),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    code: Mapped[str] = mapped_column(String(40))
+    centre_id: Mapped[int] = mapped_column(ForeignKey("centres.id"), index=True)
+    child_id: Mapped[int | None] = mapped_column(ForeignKey("children.id"))
+    registered_on: Mapped[date] = mapped_column(Date)
+    expected_on: Mapped[date] = mapped_column(Date)
+    assigned_to: Mapped[str | None] = mapped_column(String(20))
+    due: Mapped[date | None] = mapped_column(Date, index=True)
+    revision: Mapped[int] = mapped_column(Integer, default=1)
+    provenance: Mapped[str] = mapped_column(String(40))
+    events = relationship("CareEvent", order_by="CareEvent.id", lazy="selectin")
+
+
+class CareEvent(Base):
+    __tablename__ = "care_events"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    pregnancy_id: Mapped[str] = mapped_column(ForeignKey("pregnancies.id"), index=True)
+    author_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    role: Mapped[str] = mapped_column(String(20))
+    service: Mapped[str] = mapped_column(String(24))
+    performed_on: Mapped[date] = mapped_column(Date)
+    note: Mapped[str] = mapped_column(String(500))
+    assigned_to: Mapped[str | None] = mapped_column(String(20))
+    due: Mapped[date | None] = mapped_column(Date)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
+class SyncReceipt(Base):
+    __tablename__ = "sync_receipts"
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), primary_key=True)
+    request_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    digest: Mapped[str] = mapped_column(String(64))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)

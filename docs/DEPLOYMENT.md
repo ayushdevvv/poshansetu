@@ -82,7 +82,7 @@ A new production database starts with the configured administrator only. It does
 2. Open **Data imports** and import `docs/templates/centres.csv` after replacing the example row with verified centre-register data. The centre code, district and block names must be consistent across all files.
 3. Import public district aggregates using `docs/templates/district_metrics.csv` after mapping the official report's columns to this template. Keep the source URL and reporting period.
 4. Import authorised pseudonymous child measurements using `docs/templates/measurements.csv`. Import centres first. Child-level files must not contain names, phone numbers, Aadhaar numbers, addresses or other direct identifiers.
-5. Open **People & access** to create Anganwadi Worker accounts assigned to a centre, CDPO accounts assigned to a district and block, and District Officer accounts assigned to a district.
+5. Open **People & access** to create ASHA, ANM and Anganwadi Worker accounts assigned to a centre, CDPO accounts assigned to a district and block, and District Officer accounts assigned to a district.
 6. Recalculate the Data Confidence Score after the measurement records for the reporting month are loaded.
 
 The template values are examples only and are not Nandurbar facts. `map_x` and `map_y` are schematic display positions from 0 to 100, not latitude/longitude. Leave them blank unless verified positioning has been prepared for the display.
@@ -96,7 +96,7 @@ The template values are examples only and are not Nandurbar facts. `map_x` and `
 
 ## Public preview release checks
 
-Open the deployed Vercel site in a private browser window. Explore both guest roles, run a scenario, and edit a fictional measurement, then attempt an official import (sign-in should open). Verify a guest cannot read the protected record endpoints directly. Confirm VITE_API_URL matches the actual Render service URL and ALLOWED_ORIGINS includes the exact Vercel origin. Run `npm install` and `npm run build` before release; commit the generated lockfile. The current environment could not complete npm dependency installation, so browser rendering and full typechecking remain release gates. Render's supplied database, web service and scheduled job use paid plans; review pricing before creating the Blueprint.
+Open the deployed Vercel site in a private browser window. Explore all four guest roles, run a scenario, and edit a fictional measurement, then verify that official imports are available only after administrator sign-in. Verify a guest cannot read the protected record endpoints directly. Confirm VITE_API_URL matches the actual Render service URL and ALLOWED_ORIGINS includes the exact Vercel origin. Run `npm install` and `npm run build` before release; commit the generated lockfile. Confirm fresh service worker installation and offline reload after deploying the Vite build. Render's supplied database, web service and scheduled job use paid plans; review pricing before creating the Blueprint.
 
 ### Direct API connection (BriefReady pattern)
 Set `VITE_API_URL=https://poshansetu-api.onrender.com/api/v1` in Vercel (use your actual Render hostname). Set `ALLOWED_ORIGINS=https://your-vercel-project.vercel.app,http://localhost:5173,http://127.0.0.1:5173` in Render. Origins must not contain paths. Redeploy both services after changing environment variables. Bearer authentication uses no cross-site cookies.

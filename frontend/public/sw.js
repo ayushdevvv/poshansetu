@@ -1,1 +1,55 @@
-const CACHE='poshan-shell-v2';self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['/']))));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('poshan-shell-')&&k!==CACHE).map(k=>caches.delete(k))))));self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==self.location.origin||u.pathname.startsWith('/api')||e.request.headers.has('Authorization'))return;if(e.request.mode!=='navigate'&&!u.pathname.startsWith('/assets/'))return;e.respondWith(fetch(e.request).then(r=>{if(r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy))}return r}).catch(()=>caches.match(e.request).then(r=>r||(e.request.mode==='navigate'?caches.match('/'):Response.error()))))});
+// This cache holds only the public app shell. Protected responses never enter CacheStorage.
+const prefix = 'poshan-shell-',
+  cacheName = prefix + 'care-5'
+self.addEventListener('install', (e) =>
+  e.waitUntil(
+    (async () => {
+      const cache = await caches.open(cacheName)
+      const res = await fetch('/', { cache: 'reload' })
+      if (!res.ok) throw Error('Shell not available')
+      const html = await res.clone().text()
+      const assets = [...html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map((m) => m[1])
+      await cache.addAll([
+        ...new Set([...assets, ...['en', 'hi', 'mr'].map((v) => '/audio/' + v + '.mp3')]),
+      ])
+      await cache.put('/', res)
+      await self.skipWaiting()
+    })(),
+  ),
+)
+self.addEventListener('activate', (e) =>
+  e.waitUntil(
+    (async () => {
+      for (const k of await caches.keys())
+        if (k.startsWith(prefix) && k !== cacheName) await caches.delete(k)
+      await self.clients.claim()
+    })(),
+  ),
+)
+self.addEventListener('fetch', (e) => {
+  const r = e.request,
+    u = new URL(r.url)
+  if (
+    r.method !== 'GET' ||
+    u.origin !== self.location.origin ||
+    r.headers.has('Authorization') ||
+    u.pathname.startsWith('/api')
+  )
+    return
+  if (r.mode === 'navigate') {
+    e.respondWith(fetch(r).catch(() => caches.match('/', {ignoreVary:true})))
+    return
+  }
+  if (/^\/(assets|audio)\//.test(u.pathname))
+    e.respondWith(
+      (async () => {
+        // The API host varies CORS headers by Origin. Asset bytes are public and
+        // identical for same-origin module requests and installation fetches.
+        const cached = await caches.match(r, { ignoreVary: true })
+        if (cached) return cached
+        const res = await fetch(r)
+        if (res.ok && res.status === 200) await (await caches.open(cacheName)).put(r, res.clone())
+        return res
+      })(),
+    )
+})

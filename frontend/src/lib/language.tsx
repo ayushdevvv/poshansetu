@@ -1,5 +1,38 @@
-import {useState} from 'react'
-const dictionary:Record<string,string>={
-'Overview':'अवलोकन','Data Trust Lab':'डेटा विश्वसनीयता','Growth register':'विकास रजिस्टर','Actions & referrals':'कार्य और रेफरल','District twin':'जिला डिजिटल मॉडल','What if lab':'परिदृश्य परीक्षण','Data imports':'डेटा आयात','Growth estimates':'विकास अनुमान','District data':'जिला डेटा','People & access':'लोग और पहुँच','My daily view':'मेरे दैनिक कार्य','WORKSPACE':'कार्यक्षेत्र','INTELLIGENCE':'विश्लेषण','OPERATIONS':'संचालन','DATA':'डेटा','SETTINGS':'सेटिंग्स','MY WORKSPACE':'मेरा कार्यक्षेत्र','Sign in':'साइन इन','Sign out':'साइन आउट','Start now':'अभी शुरू करें','Features':'विशेषताएँ','Why it works':'यह कैसे काम करता है','Anganwadi workspace':'आंगनवाड़ी कार्यक्षेत्र','District workspace':'जिला कार्यक्षेत्र','District Administrator':'जिला प्रशासक','Anganwadi Worker':'आंगनवाड़ी कार्यकर्ता','Explore freely':'बिना खाते के देखें','Switch view':'दृश्य बदलें','Exit workspace':'बाहर निकलें','Guest workspace':'अतिथि कार्यक्षेत्र','Workspace active':'कार्यक्षेत्र सक्रिय','Welcome back':'स्वागत है','Email address':'ईमेल पता','Password':'पासवर्ड','Cancel':'रद्द करें','Close':'बंद करें','Choose centre':'केंद्र चुनें','Assigned centre':'निर्धारित केंद्र','Your daily view':'आपके दैनिक कार्य','Children in register':'पंजीकृत बच्चे','Pending tasks':'लंबित कार्य','Open referrals':'लंबित रेफरल','Child register':'बाल रजिस्टर','Child reference':'बाल संदर्भ','Service location':'सेवा स्थान','Age':'आयु','Latest weight':'नवीनतम वजन','Last recorded':'अंतिम माप','Add measurement':'माप जोड़ें','Growth estimate':'विकास अनुमान','New referral':'नया रेफरल','Referral follow-up':'रेफरल की समीक्षा','Complete':'पूरा करें','Save measurement':'माप सहेजें','Date measured':'माप की तारीख','Weight (kg)':'वजन (किलो)','Length / height (cm), if measured':'लंबाई / ऊँचाई (सेमी), यदि मापी गई हो','Record referral':'रेफरल दर्ज करें','Child':'बच्चा','Choose child':'बच्चा चुनें','Health facility':'स्वास्थ्य केंद्र','Reason':'कारण','Referred':'रेफर किया गया','Acknowledged':'स्वीकृत','Follow up':'अनुवर्ती कार्य','Closed':'बंद','Centre':'केंद्र','Sex':'लिंग','Source':'स्रोत','View':'देखें','Refresh':'ताज़ा करें','Try again':'फिर प्रयास करें','Go back':'वापस जाएँ','Help & support':'सहायता','Privacy by design':'गोपनीयता सुरक्षा','Minimum necessary information':'केवल आवश्यक जानकारी','Field team':'क्षेत्रीय टीम','Administrator access':'प्रशासक पहुँच','No account required':'खाता आवश्यक नहीं','No sign up needed':'पंजीकरण आवश्यक नहीं','Private guest session':'निजी अतिथि सत्र','Human approved changes':'मानव द्वारा स्वीकृत बदलाव','Better data.':'बेहतर डेटा।','Timely':'समय पर','care.':'देखभाल।','NUTRITION INTELLIGENCE':'पोषण विश्लेषण','Evidence first nutrition support':'प्रमाण आधारित पोषण सहायता','Support Anganwadi teams with trustworthy growth records, timely follow-ups and district planning.':'विश्वसनीय विकास रिकॉर्ड, समय पर अनुवर्ती कार्य और जिला योजना से आंगनवाड़ी टीमों की सहायता करें।','Explore both workspaces with fictional records. No account is needed.':'काल्पनिक रिकॉर्ड के साथ दोनों कार्यक्षेत्र देखें। खाता आवश्यक नहीं है।','Better data. Better care.':'बेहतर डेटा। बेहतर देखभाल।','Decision support, not diagnosis.':'निर्णय सहायता, निदान नहीं।','Measurement saved':'माप सहेजा गया','Referral recorded':'रेफरल दर्ज किया गया','Task updated':'कार्य अपडेट हुआ','Referral updated':'रेफरल अपडेट हुआ','Sign in failed':'साइन इन असफल','Your workspace is ready.':'आपका कार्यक्षेत्र तैयार है।','Opening PoshanSetu':'पोषणसेतु खुल रहा है','Preparing your workspace':'कार्यक्षेत्र तैयार हो रहा है','Explore and edit fictional records freely. Changes stay in this session.':'काल्पनिक रिकॉर्ड देखें और बदलें। बदलाव इसी सत्र में रहते हैं।','Sign in to open your assigned workspace and save authorised records.':'निर्धारित कार्यक्षेत्र खोलने और अधिकृत रिकॉर्ड सहेजने के लिए साइन इन करें।','Record a measurement or review the recent history.':'माप दर्ज करें या हाल का इतिहास देखें।','Keep each referral status up to date.':'हर रेफरल की स्थिति अपडेट रखें।','Experimental estimate for demonstration. Not a diagnosis.':'प्रदर्शन के लिए प्रायोगिक अनुमान। यह निदान नहीं है।','open':'खुला','completed':'पूर्ण','in_progress':'प्रगति में','referred':'रेफर किया गया','acknowledged':'स्वीकृत','follow_up':'अनुवर्ती कार्य','closed':'बंद','Demo workspace':'प्रदर्शन कार्यक्षेत्र','Guest':'अतिथि','Import records':'रिकॉर्ड आयात करें','Choose a dataset':'डेटासेट चुनें','Check file':'फ़ाइल जाँचें','Download template':'टेम्पलेट डाउनलोड करें','Child profiles':'बाल प्रोफ़ाइल','Search child or centre':'बच्चा या केंद्र खोजें','Latest measurement':'नवीनतम माप','Demo':'प्रदर्शन','Imported':'आयातित','Minimum necessary data':'केवल आवश्यक डेटा','Growth monitoring':'विकास निगरानी','Referral coordination':'रेफरल समन्वय','What if simulation':'परिदृश्य सिमुलेशन','District view':'जिला दृश्य','Worker view':'कार्यकर्ता दृश्य','Data quality':'डेटा गुणवत्ता','Referral tracking':'रेफरल निगरानी','FEATURES':'विशेषताएँ','WHY IT WORKS':'यह कैसे काम करता है','Preview':'पूर्वावलोकन','Follow-ups':'अनुवर्ती कार्य','Referrals':'रेफरल','Growth records':'विकास रिकॉर्ड','YOUR WORKSPACE':'आपका कार्यक्षेत्र','From reliable records to timely care':'विश्वसनीय रिकॉर्ड से समय पर देखभाल','Better information supports better decisions.':'बेहतर जानकारी से बेहतर निर्णय।','Data confidence':'डेटा विश्वसनीयता','Service readiness':'सेवा तैयारी','Run simulation':'सिमुलेशन चलाएँ','Baseline':'आधार स्थिति','Scenario':'परिदृश्य','Results':'परिणाम','Notifications':'सूचनाएँ','Loading':'लोड हो रहा है','Optional':'वैकल्पिक','Your password':'आपका पासवर्ड'}
-export function tr(s:string){return localStorage.getItem('poshan_language')==='hi'?(dictionary[s.trim()]||s):s}
-export function LanguageTools(){const [lang,setLang]=useState(localStorage.getItem('poshan_language')||'en'),[speaking,setSpeaking]=useState(false),[notice,setNotice]=useState('');function listen(){if(!('speechSynthesis' in window)){setNotice('Voice playback is unavailable on this device.');return}if(speaking){speechSynthesis.cancel();setSpeaking(false);return}const voice=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('hi')&&v.localService);if(!voice){setNotice('हिंदी आवाज़ उपलब्ध नहीं है। अपने डिवाइस में हिंदी आवाज़ जोड़ें।');return}const text='पोषणसेतु में आपका स्वागत है। बाल विकास रजिस्टर में वजन और माप देखें। दैनिक कार्य और रेफरल की स्थिति जाँचें। किसी भी अनुमान को निदान न समझें।';const u=new SpeechSynthesisUtterance(text);u.voice=voice;u.lang='hi-IN';u.onend=()=>setSpeaking(false);u.onerror=()=>{setSpeaking(false);setNotice('हिंदी आवाज़ चल नहीं सकी।')};setSpeaking(true);speechSynthesis.speak(u)}return <div className="language-tools"><select aria-label="Language" value={lang} onChange={e=>{setLang(e.target.value);localStorage.setItem('poshan_language',e.target.value);location.reload()}}><option value="en">English</option><option value="hi">हिन्दी</option></select><button type="button" onClick={listen}>{speaking?'रोकें':'हिंदी में सुनें'}</button>{notice&&<span role="status">{notice}</span>}</div>}
+import catalog from './catalog.json'
+const saved = localStorage.getItem('poshan_language')
+export const lang = saved === 'hi' || saved === 'mr' ? saved : ('en' as const)
+document.documentElement.lang = lang
+const dict: Record<string, string[]> = catalog
+export function tr(s: string): string {
+  if (!s || typeof s !== 'string') return s
+  const key = s.trim()
+  if (dict[key]) return dict[key][lang === 'hi' ? 1 : lang === 'mr' ? 2 : 0]
+  if (lang !== 'en' && key.includes(': ')) {
+    const [prefix, ...rest] = key.split(': ')
+    if (dict[prefix]) return tr(prefix) + ' · ' + rest.join(': ')
+  }
+  if (key.includes('; ')) return key.split('; ').map(tr).join(' · ')
+  if (lang !== 'en')
+    return s.replace(/^(Sample centre|Block) (\d+)$/, (_, prefix, n) => tr(prefix) + ' ' + n)
+  return s
+}
+export function LanguageTools() {
+  return (
+    <div className="language-tools">
+      <select
+        aria-label={tr('Language')}
+        value={lang}
+        onChange={(e) => {
+          localStorage.setItem('poshan_language', e.target.value)
+          location.reload()
+        }}
+      >
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="mr">मराठी</option>
+      </select>
+    </div>
+  )
+}
+
+document.title = tr('PoshanSetu') + ' | ' + tr('NUTRITION INTELLIGENCE')

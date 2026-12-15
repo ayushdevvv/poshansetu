@@ -21,30 +21,44 @@ export function LoadingSpinner(props: SpinnerProps) {
   const list = props.messages && props.messages.length ? props.messages : defaultMessages
   const [index, setIndex] = useState(0)
 
-  useEffect(function rotate() {
-    setIndex(0)
-    const timer = window.setInterval(function next() {
-      setIndex(function step(value) {
-        return value < list.length - 1 ? value + 1 : value
-      })
-    }, 1900)
-    return function cleanup() {
-      window.clearInterval(timer)
-    }
-  }, [list.length])
+  useEffect(
+    function rotate() {
+      setIndex(0)
+      const timer = window.setInterval(function next() {
+        setIndex(function step(value) {
+          return value < list.length - 1 ? value + 1 : value
+        })
+      }, 1900)
+      return function cleanup() {
+        window.clearInterval(timer)
+      }
+    },
+    [list.length],
+  )
 
-  const body = <div className="fb-loader" role="status" aria-live="polite">
-    <div className="fb-spinner">
-      <span className="fb-ring fb-ring-outer" />
-      <span className="fb-ring fb-ring-inner" />
-      <span className="fb-core">{tr("P")}</span>
+  const body = (
+    <div className="fb-loader" role="status" aria-live="polite">
+      <div className="fb-spinner">
+        <span className="fb-ring fb-ring-outer" />
+        <span className="fb-ring fb-ring-inner" />
+        <span className="fb-core">{tr('P')}</span>
+      </div>
+      <strong className="fb-loader-title">{props.title || 'PoshanSetu'}</strong>
+      <div className="fb-message-window">
+        <span className="fb-message" key={index}>
+          {tr(list[index])}
+          <i className="fb-dots">
+            <b>.</b>
+            <b>.</b>
+            <b>.</b>
+          </i>
+        </span>
+      </div>
+      <div className="fb-track">
+        <span />
+      </div>
     </div>
-    <strong className="fb-loader-title">{props.title || 'PoshanSetu'}</strong>
-    <div className="fb-message-window">
-      <span className="fb-message" key={index}>{list[index]}<i className="fb-dots"><b>.</b><b>.</b><b>.</b></i></span>
-    </div>
-    <div className="fb-track"><span /></div>
-  </div>
+  )
 
   if (props.fullScreen) {
     return <div className="fb-overlay">{body}</div>
@@ -61,12 +75,15 @@ type ToastProps = {
 export function CenterToast(props: ToastProps) {
   const duration = props.kind === 'error' ? 9000 : 3800
 
-  useEffect(function autoClose() {
-    const timer = window.setTimeout(props.onClose, duration)
-    return function cleanup() {
-      window.clearTimeout(timer)
-    }
-  }, [props.message, props.kind])
+  useEffect(
+    function autoClose() {
+      const timer = window.setTimeout(props.onClose, duration)
+      return function cleanup() {
+        window.clearTimeout(timer)
+      }
+    },
+    [props.message, props.kind],
+  )
 
   let Icon = Info
   let title = 'Heads up'
@@ -79,13 +96,33 @@ export function CenterToast(props: ToastProps) {
     title = 'Something went wrong'
   }
 
-  return <div className="fb-toast-wrap" onClick={props.onClose}>
-    <div className={'fb-toast fb-toast-' + props.kind} role="alert" key={props.message} onClick={function stop(event) { event.stopPropagation() }}>
-      <button className="fb-toast-close" type="button" onClick={props.onClose} aria-label={tr("Dismiss")}><X size={15} /></button>
-      <div className="fb-toast-icon"><Icon size={30} strokeWidth={2.2} /></div>
-      <strong>{title}</strong>
-      <p>{props.message}</p>
-      <div className="fb-toast-timer"><span style={{ animationDuration: duration + 'ms' }} /></div>
+  return (
+    <div className="fb-toast-wrap" onClick={props.onClose}>
+      <div
+        className={'fb-toast fb-toast-' + props.kind}
+        role="alert"
+        key={props.message}
+        onClick={function stop(event) {
+          event.stopPropagation()
+        }}
+      >
+        <button
+          className="fb-toast-close"
+          type="button"
+          onClick={props.onClose}
+          aria-label={tr('Dismiss')}
+        >
+          <X size={15} />
+        </button>
+        <div className="fb-toast-icon">
+          <Icon size={30} strokeWidth={2.2} />
+        </div>
+        <strong>{tr(title)}</strong>
+        <p>{props.message}</p>
+        <div className="fb-toast-timer">
+          <span style={{ animationDuration: duration + 'ms' }} />
+        </div>
+      </div>
     </div>
-  </div>
+  )
 }
