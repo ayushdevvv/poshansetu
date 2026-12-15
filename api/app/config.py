@@ -19,6 +19,8 @@ class Settings(BaseSettings):
     bootstrap_worker_password: str | None = None
     bootstrap_worker_centre: str | None = None
     simulation_seeds: int = 20
+    # Server-side only. Never expose this key through VITE_* frontend variables.
+    sarvam_api_key: str | None = None
 
     @property
     def origins(self):

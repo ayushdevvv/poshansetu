@@ -1,24 +1,25 @@
-import { useEffect, useState, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Mic, Volume2, Square, SkipForward, RotateCcw } from 'lucide-react'
-import { tr, lang } from '../lib/language'
+import { tr, lang, speechLanguageCode, dictationLanguageCode } from '../lib/language'
+import { API_BASE } from '../lib/api'
 import phrases from '../lib/voice.json'
-import clips from '../lib/clips.json'
 import { useToast } from './Toast'
 type Key = keyof typeof phrases
 export type Piece = Key | number
 const index = { en: 0, hi: 1, mr: 2 }[lang]
 const phrase = (p: Piece) => (typeof p === 'number' ? String(p) : phrases[p][index])
-let context: AudioContext | undefined, buffer: AudioBuffer | undefined, stop: undefined | (() => void)
+let stop: undefined | (() => void)
+
 export function silence() {
   stop?.()
+  stop = undefined
+  window.speechSynthesis?.cancel()
 }
-async function audio() {
-  if (!context) context = new AudioContext()
-  await context.resume()
-  if (!buffer)
-    buffer = await context.decodeAudioData(await (await fetch('/audio/' + lang + '.mp3')).arrayBuffer())
-  return { ctx: context, buffer }
+
+function apiMessage(body: any, fallback: string) {
+  return typeof body?.detail === 'string' ? body.detail : body?.message || fallback
 }
+
 export function Listen({
   parts,
   label = 'Listen',
@@ -30,90 +31,99 @@ export function Listen({
   auto?: boolean
   spoken?: string
 }) {
-  const handle = useRef<(() => void) | null>(null)
   const [active, setActive] = useState(false)
+  const player = useRef<HTMLAudioElement | null>(null)
   const { show } = useToast()
   const text = spoken || parts.map(phrase).join(' ')
+
   async function play() {
-    silence()
-    if (active) return
-    setActive(true)
-    let cancelled = false
-    const nodes: AudioBufferSourceNode[] = []
-    function finish() {
-      if (cancelled) return
-      cancelled = true
-      stop = undefined
+    if (active) {
+      silence()
       setActive(false)
-    }
-    handle.current = stop = () => {
-      finish()
-      window.speechSynthesis?.cancel()
-      nodes.forEach((n) => n.stop())
-    }
-    async function bundled() {
-      if (cancelled) return
-      try {
-        const { ctx, buffer } = await audio()
-        if (cancelled) return
-        let t = ctx.currentTime + 0.02
-        const marks: Record<string, number[]> = clips[lang]
-        for (const part of parts) {
-          const keys =
-            typeof part === 'number' && (part > 50 || !Number.isInteger(part))
-              ? String(part)
-                  .split('')
-                  .map((k) => (k === '.' ? 'point' : k))
-              : [String(part)]
-          for (const key of keys) {
-            const [start, duration] = marks[key]
-            const node = ctx.createBufferSource()
-            node.buffer = buffer
-            node.connect(ctx.destination)
-            node.start(t, start, duration)
-            nodes.push(node)
-            t += duration + 0.06
-          }
-        }
-        nodes[nodes.length - 1].onended = finish
-      } catch {
-        if (!cancelled) {
-          finish()
-          show('Audio unavailable', 'Read the instructions on screen.', 'info')
-        }
-      }
-    }
-    const voice = window.speechSynthesis
-      ?.getVoices()
-      .find((v) => v.localService && v.lang.toLowerCase().startsWith(lang))
-    if (!voice) {
-      await bundled()
       return
     }
-    const utterance = new SpeechSynthesisUtterance(text)
-    utterance.voice = voice
-    utterance.lang = voice.lang
-    utterance.rate = 0.95
-    utterance.onend = finish
-    utterance.onerror = () => void bundled()
-    window.speechSynthesis.speak(utterance)
+    silence()
+    setActive(true)
+    let done = false
+    const finish = () => {
+      if (done) return
+      done = true
+      if (stop === cancel) stop = undefined
+      player.current = null
+      setActive(false)
+    }
+    const cancel = () => {
+      player.current?.pause()
+      if (player.current) player.current.currentTime = 0
+      finish()
+    }
+    stop = cancel
+    try {
+      const response = await fetch(`${API_BASE}/public/voice/speak`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          text: text.slice(0, 1800),
+          source_language_code: `${lang}-IN`,
+          target_language_code: speechLanguageCode(),
+        }),
+      })
+      const body = await response.json().catch(() => ({}))
+      if (!response.ok) throw new Error(apiMessage(body, 'The read-aloud service is unavailable.'))
+      if (done) return
+      const audio = new Audio(`data:${body.content_type || 'audio/wav'};base64,${body.audio_base64}`)
+      player.current = audio
+      audio.onended = finish
+      audio.onerror = () => {
+        finish()
+        show('Audio could not be played', 'Check the device volume and try again.', 'error')
+      }
+      await audio.play()
+    } catch (error: any) {
+      if (done) return
+      const selectedCode = speechLanguageCode()
+      const sameLanguage = selectedCode.split('-')[0] === lang
+      const browser = window.speechSynthesis
+      const voices = browser?.getVoices?.() || []
+      const voice = sameLanguage
+        ? voices.find((item) => item.lang.toLowerCase().startsWith(selectedCode.split('-')[0]))
+        : undefined
+      if (voice && browser) {
+        const utterance = new SpeechSynthesisUtterance(text)
+        utterance.voice = voice
+        utterance.lang = voice.lang
+        utterance.rate = 0.92
+        utterance.onend = finish
+        utterance.onerror = finish
+        browser.speak(utterance)
+      } else {
+        finish()
+        show(
+          'Read-aloud needs the speech key',
+          'Add SARVAM_API_KEY to the backend to enable natural regional-language audio.',
+          'info',
+        )
+      }
+    }
   }
+
   useEffect(() => {
     if (auto) void play()
   }, [text])
   useEffect(
     () => () => {
-      if (stop && stop === handle.current) silence()
+      if (stop) silence()
     },
     [],
   )
   return (
-    <button type="button" className="listen" title={text} onClick={play}>
+    <button type="button" className="listen" title={text} onClick={() => void play()}>
       {active ? <Square size={14} /> : <Volume2 size={16} />}
       {tr(active ? 'Stop' : label)}
     </button>
   )
 }
+
 export function Briefing({ tasks, refs, due }: { tasks: number; refs: number; due: number }) {
   return (
     <div className="briefing">
@@ -127,6 +137,7 @@ export function Briefing({ tasks, refs, due }: { tasks: number; refs: number; du
     </div>
   )
 }
+
 const steps: Key[] = ['date', 'weight', 'height', 'confirm']
 export function Guide() {
   const [step, setStep] = useState(-1)
@@ -173,7 +184,12 @@ export function sayDate(value: string): Piece[] {
   return [Number(day), Number(month), ...spell(year)]
 }
 export function latinDigits(s: string) {
-  return s.replace(/[०-९]/g, (d) => String(d.charCodeAt(0) - 2406))
+  const zeroes = [0x0966, 0x09e6, 0x0a66, 0x0ae6, 0x0b66, 0x0be6, 0x0c66, 0x0ce6, 0x0d66, 0x0660, 0x06f0]
+  return Array.from(s, (char) => {
+    const point = char.codePointAt(0)!
+    const zero = zeroes.find((candidate) => point >= candidate && point <= candidate + 9)
+    return zero === undefined ? char : String(point - zero)
+  }).join('')
 }
 export function spokenNumber(s: string) {
   const value = latinDigits(s)
@@ -183,6 +199,7 @@ export function spokenNumber(s: string) {
     /^\s*(\d+(?:\.\d+)?)\s*(?:kg|cm|kilograms?|centimet(?:re|er)s?|किलो|किलोग्राम|किलोग्रॅम|सेमी|सेंटीमीटर)?[.]?\s*$/u,
   )?.[1]
 }
+
 type Recognition = {
   lang: string
   interimResults: boolean
@@ -193,69 +210,63 @@ type Recognition = {
   start: () => void
   abort: () => void
 }
-let warned = false
 export function Dictate({
   receive,
   label = 'Voice input',
+  translateToEnglish = false,
 }: {
   receive: (value: string) => void
   label?: string
+  translateToEnglish?: boolean
 }) {
   const [active, setActive] = useState(false)
-  const current = useRef<Recognition | null>(null)
+  const recorder = useRef<MediaRecorder | null>(null)
+  const recognition = useRef<Recognition | null>(null)
+  const stream = useRef<MediaStream | null>(null)
+  const chunks = useRef<Blob[]>([])
+  const maxDuration = useRef<number | undefined>(undefined)
+  const generation = useRef(0)
   const { show } = useToast()
-  function cancel() {
-    const r = current.current
-    current.current = null
-    r?.abort()
+
+  function clearRecording() {
+    if (maxDuration.current !== undefined) window.clearTimeout(maxDuration.current)
+    maxDuration.current = undefined
+    stream.current?.getTracks().forEach((track) => track.stop())
+    stream.current = null
+    recorder.current = null
     setActive(false)
-    if (stop === cancelRef.current) stop = undefined
   }
-  const cancelRef = useRef(cancel)
-  useEffect(() => () => cancelRef.current(), [])
-  function start() {
-    if (current.current) {
-      cancel()
-      return
-    }
-    silence()
+
+  function browserRecognition() {
     const browser = window as Window & {
       SpeechRecognition?: new () => Recognition
       webkitSpeechRecognition?: new () => Recognition
     }
     const Service = browser.SpeechRecognition || browser.webkitSpeechRecognition
     if (!Service || !window.isSecureContext) {
-      show('Voice input unavailable', 'Use the keyboard or a supported browser over HTTPS.', 'info')
+      show('Voice input unavailable', 'Use the keyboard or open the app over HTTPS in a supported browser.', 'info')
       return
     }
-    if (
-      !warned &&
-      !window.confirm(
-        tr(
-          'Your browser may send speech to its voice service. Use only reference codes and avoid personal details. Continue?',
-        ),
-      )
-    )
-      return
-    warned = true
     try {
       const r = new Service()
-      r.lang = lang + '-IN'
+      recognition.current = r
+      r.lang = dictationLanguageCode()
       r.continuous = false
       r.interimResults = false
-      current.current = r
-      stop = cancelRef.current
+      const id = ++generation.current
       setActive(true)
       r.onresult = (e) => {
-        if (current.current !== r) return
+        if (generation.current !== id) return
         const heard = e.results[0]?.[0]?.transcript?.trim()
-        cancel()
+        recognition.current = null
+        setActive(false)
         if (heard) receive(heard)
         else show('Try speaking again', 'You can also type.', 'info')
       }
       r.onerror = (e) => {
-        if (current.current !== r) return
-        cancel()
+        if (generation.current !== id) return
+        recognition.current = null
+        setActive(false)
         show(
           e.error === 'not-allowed' || e.error === 'service-not-allowed'
             ? 'Microphone access denied'
@@ -265,21 +276,139 @@ export function Dictate({
         )
       }
       r.onend = () => {
-        if (current.current === r) {
-          cancel()
-          show('Try speaking again', 'You can also type.', 'info')
+        if (generation.current === id) {
+          recognition.current = null
+          setActive(false)
         }
       }
       r.start()
     } catch {
-      cancel()
+      setActive(false)
       show('Voice input unavailable', 'You can also type.', 'info')
     }
   }
+
+  async function transcribe(blob: Blob, id: number) {
+    const form = new FormData()
+    const extension = blob.type.includes('mp4') ? 'm4a' : blob.type.includes('ogg') ? 'ogg' : 'webm'
+    form.append('file', blob, `poshansetu-speech.${extension}`)
+    form.append('language_code', dictationLanguageCode())
+    form.append('translate_to_english', String(translateToEnglish))
+    try {
+      const response = await fetch(`${API_BASE}/public/voice/transcribe`, {
+        method: 'POST',
+        body: form,
+        signal: AbortSignal.timeout(45000),
+      })
+      const body = await response.json().catch(() => ({}))
+      if (id !== generation.current) return
+      if (!response.ok) throw new Error(apiMessage(body, 'Speech recognition failed.'))
+      const transcript = String(body.transcript || '').trim()
+      if (!transcript) throw new Error('No speech was detected. Please try again.')
+      receive(transcript)
+    } catch (error: any) {
+      if (id !== generation.current) return
+      show('Could not transcribe speech', error.message || 'Please try again or type the value.', 'error')
+    }
+  }
+
+  async function start() {
+    if (recorder.current?.state === 'recording') {
+      recorder.current.stop()
+      return
+    }
+    if (active) {
+      generation.current++
+      recognition.current?.abort()
+      recognition.current = null
+      setActive(false)
+      return
+    }
+    silence()
+    if (
+      !navigator.mediaDevices?.getUserMedia ||
+      typeof MediaRecorder === 'undefined' ||
+      !window.isSecureContext
+    ) {
+      browserRecognition()
+      return
+    }
+    const id = ++generation.current
+    setActive(true)
+    try {
+      // A key check lets devices without server-side speech configured use their
+      // built-in recognizer instead of recording audio that cannot be processed.
+      let status: any = {}
+      try {
+        const statusResponse = await fetch(`${API_BASE}/public/voice/status`, {
+          signal: AbortSignal.timeout(8000),
+        })
+        status = await statusResponse.json().catch(() => ({}))
+      } catch {
+        // The native recognizer remains a useful fallback when the API is unreachable.
+      }
+      if (id !== generation.current) return
+      if (!status.configured) {
+        setActive(false)
+        browserRecognition()
+        return
+      }
+      const input = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+      })
+      if (id !== generation.current) {
+        input.getTracks().forEach((track) => track.stop())
+        return
+      }
+      stream.current = input
+      chunks.current = []
+      const mime = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/webm'].find((t) => MediaRecorder.isTypeSupported(t))
+      const media = new MediaRecorder(input, mime ? { mimeType: mime } : undefined)
+      recorder.current = media
+      media.ondataavailable = (event) => {
+        if (event.data.size) chunks.current.push(event.data)
+      }
+      media.onerror = () => {
+        clearRecording()
+        show('Microphone recording failed', 'Check microphone permissions and try again.', 'error')
+      }
+      media.onstop = () => {
+        const blob = new Blob(chunks.current, { type: media.mimeType || 'audio/webm' })
+        clearRecording()
+        if (blob.size > 512) void transcribe(blob, id)
+        else show('No speech was recorded', 'Hold the microphone closer and try again.', 'info')
+      }
+      media.start(250)
+      setActive(true)
+      maxDuration.current = window.setTimeout(() => {
+        if (media.state === 'recording') media.stop()
+      }, 28000)
+    } catch (error: any) {
+      if (id !== generation.current) return
+      clearRecording()
+      show(
+        error?.name === 'NotAllowedError' ? 'Microphone access denied' : 'Could not start the microphone',
+        'Allow microphone access, then try again. You can also type.',
+        'info',
+      )
+    }
+  }
+
+  useEffect(
+    () => () => {
+      generation.current++
+      if (maxDuration.current !== undefined) window.clearTimeout(maxDuration.current)
+      recorder.current?.stop()
+      recognition.current?.abort()
+      stream.current?.getTracks().forEach((track) => track.stop())
+    },
+    [],
+  )
+
   return (
-    <button type="button" className="listen mic" aria-pressed={active} onClick={start}>
+    <button type="button" className="listen mic" aria-pressed={active} onClick={() => void start()}>
       {active ? <Square size={14} /> : <Mic size={16} />}
-      {tr(active ? 'Listening · Stop' : label)}
+      {tr(active ? 'Stop and transcribe' : label)}
     </button>
   )
 }

@@ -6,16 +6,8 @@ import { strict as assert } from 'node:assert'
 const read = (file) => readFileSync(file, 'utf8')
 const catalog = JSON.parse(read('src/lib/catalog.json'))
 const audio = JSON.parse(read('src/lib/voice.json'))
-const clips = JSON.parse(read('src/lib/clips.json'))
 for (const [key, values] of Object.entries({ ...catalog, ...audio })) {
   assert(values.length === 3 && values.every((s) => s.trim()), 'Missing translation for ' + key)
-}
-for (const lang of ['en', 'hi', 'mr']) {
-  const mp3 = readFileSync('public/audio/' + lang + '.mp3')
-  assert(mp3.length > 10000)
-  for (const key of [...Object.keys(audio), ...Array.from({ length: 51 }, (_, i) => String(i))]) {
-    assert(clips[lang][key]?.[1] > 0, 'Missing audio for ' + lang + ' ' + key)
-  }
 }
 function check(dir) {
   for (const item of readdirSync(dir, { withFileTypes: true })) {
@@ -30,16 +22,21 @@ function check(dir) {
   }
 }
 check('src')
-console.log('Verified ' + Object.keys(catalog).length + ' UI keys and all three voice tracks.')
+assert(read('src/lib/language.tsx').includes("code: 'bn-IN'"), 'Missing Bengali speech option')
+assert(read('src/lib/language.tsx').includes("code: 'te-IN'"), 'Missing Telugu speech option')
+const languageSource = read('src/lib/language.tsx')
+assert((languageSource.match(/code: '[a-z]{2,3}-IN'/g) || []).length === 23, 'Expected 23 dictation language options')
+assert(!JSON.stringify(catalog).toLowerCase().includes('illustrative'), 'Avoid user-facing illustrative labels')
+assert(!JSON.stringify(catalog).includes('100%'), 'Avoid absolute percentage claims in UI copy')
+console.log('Verified ' + Object.keys(catalog).length + ' UI keys and the regional speech language selector.')
 // Invalidate the offline public shell on every asset or voice revision.
 if (process.argv.includes('--release')) {
   const hash = createHash('sha256')
   for (const path of [
     'dist/index.html',
     'dist/sw.js',
-    ...['en', 'hi', 'mr'].map((l) => 'dist/audio/' + l + '.mp3'),
   ]) {
     hash.update(readFileSync(path))
   }
-  writeFileSync('dist/sw.js', read('dist/sw.js').replace('care-5', hash.digest('hex').slice(0, 16)))
+  writeFileSync('dist/sw.js', read('dist/sw.js').replace(/care-[a-zA-Z0-9-]+/, hash.digest('hex').slice(0, 16)))
 }

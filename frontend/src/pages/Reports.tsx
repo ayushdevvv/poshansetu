@@ -243,7 +243,7 @@ export default function Reports({
                   refs.length,
                 ]}
               />
-              <Dictate label="Ask by voice" receive={command} />
+              <Dictate label="Ask by voice" receive={command} translateToEnglish />
             </div>
             <small>
               {tr('Say report, location or history.')}

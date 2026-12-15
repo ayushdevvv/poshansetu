@@ -1,6 +1,6 @@
 # Nandurbar demonstration scenario (public-count based, assumption-driven)
 
-**Illustrative only. These are modelled tasks, not PoshanSetu alerts, and the outputs are not Nandurbar's actual performance.** Public counts were copied from `PoshanSetu_Free_Public_District_Data_Guide.docx` and **not independently re-verified** (the build environment could not open the source sites). Every public value, with unit, source, report month and reference date, is in `data/public/nandurbar_public_observations.csv`.
+**Demonstration data only. These are modelled tasks, not PoshanSetu alerts, and the outputs are not Nandurbar's actual performance.** Public counts were copied from `PoshanSetu_Free_Public_District_Data_Guide.docx` and **not independently re-verified** (the build environment could not open the source sites). Every public value, with unit, source, report month and reference date, is in `data/public/nandurbar_public_observations.csv`.
 
 ## Public observations used (June 2024 MPR unless stated)
 13 ICDS projects, 95 sectors, 2,563 AWCs; 2,499 AWWs and 64 supervisors in position (of 95 sectors); 147,802 children weighed; 36,418 MUW and 11,555 SUW; health facilities at 31 Mar 2024: 293 sub-centres, 61 rural + 3 urban PHCs, 12 rural CHCs, 2 SDHs, 1 DH.

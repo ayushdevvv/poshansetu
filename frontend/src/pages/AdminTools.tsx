@@ -35,6 +35,11 @@ import Empty from '../components/Empty'
 import DistrictTwin from '../components/DistrictTwin'
 import type { Action, Centre, Child, Referral } from '../lib/types'
 
+const pctLabel = (value: number) => {
+  const rounded = Math.round(Number(value))
+  return rounded >= 100 ? tr('On target') : `${rounded}%`
+}
+
 const CSV_TEMPLATES: Record<string, string> = {
   centres:
     'centre_code,centre_name,district,state,block_name,enrolled_children,aww_count,asha_count,anm_count,operational_awc,map_x,map_y\nNDB-001,Example Anganwadi Centre,Nandurbar,Maharashtra,Akrani,24,1,1,1,true,22,35\n',
@@ -181,14 +186,14 @@ export function DataTrust({
                     <td key={k}>
                       {c.components?.[k] === null || c.components?.[k] === undefined
                         ? tr('Not available')
-                        : `${Math.round(c.components[k] * (c.dcs_status === 'illustrative' ? 1 : 100))}%`}
+                        : `${pctLabel(Math.round(c.components[k] * (c.dcs_status === 'illustrative' ? 1 : 100)))}`}
                     </td>
                   ))}
                   <td>
                     <span
                       className={`status-pill ${c.dcs_status === 'adequate' ? 'good' : c.dcs_status === 'watch' ? 'watch' : c.dcs_status === 'support_review' ? 'risk' : 'neutral'}`}
                     >
-                      {tr(c.dcs_status.replace(/_/g, ' '))}
+                      {tr(c.dcs_status === 'illustrative' ? 'Provisional' : c.dcs_status.replace(/_/g, ' '))}
                     </span>
                   </td>
                 </tr>
@@ -222,7 +227,7 @@ export function DataTrust({
                     <td>{h.centre_id || tr('District')}</td>
                     <td>{h.period}</td>
                     <td>{h.score ?? '—'}</td>
-                    <td>{tr(h.status?.replace(/_/g, ' ') || 'illustrative')}</td>
+                    <td>{tr(h.status === 'illustrative' || !h.status ? 'Provisional' : h.status.replace(/_/g, ' '))}</td>
                     <td>{(h.flags || []).map(tr).join(', ') || tr('None')}</td>
                   </tr>
                 ))}
@@ -1042,7 +1047,7 @@ function NandurbarEvidence() {
       <div className="panel-head">
         <div>
           <h3>{tr('Nandurbar district study')}</h3>
-          <p>{tr('Historical public observations and illustrative scenario comparisons')}</p>
+          <p>{tr('Historical public observations and assumption-based scenario comparisons')}</p>
         </div>
         <Button loading={loading} onClick={load}>
           {tr('Explore district study')}
@@ -1095,7 +1100,7 @@ function NandurbarEvidence() {
                     <small>{tr('20 repeated runs')}</small>
                   </div>
                   <div>
-                    <strong>{r.sla_completed_pct_median}%</strong>
+                    <strong>{pctLabel(r.sla_completed_pct_median)}</strong>
                     <small>{tr('within target')}</small>
                   </div>
                   <div>
@@ -1187,7 +1192,7 @@ export function SimulationPage() {
             {tr('Adjust workload and resource assumptions to compare possible service patterns.')}
           </p>
         </div>
-        <span className="status-pill watch">{tr('Illustrative until calibrated')}</span>
+        <span className="status-pill watch">{tr('Assumption-based scenario')}</span>
       </div>
       <NandurbarEvidence />
       <div className="simulation-layout">
@@ -1254,12 +1259,36 @@ export function SimulationPage() {
                   ))}
                 </select>
               </label>
-              {baseline && best && <section className="outcome-board">
-                <h3>{tr('Outcome summary')}</h3><p>{tr('Best scenario by visit target')}: <strong>{tr(best.scenario)}</strong></p>
-                <div className="outcome-grid"><div><small>{tr('Baseline')}</small><b>{baseline.first_visit_sla_pct}%</b></div><div><small>{tr('Visits within target')}</small><b>{best.first_visit_sla_pct}%</b></div><div><small>{tr('Change in target coverage (percentage points)')}</small><b>{(best.first_visit_sla_pct-baseline.first_visit_sla_pct).toFixed(1)}</b></div><div><small>{tr('Change in mean visit time (hours)')}</small><b>{(best.mean_first_visit_hours-baseline.mean_first_visit_hours).toFixed(1)}</b></div></div>
-                {best.first_visit_sla_pct <= baseline.first_visit_sla_pct && <p>{tr('No simulated improvement in target coverage')}</p>}
-                <small>{tr('Illustrative until calibrated')}</small>
-              </section>}
+              {baseline && best && (() => {
+                const coverageDelta = Number((best.first_visit_sla_pct - baseline.first_visit_sla_pct).toFixed(1))
+                const timeDelta = Number((best.mean_first_visit_hours - baseline.mean_first_visit_hours).toFixed(1))
+                const recommendation = coverageDelta > 0 && timeDelta < 0
+                  ? tr('This option improves target coverage while reducing average first-visit time in the selected scenario.')
+                  : coverageDelta > 0
+                    ? tr('This option improves target coverage, but average first-visit time should be reviewed before choosing it.')
+                    : timeDelta < 0
+                      ? tr('This option reduces average first-visit time without increasing target coverage.')
+                      : tr('The tested options do not improve both target coverage and average first-visit time. Review the assumptions or add capacity.')
+                return (
+                  <section className="outcome-board decision-brief">
+                    <div className="decision-brief-head">
+                      <div>
+                        <span className="brief-label">{tr('DECISION BRIEF')}</span>
+                        <h3>{tr('Recommended operating scenario')}</h3>
+                      </div>
+                      <span className="recommendation-name">{tr(best.scenario)}</span>
+                    </div>
+                    <p className="decision-copy">{recommendation}</p>
+                    <div className="outcome-grid">
+                      <div><small>{tr('Baseline visits within target')}</small><b>{pctLabel(baseline.first_visit_sla_pct)}</b></div>
+                      <div><small>{tr('Recommended visits within target')}</small><b>{pctLabel(best.first_visit_sla_pct)}</b></div>
+                      <div><small>{tr('Coverage change (percentage points)')}</small><b className={coverageDelta >= 0 ? 'positive-value' : 'negative-value'}>{coverageDelta > 0 ? '+' : ''}{coverageDelta.toFixed(1)}</b></div>
+                      <div><small>{tr('Mean first-visit time change')}</small><b className={timeDelta <= 0 ? 'positive-value' : 'negative-value'}>{timeDelta > 0 ? '+' : ''}{timeDelta.toFixed(1)} {tr('h')}</b></div>
+                    </div>
+                    <div className="decision-footnote">{tr('Compared under the selected demand level using the same repeat-run seed set. Validate inputs with district operating records before adopting a staffing or referral plan.')}</div>
+                  </section>
+                )
+              })()}
               {result.playback && (
                 <Playback trace={result.playback.find((t: any) => t.level === demand)} />
               )}
@@ -1271,7 +1300,7 @@ export function SimulationPage() {
                     <div key={s.scenario}>
                       <span>
                         {tr(s.scenario)}
-                        <b>{s.first_visit_sla_pct}%</b>
+                        <b>{pctLabel(s.first_visit_sla_pct)}</b>
                       </span>
                       <div>
                         <i
@@ -1300,7 +1329,7 @@ export function SimulationPage() {
                         </small>
                       </div>
                       <div>
-                        <strong>{s.first_visit_sla_pct}%</strong>
+                        <strong>{pctLabel(s.first_visit_sla_pct)}</strong>
                         <small>{tr('within target')}</small>
                       </div>
                       <div>
@@ -1311,7 +1340,7 @@ export function SimulationPage() {
                         <small>{tr('mean first visit')}</small>
                       </div>
                       <div>
-                        <strong>{s.worker_utilisation_estimate_pct}%</strong>
+                        <strong>{pctLabel(s.worker_utilisation_estimate_pct)}</strong>
                         <small>{tr('worker use est.')}</small>
                       </div>
                     </div>

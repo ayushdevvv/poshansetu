@@ -4,7 +4,7 @@ import type { GuestRole } from './lib/guest'
 import { Sync } from './components/Sync'
 import { Dictate, silence } from './components/Voice'
 import { DistrictLab } from './pages/DistrictLab'
-import { tr, LanguageTools } from './lib/language'
+import { tr, LanguageTools, SpeechLanguageTools } from './lib/language'
 import { useEffect, useMemo, useState } from 'react'
 import {
   Activity,
@@ -65,6 +65,7 @@ import {
 } from 'lucide-react'
 import { Brand } from './Landing'
 import FieldScene from './components/FieldScene'
+import DigitalMCPCard from './pages/DigitalMCPCard'
 type Group = { label: string; icon: typeof Activity; panels: string[][] }
 export default function Workspace({
   user,
@@ -147,6 +148,7 @@ export default function Workspace({
         ...(admin ? [['import', 'Data imports']] : []),
       ],
     },
+    { label: 'Digital MCP Card', icon: ScanHeart, panels: [['mcp-card', 'Digital MCP Card']] },
     {
       label: 'Care & referrals',
       icon: HeartHandshake,
@@ -170,6 +172,7 @@ export default function Workspace({
     { label: 'Daily tasks', icon: CalendarCheck, panels: [['daily', 'Daily tasks']] },
     { label: 'Child reports', icon: Baby, panels: [['reports', 'Child reports']] },
     { label: 'Maternal care', icon: BookHeart, panels: [['care', 'Maternal care']] },
+    { label: 'Digital MCP Card', icon: ScanHeart, panels: [['mcp-card', 'Digital MCP Card']] },
     { label: 'Referrals', icon: Hospital, panels: [['referrals', 'Referrals']] },
   ]
   const groups = isWorker ? worker : district
@@ -231,6 +234,7 @@ export default function Workspace({
       return
     }
     if (/report|child|बच्च|रिपोर्ट|अहवाल|बालक|मुला/i.test(raw)) go('reports')
+    else if (/mcp|digital card|मातृ|माता|mother child protection/i.test(raw)) go('mcp-card')
     else if (/maternal|pregnan|गर्भ|मातृ|माता/i.test(raw)) go('care')
     else if (/refer|रेफ|संदर्भ/i.test(raw)) go('referrals')
     else show('Try speaking again', 'Say briefing, child reports, maternal care or referrals.', 'info')
@@ -267,8 +271,16 @@ export default function Workspace({
       }
     />
   )
+  const mcpCard = (
+    <DigitalMCPCard
+      key={panel + centre}
+      centreId={isWorker ? Number(centre) || undefined : undefined}
+      guest={guest}
+      readOnly={!isWorker || (!guest && !['worker', 'asha', 'anm'].includes(user.role))}
+    />
+  )
   const content = isWorker ? (
-    panel === 'care' || (special && panel !== 'reports') ? (
+    panel === 'mcp-card' ? mcpCard : panel === 'care' || (special && panel !== 'reports') ? (
       care
     ) : (
       <WorkerWorkspace
@@ -280,6 +292,8 @@ export default function Workspace({
         go={go}
       />
     )
+  ) : panel === 'mcp-card' ? (
+    mcpCard
   ) : panel === 'overview' ? (
     <AdminOverview
       data={overview!}
@@ -398,6 +412,7 @@ export default function Workspace({
           <div className="ps-tools">
             {guest ? <span className="ps-source">{tr('Generated records')}</span> : <Sync />}
             <LanguageTools />
+            <SpeechLanguageTools />
             <button
               className="icon-button ps-bell"
               title={tr('Notifications')}
@@ -463,7 +478,7 @@ export default function Workspace({
           )}
           {isWorker && panel === 'daily' && (
             <div className="voice-nav">
-              <Dictate label="Ask by voice" receive={voiceNav} />
+              <Dictate label="Ask by voice" receive={voiceNav} translateToEnglish />
               <small>{tr('Say briefing, child reports, maternal care or referrals.')}</small>
             </div>
           )}

@@ -1,0 +1,469 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import {
+  ArrowLeft,
+  Baby,
+  BadgeCheck,
+  Camera,
+  Check,
+  CheckCircle2,
+  ChevronRight,
+  ClipboardList,
+  FileImage,
+  FilePlus2,
+  HeartPulse,
+  Link2,
+  LockKeyhole,
+  Printer,
+  ScanLine,
+  ShieldCheck,
+  Upload,
+  UserRound,
+  X,
+} from 'lucide-react'
+import { api } from '../lib/api'
+import { tr } from '../lib/language'
+import { useToast } from '../components/Toast'
+import { Spinner } from '../components/Feedback'
+import './mcp-card.css'
+
+type RecordType = 'maternal' | 'child'
+type CardData = Record<string, string>
+type MCPRecord = {
+  id: string
+  centre_id: number
+  centre_name?: string
+  record_type: RecordType
+  card_number: string | null
+  linked_pregnancy_id: string | null
+  data: CardData
+  verified_fields: string[]
+  verified_by_name?: string
+  verified_at?: string | null
+  created_at?: string | null
+  updated_at?: string | null
+  provenance?: string
+}
+type PregnancyOption = { id: string; code: string; expected_on?: string; due?: string }
+type FieldSpec = { key: string; label: string; group: string; multiline?: boolean; hint?: string }
+type Draft = {
+  id?: string
+  record_type: RecordType
+  data: CardData
+  verified_fields: string[]
+  linked_pregnancy_id: string
+}
+
+const MATERNAL_FIELDS: FieldSpec[] = [
+  { key: 'card_number', label: 'MCP card number', group: 'Mother details' },
+  { key: 'mother_name', label: 'Mother name', group: 'Mother details' },
+  { key: 'mother_date_of_birth', label: 'Mother date of birth', group: 'Mother details', hint: 'DD/MM/YYYY' },
+  { key: 'mother_age', label: 'Mother age', group: 'Mother details' },
+  { key: 'blood_group', label: 'Blood group', group: 'Mother details' },
+  { key: 'gravida', label: 'Gravida', group: 'Pregnancy history' },
+  { key: 'para', label: 'Para', group: 'Pregnancy history' },
+  { key: 'lmp', label: 'Last menstrual period (LMP)', group: 'Pregnancy history', hint: 'DD/MM/YYYY' },
+  { key: 'edd', label: 'Expected date of delivery (EDD)', group: 'Pregnancy history', hint: 'DD/MM/YYYY' },
+  { key: 'haemoglobin', label: 'Haemoglobin (Hb)', group: 'ANC observations' },
+  { key: 'blood_pressure', label: 'Blood pressure', group: 'ANC observations', hint: 'For example, 120/80' },
+  { key: 'anc_visit_history', label: 'ANC visit history', group: 'ANC observations', multiline: true, hint: 'Add one visit per line with date, observations and service notes.' },
+  { key: 'child_name', label: 'Child name', group: 'Birth and child details' },
+  { key: 'child_date_of_birth', label: 'Child date of birth', group: 'Birth and child details', hint: 'DD/MM/YYYY' },
+  { key: 'child_sex', label: 'Child sex', group: 'Birth and child details' },
+  { key: 'birth_weight', label: 'Birth weight', group: 'Birth and child details', hint: 'Record the value and unit shown on the card.' },
+  { key: 'birth_details', label: 'Birth details', group: 'Birth and child details', multiline: true },
+  { key: 'breastfeeding_guidance', label: 'Breastfeeding guidance', group: 'Child services', multiline: true },
+  { key: 'immunisation_history', label: 'Immunisation history', group: 'Child services', multiline: true, hint: 'Add vaccine, dose and date as recorded.' },
+  { key: 'nutrition_services', label: 'Nutrition services', group: 'Child services', multiline: true },
+  { key: 'follow_up_records', label: 'Follow-up records', group: 'Follow-up', multiline: true, hint: 'Add follow-up date, action and outcome.' },
+]
+const CHILD_FIELDS: FieldSpec[] = [
+  { key: 'card_number', label: 'MCP card number', group: 'Child details' },
+  { key: 'child_name', label: 'Child name', group: 'Child details' },
+  { key: 'mother_name', label: 'Mother or caregiver name', group: 'Child details' },
+  { key: 'child_date_of_birth', label: 'Date of birth', group: 'Birth details', hint: 'DD/MM/YYYY' },
+  { key: 'child_sex', label: 'Child sex', group: 'Birth details' },
+  { key: 'birth_weight', label: 'Birth weight', group: 'Birth details', hint: 'Record the value and unit shown on the card.' },
+  { key: 'birth_details', label: 'Birth details', group: 'Birth details', multiline: true },
+  { key: 'breastfeeding_guidance', label: 'Breastfeeding guidance', group: 'Feeding and care', multiline: true },
+  { key: 'immunisation_history', label: 'Immunisation history', group: 'Feeding and care', multiline: true, hint: 'Add vaccine, dose and date as recorded.' },
+  { key: 'nutrition_services', label: 'Nutrition services', group: 'Feeding and care', multiline: true },
+  { key: 'follow_up_records', label: 'Follow-up records', group: 'Follow-up', multiline: true, hint: 'Add follow-up date, action and outcome.' },
+]
+
+const fieldSets: Record<RecordType, FieldSpec[]> = {
+  maternal: MATERNAL_FIELDS,
+  child: CHILD_FIELDS,
+}
+
+function dateLabel(value?: string | null) {
+  if (!value) return '—'
+  const date = new Date(value)
+  return Number.isNaN(date.valueOf()) ? value : date.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+}
+
+function groupsFor(fields: FieldSpec[]) {
+  return fields.reduce<Record<string, FieldSpec[]>>((groups, field) => {
+    ;(groups[field.group] ||= []).push(field)
+    return groups
+  }, {})
+}
+
+export default function DigitalMCPCard({
+  centreId,
+  guest = false,
+  readOnly = false,
+}: {
+  centreId?: number
+  guest?: boolean
+  readOnly?: boolean
+}) {
+  const { show } = useToast()
+  const [cards, setCards] = useState<MCPRecord[]>([])
+  const [selectedId, setSelectedId] = useState('')
+  const [loading, setLoading] = useState(true)
+  const [busy, setBusy] = useState(false)
+  const [extracting, setExtracting] = useState(false)
+  const [draft, setDraft] = useState<Draft | null>(null)
+  const [workerConfirmed, setWorkerConfirmed] = useState(false)
+  const [photo, setPhoto] = useState<File | null>(null)
+  const [photoUrl, setPhotoUrl] = useState('')
+  const [ocrText, setOcrText] = useState('')
+  const [pregnancies, setPregnancies] = useState<PregnancyOption[]>([])
+  const cameraRef = useRef<HTMLInputElement>(null)
+  const uploadRef = useRef<HTMLInputElement>(null)
+
+  const selected = useMemo(() => cards.find((item) => item.id === selectedId) || null, [cards, selectedId])
+  const fields = draft ? fieldSets[draft.record_type] : []
+  const groups = useMemo(() => groupsFor(fields), [draft?.record_type])
+  const populated = draft ? fields.filter((field) => (draft.data[field.key] || '').trim()) : []
+  const unverified = draft ? populated.filter((field) => !draft.verified_fields.includes(field.key)) : []
+  const canEdit = !readOnly
+  const isLocal = guest
+
+  useEffect(() => {
+    let alive = true
+    async function load() {
+      setLoading(true)
+      if (guest) {
+        setCards([])
+        setSelectedId('')
+        setLoading(false)
+        return
+      }
+      try {
+        const query = centreId ? `?centre_id=${encodeURIComponent(centreId)}` : ''
+        const [rows, care] = await Promise.all([
+          api<MCPRecord[]>('/mcp-cards' + query),
+          centreId ? api<any>('/care?centre_id=' + encodeURIComponent(centreId)).catch(() => null) : Promise.resolve(null),
+        ])
+        if (!alive) return
+        setCards(rows)
+        setSelectedId((current) => (current && rows.some((row) => row.id === current) ? current : rows[0]?.id || ''))
+        setPregnancies(care?.records || [])
+      } catch (error: any) {
+        if (alive) show('Could not load MCP cards', error.message, 'error')
+      } finally {
+        if (alive) setLoading(false)
+      }
+    }
+    void load()
+    return () => { alive = false }
+  }, [centreId, guest])
+
+  useEffect(() => {
+    if (!photo) {
+      setPhotoUrl('')
+      return
+    }
+    const url = URL.createObjectURL(photo)
+    setPhotoUrl(url)
+    return () => URL.revokeObjectURL(url)
+  }, [photo])
+
+  function resetPhoto() {
+    setPhoto(null)
+    setOcrText('')
+    if (cameraRef.current) cameraRef.current.value = ''
+    if (uploadRef.current) uploadRef.current.value = ''
+  }
+
+  function newCard(type: RecordType) {
+    if (!canEdit) return
+    setDraft({ record_type: type, data: {}, verified_fields: [], linked_pregnancy_id: '' })
+    setWorkerConfirmed(false)
+    resetPhoto()
+  }
+
+  function editCard(record: MCPRecord) {
+    if (!canEdit) return
+    setDraft({
+      id: record.id,
+      record_type: record.record_type,
+      data: { ...record.data },
+      verified_fields: [...record.verified_fields],
+      linked_pregnancy_id: record.linked_pregnancy_id || '',
+    })
+    setWorkerConfirmed(false)
+    resetPhoto()
+  }
+
+  function changeField(key: string, value: string) {
+    setDraft((current) => current ? {
+      ...current,
+      data: { ...current.data, [key]: value },
+      verified_fields: current.verified_fields.filter((field) => field !== key),
+    } : current)
+    setWorkerConfirmed(false)
+  }
+
+  function toggleVerified(key: string, checked: boolean) {
+    setDraft((current) => {
+      if (!current) return current
+      const values = new Set(current.verified_fields)
+      checked ? values.add(key) : values.delete(key)
+      return { ...current, verified_fields: [...values] }
+    })
+    setWorkerConfirmed(false)
+  }
+
+  async function runExtraction() {
+    if (!photo || !draft) {
+      show('Choose a card image first', 'Take a camera photo or upload a clear image.', 'info')
+      return
+    }
+    if (guest) {
+      show('Sign in to extract card details', 'Image extraction is available to authenticated field workers. You can still enter and review details in this preview.', 'info')
+      return
+    }
+    if (!centreId) {
+      show('Select an assigned centre', '', 'info')
+      return
+    }
+    const body = new FormData()
+    body.append('centre_id', String(centreId))
+    body.append('record_type', draft.record_type)
+    body.append('image', photo)
+    setExtracting(true)
+    try {
+      const result = await api<{ suggestions: CardData; ocr_text: string; language_packs: string[]; image_retained: boolean }>('/mcp-cards/extract', { method: 'POST', body })
+      const suggested = result.suggestions || {}
+      setDraft((current) => current ? {
+        ...current,
+        data: { ...current.data, ...suggested },
+        verified_fields: current.verified_fields.filter((field) => !(field in suggested)),
+      } : current)
+      setOcrText(result.ocr_text || '')
+      setWorkerConfirmed(false)
+      const count = Object.keys(suggested).length
+      show(count ? 'Card text extracted for review' : 'Text captured for review', count ? `${count} field suggestions need your confirmation.` : 'No labelled fields were identified. Use the scan text to enter details manually.', count ? 'success' : 'info')
+    } catch (error: any) {
+      show('Could not extract card text', error.message, 'error')
+    } finally {
+      setExtracting(false)
+    }
+  }
+
+  async function saveCard() {
+    if (!draft || !centreId && !isLocal || busy) return
+    if (unverified.length) {
+      show('Review each populated field', `${unverified.length} field${unverified.length === 1 ? '' : 's'} still need confirmation.`, 'info')
+      return
+    }
+    if (!workerConfirmed) {
+      show('Confirm worker verification', 'Confirm that you compared the record with the physical card and checked each field.', 'info')
+      return
+    }
+    const payload = {
+      centre_id: centreId || 1,
+      record_type: draft.record_type,
+      data: draft.data,
+      verified_fields: draft.verified_fields,
+      worker_confirmed: true,
+      linked_pregnancy_id: draft.linked_pregnancy_id || null,
+    }
+    setBusy(true)
+    try {
+      let result: MCPRecord
+      if (isLocal) {
+        result = {
+          id: draft.id || `preview-${Date.now()}`,
+          centre_id: centreId || 1,
+          record_type: draft.record_type,
+          card_number: draft.data.card_number || null,
+          linked_pregnancy_id: draft.linked_pregnancy_id || null,
+          data: { ...draft.data },
+          verified_fields: [...draft.verified_fields],
+          verified_by_name: 'Current field worker',
+          verified_at: new Date().toISOString(),
+          created_at: new Date().toISOString(),
+          updated_at: new Date().toISOString(),
+          provenance: 'local_preview',
+        }
+        setCards((current) => [result, ...current.filter((item) => item.id !== result.id)])
+        show('Digital card saved in this preview', 'This guest-session record is not sent to the PoshanSetu database.', 'success')
+      } else {
+        result = await api<MCPRecord>(draft.id ? `/mcp-cards/${draft.id}` : '/mcp-cards', {
+          method: draft.id ? 'PATCH' : 'POST',
+          body: JSON.stringify(payload),
+        })
+        setCards((current) => [result, ...current.filter((item) => item.id !== result.id)])
+        show('Digital MCP card saved', 'Worker verification and the update have been recorded.', 'success')
+      }
+      setSelectedId(result.id)
+      setDraft(null)
+      setWorkerConfirmed(false)
+      resetPhoto()
+    } catch (error: any) {
+      show('Could not save digital card', error.message, 'error')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  function cancelDraft() {
+    setDraft(null)
+    setWorkerConfirmed(false)
+    resetPhoto()
+  }
+
+  const maternalCount = cards.filter((card) => card.record_type === 'maternal').length
+  const childCount = cards.filter((card) => card.record_type === 'child').length
+  const fieldLabels = (record: MCPRecord) => fieldSets[record.record_type]
+
+  if (loading) return <div className="mcp-loading"><Spinner /><span>{tr('Loading digital cards')}</span></div>
+
+  return (
+    <div className="mcp-page">
+      <section className="mcp-hero">
+        <div className="mcp-hero-copy">
+          <span className="mcp-kicker"><ShieldCheck size={14} /> {tr('MOTHER & CHILD PROTECTION')}</span>
+          <h1>{tr('Digital MCP Card')}</h1>
+          <p>{tr('Bring maternal and child health history into one verified digital record.')}</p>
+          <div className="mcp-hero-meta">
+            <span><LockKeyhole size={14} /> {tr('Centre-scoped records')}</span>
+            <span><BadgeCheck size={14} /> {tr('Worker-confirmed before saving')}</span>
+          </div>
+        </div>
+        <div className="mcp-hero-art" aria-hidden="true">
+          <div className="mcp-art-orbit orbit-one" />
+          <div className="mcp-art-orbit orbit-two" />
+          <div className="mcp-art-card"><HeartPulse size={34} /><span>mcp</span><i /><i /><i /></div>
+          <div className="mcp-art-baby"><Baby size={38} /></div>
+          <div className="mcp-art-plus">+</div>
+        </div>
+      </section>
+
+      <section className="mcp-stat-grid">
+        <article className="mcp-stat mcp-stat-primary"><span className="mcp-stat-icon"><ClipboardList /></span><small>{tr('Digital records')}</small><strong>{cards.length}</strong><span>{tr('Available in this workspace')}</span></article>
+        <article className="mcp-stat"><span className="mcp-stat-icon"><UserRound /></span><small>{tr('Maternal records')}</small><strong>{maternalCount}</strong><span>{tr('Pregnancy and ANC history')}</span></article>
+        <article className="mcp-stat"><span className="mcp-stat-icon"><Baby /></span><small>{tr('Child records')}</small><strong>{childCount}</strong><span>{tr('Birth and child services')}</span></article>
+        <article className="mcp-stat"><span className="mcp-stat-icon"><ShieldCheck /></span><small>{tr('Verified records')}</small><strong>{cards.filter((card) => card.verified_at).length}</strong><span>{tr('Saved after worker review')}</span></article>
+      </section>
+
+      {!draft ? (
+        <div className="mcp-workspace-grid">
+          <section className="mcp-record-panel">
+            <div className="mcp-section-heading">
+              <div><span className="mcp-overline">{tr('RECORD LIBRARY')}</span><h2>{tr('Maternal and child cards')}</h2></div>
+              <span className="mcp-record-count">{cards.length} {tr('records')}</span>
+            </div>
+            {cards.length ? (
+              <div className="mcp-record-list">
+                {cards.map((record) => (
+                  <button key={record.id} className={'mcp-record-row ' + (selectedId === record.id ? 'active' : '')} onClick={() => setSelectedId(record.id)}>
+                    <span className={'mcp-record-avatar ' + record.record_type}>{record.record_type === 'maternal' ? <HeartPulse /> : <Baby />}</span>
+                    <span className="mcp-record-copy"><strong>{record.data.mother_name || record.data.child_name || tr(record.record_type === 'maternal' ? 'Maternal record' : 'Child record')}</strong><small>{record.card_number || record.data.child_name || record.data.mother_name || tr('Card number not entered')}</small><small>{record.centre_name || tr('Assigned centre')} · {dateLabel(record.updated_at)}</small></span>
+                    <span className="mcp-record-status"><CheckCircle2 size={15} /> {tr('Verified')}</span>
+                    <ChevronRight size={17} className="mcp-record-chevron" />
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <div className="mcp-empty-list"><div className="mcp-empty-icon"><FilePlus2 size={26} /></div><h3>{tr('No digital cards yet')}</h3><p>{tr('Create a maternal or child record from a physical MCP card. New records appear here after worker verification.')}</p></div>
+            )}
+          </section>
+
+          <section className="mcp-detail-panel">
+            {selected ? (
+              <>
+                <div className="mcp-detail-top">
+                  <div><span className="mcp-overline">{tr('DIGITAL RECORD')}</span><h2>{selected.data.mother_name || selected.data.child_name || tr('MCP Card')}</h2><p>{selected.card_number || tr('Card number not entered')} · {selected.centre_name || tr('Assigned centre')}</p></div>
+                  <span className="mcp-verified-pill"><CheckCircle2 size={15} /> {tr('Worker verified')}</span>
+                </div>
+                <div className="mcp-detail-facts">
+                  <div><small>{tr('Record type')}</small><strong>{tr(selected.record_type === 'maternal' ? 'Maternal' : 'Child')}</strong></div>
+                  <div><small>{tr('Last updated')}</small><strong>{dateLabel(selected.updated_at)}</strong></div>
+                  <div><small>{tr('Verified by')}</small><strong>{selected.verified_by_name || tr('Field worker')}</strong></div>
+                </div>
+                {Object.entries(groupsFor(fieldLabels(selected))).map(([group, list]) => {
+                  const values = list.filter((field) => selected.data[field.key])
+                  if (!values.length) return null
+                  return <section className="mcp-detail-group" key={group}><h3>{tr(group)}</h3><div className="mcp-detail-fields">{values.map((field) => <div key={field.key}><small>{tr(field.label)}</small><p>{selected.data[field.key]}</p></div>)}</div></section>
+                })}
+                {selected.linked_pregnancy_id && <div className="mcp-link-note"><Link2 size={16} /> {tr('Linked to maternal care register')}</div>}
+                <div className="mcp-detail-actions"><button className="mcp-secondary-btn" onClick={() => window.print()}><Printer size={16} /> {tr('Print digital card')}</button>{canEdit && <button className="mcp-primary-btn" onClick={() => editCard(selected)}>{tr('Edit record')} <ChevronRight size={16} /></button>}</div>
+                <div className="mcp-print-sheet">
+                  <div className="mcp-print-header"><div><strong>PoshanSetu</strong><span>Digital Mother & Child Protection Card</span></div><span>{selected.record_type === 'maternal' ? 'Maternal health record' : 'Child health record'}</span></div>
+                  <h1>{selected.data.mother_name || selected.data.child_name || 'Digital MCP Card'}</h1>
+                  <p>Card: {selected.card_number || '—'} · Centre: {selected.centre_name || selected.centre_id}</p>
+                  {Object.entries(groupsFor(fieldLabels(selected))).map(([group, list]) => {
+                    const values = list.filter((field) => selected.data[field.key])
+                    if (!values.length) return null
+                    return <section key={group}><h2>{group}</h2><table><tbody>{values.map((field) => <tr key={field.key}><th>{field.label}</th><td>{selected.data[field.key]}</td></tr>)}</tbody></table></section>
+                  })}
+                  <p className="mcp-print-verification">Worker verified by {selected.verified_by_name || 'Field worker'} on {dateLabel(selected.verified_at)}.</p>
+                  <small>For continuity of care. This record does not replace clinical assessment or the original MCP card.</small>
+                </div>
+              </>
+            ) : (
+              <div className="mcp-detail-empty"><div className="mcp-empty-icon"><ScanLine size={28} /></div><span className="mcp-overline">{tr('DIGITAL MCP CARD')}</span><h2>{tr('A connected record for every stage')}</h2><p>{tr('Capture the physical card, review extracted details, then verify the information before it enters the digital register.')}</p><div className="mcp-process-list"><span><Camera /> {tr('Capture or upload')}</span><span><ScanLine /> {tr('Review extracted fields')}</span><span><ShieldCheck /> {tr('Worker confirms and saves')}</span><span><Printer /> {tr('Print when needed')}</span></div></div>
+            )}
+          </section>
+        </div>
+      ) : (
+        <section className="mcp-editor">
+          <div className="mcp-editor-heading">
+            <button className="mcp-back-btn" onClick={cancelDraft}><ArrowLeft size={17} /> {tr('Back to card library')}</button>
+            <div><span className="mcp-overline">{tr('DIGITAL CARD WORKFLOW')}</span><h2>{draft.id ? tr('Edit digital card') : tr('Create a digital card')}</h2><p>{tr('Capture the physical card, review every suggestion and confirm the final record.')}</p></div>
+            <span className="mcp-type-pill">{draft.record_type === 'maternal' ? <HeartPulse size={15} /> : <Baby size={15} />}{tr(draft.record_type === 'maternal' ? 'Maternal' : 'Child')}</span>
+          </div>
+          <div className="mcp-stepbar"><div className="done"><span>01</span><strong>{tr('Capture')}</strong></div><i /><div className={photo ? 'done' : 'current'}><span>02</span><strong>{tr('Review')}</strong></div><i /><div className={workerConfirmed && !unverified.length ? 'done' : ''}><span>03</span><strong>{tr('Verify and save')}</strong></div></div>
+
+          <div className="mcp-capture-layout">
+            <section className="mcp-capture-card">
+              <div className="mcp-card-heading"><div><span className="mcp-overline">{tr('SOURCE DOCUMENT')}</span><h3>{tr('Capture existing MCP card')}</h3></div><span className="mcp-upload-icon"><FileImage /></span></div>
+              {photoUrl ? (
+                <div className="mcp-image-preview"><img src={photoUrl} alt={tr('Uploaded MCP card preview')} /><button onClick={resetPhoto} aria-label={tr('Remove image')}><X size={16} /></button><span><Check size={14} /> {tr('Image ready for review')}</span></div>
+              ) : (
+                <div className="mcp-upload-drop"><span><Camera size={25} /></span><strong>{tr('Add a photo of the physical card')}</strong><p>{tr('Use the camera on a phone or select an existing image. JPG, PNG, WEBP or TIFF up to 8 MB.')}</p><div className="mcp-upload-actions"><button onClick={() => cameraRef.current?.click()}><Camera size={16} /> {tr('Take photo')}</button><button onClick={() => uploadRef.current?.click()}><Upload size={16} /> {tr('Upload image')}</button></div></div>
+              )}
+              <input ref={cameraRef} className="mcp-hidden-file" type="file" accept="image/*" capture="environment" onChange={(event) => setPhoto(event.target.files?.[0] || null)} />
+              <input ref={uploadRef} className="mcp-hidden-file" type="file" accept="image/*" onChange={(event) => setPhoto(event.target.files?.[0] || null)} />
+              <button className="mcp-extract-btn" disabled={!photo || extracting || readOnly || guest} onClick={() => void runExtraction()}>{extracting ? <><Spinner /> {tr('Reading card image')}</> : <><ScanLine size={17} /> {tr('Extract text for review')}</>}</button>
+              <div className="mcp-privacy-note"><LockKeyhole size={15} /><span>{tr('The uploaded image is processed for extraction and is not retained as a stored medical record.')}</span></div>
+              {guest && <p className="mcp-guest-note">{tr('Sign in with a field-worker account to use assisted extraction and save records to the centre register.')}</p>}
+              {ocrText && <details className="mcp-ocr-text"><summary>{tr('View captured text')}</summary><pre>{ocrText}</pre></details>}
+            </section>
+
+            <section className="mcp-fields-card">
+              <div className="mcp-card-heading"><div><span className="mcp-overline">{tr('REVIEW AND CORRECT')}</span><h3>{tr('Digital record details')}</h3><p>{tr('Every populated field must be checked against the physical card.')}</p></div><span className="mcp-field-count">{draft.verified_fields.length}/{populated.length} {tr('confirmed')}</span></div>
+              {draft.record_type === 'maternal' && pregnancies.length > 0 && <label className="mcp-link-select"><span><Link2 size={15} /> {tr('Link to pregnancy record')}</span><select value={draft.linked_pregnancy_id} onChange={(event) => setDraft((current) => current ? { ...current, linked_pregnancy_id: event.target.value } : current)}><option value="">{tr('No linked pregnancy')}</option>{pregnancies.map((item) => <option key={item.id} value={item.id}>{item.code} · {tr('EDD')} {item.expected_on || '—'}</option>)}</select></label>}
+              <div className="mcp-field-groups">
+                {Object.entries(groups).map(([group, groupFields]) => <section className="mcp-field-group" key={group}><h4>{tr(group)}</h4><div className="mcp-input-grid">{groupFields.map((field) => {
+                  const value = draft.data[field.key] || ''
+                  const verified = draft.verified_fields.includes(field.key)
+                  return <label className={'mcp-input-field ' + (field.multiline ? 'wide' : '')} key={field.key}><span>{tr(field.label)}</span>{field.multiline ? <textarea rows={3} value={value} placeholder={field.hint ? tr(field.hint) : ''} onChange={(event) => changeField(field.key, event.target.value)} /> : <input value={value} placeholder={field.hint ? tr(field.hint) : ''} onChange={(event) => changeField(field.key, event.target.value)} />}{value.trim() && <button type="button" className={'mcp-verify-field ' + (verified ? 'checked' : '')} onClick={() => toggleVerified(field.key, !verified)}><Check size={13} /> {tr(verified ? 'Confirmed' : 'Confirm this field')}</button>}</label>
+                })}</div></section>)}
+              </div>
+              <div className="mcp-verification-box"><div className="mcp-verification-title"><ShieldCheck size={20} /><div><strong>{tr('Worker verification')}</strong><p>{tr('Compare the digital details with the physical card and confirm every populated field before saving.')}</p></div></div><label className="mcp-confirm-line"><input type="checkbox" checked={workerConfirmed} onChange={(event) => setWorkerConfirmed(event.target.checked)} disabled={unverified.length > 0} /><span>{tr('I have checked the entered information against the physical MCP card and confirm it is ready to save.')}</span></label>{unverified.length > 0 && <small className="mcp-unverified-hint">{unverified.length} {tr('populated fields still need confirmation.')}</small>}</div>
+              <div className="mcp-save-row"><button className="mcp-cancel-btn" onClick={cancelDraft}>{tr('Cancel')}</button><button className="mcp-primary-btn" disabled={!canEdit || busy || !populated.length || unverified.length > 0 || !workerConfirmed} onClick={() => void saveCard()}>{busy ? <><Spinner /> {tr('Saving verified record')}</> : <><ShieldCheck size={17} /> {tr('Verify and save card')}</>}</button></div>
+            </section>
+          </div>
+        </section>
+      )}
+
+      {!draft && canEdit && <div className="mcp-floating-actions"><span>{tr('Create a new record')}</span><button onClick={() => newCard('maternal')}><HeartPulse size={17} /> {tr('Maternal card')}</button><button onClick={() => newCard('child')}><Baby size={17} /> {tr('Child card')}</button></div>}
+      <div className="mcp-footer-note"><ShieldCheck size={15} /> {tr('PoshanSetu stores only worker-confirmed details. The original physical card remains the source document.')}</div>
+    </div>
+  )
+}

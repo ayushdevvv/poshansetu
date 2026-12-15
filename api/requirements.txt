@@ -10,3 +10,6 @@ scikit-learn==1.8.0
 simpy==4.1.1
 alembic==1.16.1
 pandas==2.2.3
+httpx==0.28.1
+Pillow==11.2.1
+pytesseract==0.3.13

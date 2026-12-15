@@ -6,8 +6,8 @@ Start with [the district and worker walkthrough](START_HERE.md) for the ready-to
 
 ## Two sections
 
-- **District** groups oversight, what-if simulations, growth estimates, public data, quality review, care, referrals and centre management into six pages. The top tabs keep related tools together. Charts are confined to this section.
-- **Worker** has four pages for daily tasks, child reports, maternal care and referrals. Anganwadi, ASHA and ANM have different assignments and write permissions. Reports support spoken playback, voice commands and a keyboard fallback in English, Hindi and Marathi.
+- **District** has dedicated sidebar sections for overview, what-if simulation, child health, data quality, Digital MCP Card, maternal care, referrals and centre management. The MCP Card section provides a read-and-print view of worker-verified maternal and child records. Charts are confined to their relevant sections.
+- **Worker** has five sidebar sections for daily tasks, child reports, maternal care, Digital MCP Card and referrals. The MCP card workspace captures an existing physical card, offers assisted OCR suggestions, requires field-by-field worker confirmation, links maternal records to the pregnancy register and prints the verified digital record. District Authority has a separate read-and-print MCP card view. Anganwadi, ASHA and ANM have different assignments and write permissions. Reports support natural read-aloud, multilingual microphone input and a keyboard fallback. Server-backed speech uses Sarvam Bulbul for 11 read-aloud languages and Saaras for 22 Indian languages plus English input; configure `SARVAM_API_KEY` on the API service to enable it.
 
 ## Run locally
 
@@ -42,13 +42,13 @@ Follow `docs/DEPLOYMENT.md` before deploying.
 
 - Demo child and centre records are fictional and visibly labelled.
 - District CSV imports retain their source name and URL.
-- Child measurements must use authorised pseudonymous records; direct identifiers are blocked from CSV imports.
+- Child measurements must use authorised pseudonymous records; direct identifiers are blocked from CSV imports. Digital MCP card records contain sensitive maternal and child information and are centre-scoped to assigned staff.
 - The Data Confidence Score is provisional and is not a probability of correctness or a staff-performance rating.
 - The 30-day growth estimate remains experimental and is not a malnutrition diagnosis or automatic alert.
 - The 3D map uses schematic centre positions until verified geographic coordinates are supplied.
 - The What-if simulator is assumption-driven until calibrated with district operational observations.
 
-See `docs/DATA_AND_SAFETY.md` and `docs/ML_MODEL_HANDOFF.md`.
+See `docs/DATA_AND_SAFETY.md`, `docs/DIGITAL_MCP_CARD.md` and `docs/ML_MODEL_HANDOFF.md`.
 
 ## Guest exploration
 
@@ -66,7 +66,7 @@ The supplied combined-cohort Random Forest is enabled for fictional records only
 
 Render uses Python 3.12.10 directly. Keep the Render root directory at the repository root so the model artifacts remain accessible.
 
-Build command: `pip install -r api/requirements.txt`
+Build command: `pip install -r api/requirements.txt` (the repository-root `apt.txt` installs Tesseract OCR with English, Hindi and Marathi packs for MCP card extraction).
 
 Start command: `cd api && alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers`
 

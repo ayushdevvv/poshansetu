@@ -473,7 +473,7 @@ export async function guestWrite(path: string, options: RequestInit): Promise<un
     const score = Math.round(centres.reduce((s, c) => s + (c.dcs || 0), 0) / centres.length)
     history = history.filter((h) => h.period !== selected)
     history.push({ period: selected, score })
-    result = { results: centres, message: 'Illustrative scores refreshed.' }
+    result = { results: centres, message: 'Provisional scores refreshed.' }
   } else throw new Error('This action is available only for authorised accounts.')
   sync()
   await persist()

@@ -1,0 +1,15 @@
+/* Landing page typography to match the Techfest release exactly.
+   Manrope is bundled locally (the Techfest build loaded it from Google Fonts)
+   and is scoped to the landing page only so the workspace is unaffected. */
+@font-face {
+  font-family: LandingManrope;
+  src: url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+.public-home .public-nav .brand,
+.public-home .public-hero h1,
+.public-home .public-preview h2,
+.public-home h3 {
+  font-family: LandingManrope, Manrope, sans-serif;
+}

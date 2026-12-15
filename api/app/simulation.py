@@ -214,14 +214,14 @@ def run_what_if(payload: dict, seeds: int = 20) -> dict:
     return {
         "playback": playback,
         "title": "District operations what-if simulation",
-        "district": payload.get("district", "Illustrative district"),
+        "district": payload.get("district", "Demo district"),
         "horizon_days": cfg.horizon_days,
         "sensitivity_levels": ["Low demand", "Typical demand", "High demand"],
         "scenario_count": len(scenarios),
         "runs_per_scenario": seeds,
         "provenance": "assumed_inputs",
         "calibrated": False,
-        "notice": "Illustrative scenario results only. Operational inputs require district pilot calibration and must not be used to make staffing or clinical decisions.",
+        "notice": "Scenario results depend on the selected inputs. Validate assumptions with district pilot data before operational planning or clinical decisions.",
         "scenarios": results,
     }
 

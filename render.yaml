@@ -29,6 +29,8 @@ services:
         generateValue: true
       - key: ALLOWED_ORIGINS
         sync: false
+      - key: SARVAM_API_KEY
+        sync: false
       - key: MODEL_DIR
         value: ../models/child_growth/artifacts
       - key: BOOTSTRAP_ADMIN_EMAIL

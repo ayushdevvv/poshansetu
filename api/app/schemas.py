@@ -41,4 +41,14 @@ class SimulationIn(BaseModel):
     horizon_days: int = Field(default=30, ge=1, le=365)
     provenance: str = "assumed"
     calibrated: bool = False
-    district: str = Field(default="Illustrative district", max_length=120)
+    district: str = Field(default="Demo district", max_length=120)
+
+from typing import Literal
+
+class MCPCardIn(BaseModel):
+    centre_id: int
+    record_type: Literal["maternal", "child"]
+    data: dict[str, str] = Field(default_factory=dict)
+    verified_fields: list[str] = Field(default_factory=list)
+    worker_confirmed: bool = False
+    linked_pregnancy_id: str | None = None

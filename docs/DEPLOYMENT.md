@@ -18,6 +18,18 @@
 
 The Blueprint uses Render's Standard web plan (2 GB RAM) and Basic-1gb PostgreSQL plan to give the Python data/ML libraries and database more headroom than the smallest instance. These are paid plans; review current Render pricing before provisioning. The cron job uses a Starter instance and runs every 15 minutes in UTC.
 
+
+## Natural regional voice and speech input
+
+The district and field workspaces include server-backed read-aloud and microphone transcription. The backend proxies requests to Sarvam so the API key is never sent to the browser.
+
+1. Create a Sarvam account and generate an API key in its dashboard.
+2. In the Render **web service** environment, add `SARVAM_API_KEY` and paste the key. Do not add it as a `VITE_*` variable or commit it to the repository.
+3. Redeploy the API. The voice status endpoint at `/api/v1/public/voice/status` reports whether the key is configured.
+4. Use the two top-bar selectors independently: **Read aloud** offers 11 Bulbul voices (English (India), Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu); **Voice input** offers the expanded Saaras language set (22 Indian languages plus English).
+
+Sarvam currently grants ₹100 in signup credits to verified users. Credits are shared across APIs and usage is charged after the included balance is exhausted, so test the intended demo script before presenting. Built-in browser speech recognition remains the fallback when server-side recognition is not configured or the API cannot be reached. Regional read-aloud requires the backend key; native browser speech is used only when the selected voice matches the app language.
+
 ## 2. Deploy Vercel
 
 1. Import the repository into Vercel.

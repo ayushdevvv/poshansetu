@@ -7,6 +7,8 @@ from pathlib import Path
 from fastapi import FastAPI, Depends, HTTPException, UploadFile, File, Form, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from pydantic import BaseModel, Field
+import httpx
 from sqlalchemy.orm import Session
 from sqlalchemy import select, func
 from .config import settings
@@ -53,9 +55,59 @@ from .services import (
 from .growth_model import growth_model
 from .simulation import run_what_if, field_trace
 from .care import router as care_router, execute, FIELD
+from .mcp_cards import router as mcp_cards_router
 from .timeutils import utcnow
 
 LOGIN_ATTEMPTS = defaultdict(deque)
+VOICE_ATTEMPTS = defaultdict(deque)
+
+# Bulbul v3 provides a stable, language-specific voice across all 11 supported
+# speech languages. The API key is read only by this server process.
+VOICE_LANGUAGES = {
+    "en-IN": {"label": "English (India)", "speaker": "ishita"},
+    "hi-IN": {"label": "हिन्दी", "speaker": "priya"},
+    "bn-IN": {"label": "বাংলা", "speaker": "roopa"},
+    "gu-IN": {"label": "ગુજરાતી", "speaker": "priya"},
+    "kn-IN": {"label": "ಕನ್ನಡ", "speaker": "neha"},
+    "ml-IN": {"label": "മലയാളം", "speaker": "pooja"},
+    "mr-IN": {"label": "मराठी", "speaker": "priya"},
+    "od-IN": {"label": "ଓଡ଼ିଆ", "speaker": "pooja"},
+    "pa-IN": {"label": "ਪੰਜਾਬੀ", "speaker": "roopa"},
+    "ta-IN": {"label": "தமிழ்", "speaker": "ishita"},
+    "te-IN": {"label": "తెలుగు", "speaker": "neha"},
+}
+VOICE_SOURCE_LANGUAGES = {"en-IN", "hi-IN", "mr-IN", *VOICE_LANGUAGES.keys()}
+
+class VoiceSpeakIn(BaseModel):
+    text: str = Field(min_length=1, max_length=1800)
+    source_language_code: str = "en-IN"
+    target_language_code: str
+
+
+def _voice_rate_limit(request: Request, limit: int = 35) -> None:
+    ip = request.client.host if request.client else "unknown"
+    now = time.time()
+    window = VOICE_ATTEMPTS[ip]
+    while window and now - window[0] > 60:
+        window.popleft()
+    if len(window) >= limit:
+        raise HTTPException(429, "Speech requests are temporarily limited. Please try again shortly.")
+    window.append(now)
+
+
+def _voice_error(response: httpx.Response) -> str:
+    try:
+        body = response.json()
+        detail = body.get("error", {}).get("message") or body.get("message")
+    except Exception:
+        detail = None
+    if response.status_code == 402:
+        return "The speech API credits are exhausted. Add credits to the configured Sarvam account."
+    if response.status_code in (401, 403):
+        return "The speech API key is missing, invalid or expired. Check SARVAM_API_KEY on the backend."
+    if response.status_code == 429:
+        return "The speech service is receiving too many requests. Please retry in a moment."
+    return str(detail or "The speech service could not complete this request.")[:240]
 
 
 def seed_bootstrap_admin(db: Session):
@@ -257,7 +309,7 @@ def seed_demo(db: Session):
                 provenance="synthetic_demo",
             )
         )
-    # One public aggregate example, explicitly illustrative until a real source file is imported.
+    # One public aggregate example, for demonstration until a verified source file is imported.
     db.add(
         DistrictMetric(
             district="Nandurbar",
@@ -352,6 +404,7 @@ app = FastAPI(
 
 
 app.include_router(care_router)
+app.include_router(mcp_cards_router)
 
 
 @app.middleware("http")
@@ -402,6 +455,146 @@ async def unhandled_error_handler(request, exc):
 @app.get("/api/v1/health/live")
 def live():
     return {"status": "ok", "service": "PoshanSetu"}
+
+
+@app.get("/api/v1/public/voice/status")
+def voice_status():
+    return {
+        "configured": bool(settings.sarvam_api_key),
+        "tts_languages": [
+            {"code": code, "label": value["label"]}
+            for code, value in VOICE_LANGUAGES.items()
+        ],
+        "stt_languages": [
+            "en-IN", "hi-IN", "bn-IN", "gu-IN", "kn-IN", "ml-IN", "mr-IN",
+            "od-IN", "pa-IN", "ta-IN", "te-IN", "as-IN", "ur-IN", "ne-IN",
+            "kok-IN", "ks-IN", "sd-IN", "sa-IN", "sat-IN", "mni-IN",
+            "brx-IN", "mai-IN", "doi-IN",
+        ],
+    }
+
+
+@app.post("/api/v1/public/voice/speak")
+async def voice_speak(payload: VoiceSpeakIn, request: Request):
+    _voice_rate_limit(request)
+    if not settings.sarvam_api_key:
+        raise HTTPException(503, "Speech is not configured yet. Add SARVAM_API_KEY to the backend environment.")
+    target = payload.target_language_code
+    source = payload.source_language_code
+    if target not in VOICE_LANGUAGES:
+        raise HTTPException(422, "Read-aloud is available in 11 supported Indian languages.")
+    if source not in VOICE_SOURCE_LANGUAGES:
+        source = "en-IN"
+    text = payload.text.strip()
+    if not text:
+        raise HTTPException(422, "Add some text to read aloud.")
+
+    headers = {"api-subscription-key": settings.sarvam_api_key}
+    try:
+        async with httpx.AsyncClient(timeout=httpx.Timeout(35.0, connect=8.0)) as client:
+            if source != target:
+                translated = await client.post(
+                    "https://api.sarvam.ai/translate",
+                    headers=headers,
+                    json={
+                        "input": text[:1800],
+                        "source_language_code": source,
+                        "target_language_code": target,
+                        "model": "mayura:v1",
+                        "mode": "modern-colloquial",
+                        "output_script": "fully-native",
+                    },
+                )
+                if not translated.is_success:
+                    raise HTTPException(502, _voice_error(translated))
+                text = translated.json().get("translated_text", "").strip()
+                if not text:
+                    raise HTTPException(502, "The translation service returned an empty result.")
+
+            speech = await client.post(
+                "https://api.sarvam.ai/text-to-speech",
+                headers=headers,
+                json={
+                    "text": text[:2500],
+                    "language_code": target,
+                    "model": "bulbul:v3",
+                    "speaker": VOICE_LANGUAGES[target]["speaker"],
+                    "pace": 0.92,
+                    "loudness": 1.0,
+                    "speech_sample_rate": 24000,
+                    "output_audio_codec": "wav",
+                    "enable_preprocessing": True,
+                },
+            )
+            if not speech.is_success:
+                raise HTTPException(502, _voice_error(speech))
+            audio = speech.json().get("audios", [None])[0]
+            if not audio:
+                raise HTTPException(502, "The speech service returned no audio.")
+            return {"audio_base64": audio, "content_type": "audio/wav", "language_code": target}
+    except HTTPException:
+        raise
+    except httpx.TimeoutException:
+        raise HTTPException(504, "The speech service took too long. Please try again.")
+    except httpx.HTTPError:
+        raise HTTPException(502, "Could not reach the speech provider. Please try again.")
+
+
+@app.post("/api/v1/public/voice/transcribe")
+async def voice_transcribe(
+    request: Request,
+    file: UploadFile = File(...),
+    language_code: str = Form("unknown"),
+    translate_to_english: bool = Form(False),
+):
+    _voice_rate_limit(request)
+    if not settings.sarvam_api_key:
+        raise HTTPException(503, "Speech recognition is not configured. Add SARVAM_API_KEY to the backend environment.")
+    allowed = {
+        "en-IN", "hi-IN", "bn-IN", "gu-IN", "kn-IN", "ml-IN", "mr-IN", "od-IN",
+        "pa-IN", "ta-IN", "te-IN", "as-IN", "ur-IN", "ne-IN", "kok-IN", "ks-IN",
+        "sd-IN", "sa-IN", "sat-IN", "mni-IN", "brx-IN", "mai-IN", "doi-IN", "unknown",
+    }
+    if language_code not in allowed:
+        raise HTTPException(422, "Choose a supported speech language.")
+    content = await file.read(8 * 1024 * 1024 + 1)
+    if not content:
+        raise HTTPException(422, "No audio was recorded. Please try again.")
+    if len(content) > 8 * 1024 * 1024:
+        raise HTTPException(413, "The recording is too large. Keep it under 30 seconds.")
+    if len(content) < 512:
+        raise HTTPException(422, "The recording is too short. Please speak a little longer.")
+
+    headers = {"api-subscription-key": settings.sarvam_api_key}
+    form = {
+        "model": "saaras:v4",
+        "language_code": language_code,
+        "mode": "translate" if translate_to_english else "transcribe",
+    }
+    try:
+        async with httpx.AsyncClient(timeout=httpx.Timeout(40.0, connect=8.0)) as client:
+            response = await client.post(
+                "https://api.sarvam.ai/speech-to-text",
+                headers=headers,
+                data=form,
+                files={"file": (file.filename or "speech.webm", content, file.content_type or "audio/webm")},
+            )
+            if not response.is_success:
+                raise HTTPException(502, _voice_error(response))
+            body = response.json()
+            transcript = (body.get("transcript") or "").strip()
+            if not transcript:
+                raise HTTPException(422, "No speech was detected. Please try again.")
+            return {
+                "transcript": transcript,
+                "language_code": body.get("language_code") or language_code,
+            }
+    except HTTPException:
+        raise
+    except httpx.TimeoutException:
+        raise HTTPException(504, "Speech recognition took too long. Please try again.")
+    except httpx.HTTPError:
+        raise HTTPException(502, "Could not reach the speech recognition provider.")
 
 
 @app.get("/api/v1/health/ready")
@@ -1192,7 +1385,7 @@ def public_simulation(payload: SimulationIn, request: Request):
         )
     data = payload.model_dump()
     data.update(
-        provenance="assumed", calibrated=False, district="Illustrative district"
+        provenance="assumed", calibrated=False, district="Demo district"
     )
     return run_what_if(data, min(settings.simulation_seeds, 5))
 

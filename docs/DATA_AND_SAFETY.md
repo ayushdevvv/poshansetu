@@ -20,7 +20,7 @@ The prediction interface remains unavailable until the teammate's model and meta
 
 ## Operations scenarios
 
-The included what-if simulation uses configurable assumed operating inputs until district-level operational observations are supplied. Its outputs are illustrative and are not staffing recommendations.
+The included what-if simulation uses configurable assumed operating inputs until district-level operational observations are supplied. Its outputs are scenario examples based on assumptions and are not staffing recommendations.
 
 ## Production readiness boundary
 

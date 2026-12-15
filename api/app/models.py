@@ -212,3 +212,28 @@ class SyncReceipt(Base):
     request_id: Mapped[str] = mapped_column(String(36), primary_key=True)
     digest: Mapped[str] = mapped_column(String(64))
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
+class DigitalMCPCard(Base):
+    """Worker-verified digital copy of a physical Mother and Child Protection card."""
+
+    __tablename__ = "digital_mcp_cards"
+    __table_args__ = (
+        Index("ix_mcp_card_centre_type_updated", "centre_id", "record_type", "updated_at"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    centre_id: Mapped[int] = mapped_column(ForeignKey("centres.id"), index=True)
+    record_type: Mapped[str] = mapped_column(String(16), index=True)
+    card_number: Mapped[str | None] = mapped_column(String(80), nullable=True, index=True)
+    linked_pregnancy_id: Mapped[str | None] = mapped_column(
+        ForeignKey("pregnancies.id"), nullable=True, index=True
+    )
+    data_json: Mapped[str] = mapped_column(Text, default="{}")
+    verified_fields_json: Mapped[str] = mapped_column(Text, default="[]")
+    verified_by: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    verified_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    created_by: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
+    provenance: Mapped[str] = mapped_column(String(40), default="field_entry")

@@ -1,6 +1,6 @@
 // This cache holds only the public app shell. Protected responses never enter CacheStorage.
 const prefix = 'poshan-shell-',
-  cacheName = prefix + 'care-5'
+  cacheName = prefix + 'care-6'
 self.addEventListener('install', (e) =>
   e.waitUntil(
     (async () => {
@@ -14,9 +14,7 @@ self.addEventListener('install', (e) =>
         const body = await (await fetch(file)).text()
         assets.push(...Array.from(body.matchAll(/(\/assets\/[a-zA-Z0-9._-]+\.woff2)/g), (m) => m[1]))
       }
-      await cache.addAll([
-        ...new Set([...assets, ...['en', 'hi', 'mr'].map((v) => '/audio/' + v + '.mp3')]),
-      ])
+      await cache.addAll([...new Set(assets)])
       await cache.put('/', res)
       await self.skipWaiting()
     })(),
@@ -45,7 +43,7 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(fetch(r).catch(() => caches.match('/', { ignoreVary: true })))
     return
   }
-  if (/^\/(assets|audio)\//.test(u.pathname))
+  if (/^\/assets\//.test(u.pathname))
     e.respondWith(
       (async () => {
         // The API host varies CORS headers by Origin. Asset bytes are public and
