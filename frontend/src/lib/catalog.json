@@ -566,7 +566,7 @@
  ],
  "Baseline": [
   "Baseline",
-  "आधार स्थिति",
+  "मूल स्थिति",
   "मूळ स्थिती"
  ],
  "h": [
@@ -2741,7 +2741,7 @@
  ],
  "Task": [
   "Task",
-  "काम",
+  "कार्य",
   "काम"
  ],
  "Pause": [
@@ -4096,8 +4096,8 @@
  ],
  "Referral stages": [
   "Referral stages",
-  "रेफरल के चरण",
-  "संदर्भाचे टप्पे"
+  "रेफरल चरण",
+  "संदर्भ टप्पे"
  ],
  "Say report, location or history.": [
   "Say report, location or history.",
@@ -4303,5 +4303,75 @@
   "Say briefing, child reports, maternal care or referrals.",
   "सारांश, बच्चों की रिपोर्ट, मातृ देखभाल या रेफरल बोलें।",
   "आढावा, बालकांचे अहवाल, माता सेवा किंवा संदर्भ बोला."
+ ],
+ "District Authority": [
+  "District Authority",
+  "जिला प्राधिकरण",
+  "जिल्हा प्राधिकरण"
+ ],
+ "Outcome summary": [
+  "Outcome summary",
+  "परिणाम सारांश",
+  "परिणाम सारांश"
+ ],
+ "Best scenario by visit target": [
+  "Best scenario by visit target",
+  "समय पर भेंट के अनुसार सर्वोत्तम परिदृश्य",
+  "वेळेत भेटीनुसार सर्वोत्तम परिस्थिती"
+ ],
+ "Change in target coverage (percentage points)": [
+  "Change in target coverage (percentage points)",
+  "समय पर भेंट में बदलाव (प्रतिशत अंक)",
+  "वेळेत भेटींमधील बदल (टक्केवारी गुण)"
+ ],
+ "Change in mean visit time (hours)": [
+  "Change in mean visit time (hours)",
+  "औसत भेंट समय में बदलाव (घंटे)",
+  "सरासरी भेट वेळेतील बदल (तास)"
+ ],
+ "Growth concerns": [
+  "Growth concerns",
+  "वृद्धि संबंधी चिंताएँ",
+  "वाढीविषयी चिंता"
+ ],
+ "Records requiring verification": [
+  "Records requiring verification",
+  "सत्यापन हेतु रिकॉर्ड",
+  "पडताळणीसाठी नोंदी"
+ ],
+ "Loaded children": [
+  "Loaded children",
+  "लोड किए गए बच्चे",
+  "लोड केलेली बालके"
+ ],
+ "Care journey": [
+  "Care journey",
+  "देखभाल यात्रा",
+  "सेवा प्रवास"
+ ],
+ "Open tasks": [
+  "Open tasks",
+  "लंबित कार्य",
+  "प्रलंबित कामे"
+ ],
+ "No linked care records": [
+  "No linked care records",
+  "कोई जुड़ा देखभाल रिकॉर्ड नहीं",
+  "जोडलेल्या सेवा नोंदी नाहीत"
+ ],
+ "Centres with scores": [
+  "Centres with scores",
+  "स्कोर वाले केंद्र",
+  "गुण असलेली केंद्रे"
+ ],
+ "Average confidence": [
+  "Average confidence",
+  "औसत विश्वास स्कोर",
+  "सरासरी विश्वास गुण"
+ ],
+ "No simulated improvement in target coverage": [
+  "No simulated improvement in target coverage",
+  "समय पर भेंट में कोई सिमुलेटेड सुधार नहीं",
+  "वेळेत भेटींमध्ये अनुकरणात सुधारणा नाही"
  ]
 }

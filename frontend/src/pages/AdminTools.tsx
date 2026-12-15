@@ -85,7 +85,7 @@ export function DataTrust({
       <div className="welcome-row">
         <div>
           <div className="eyebrow">{tr('DATA QUALITY')}</div>
-          <h1>{tr('Data Trust Lab')}</h1>
+          <h1>{tr('Data Quality Checker')}</h1>
           <p className="muted">{tr('Review measurement quality and centre-level reporting signals.')}</p>
         </div>
         {canRecalculate && (
@@ -1174,6 +1174,9 @@ export function SimulationPage() {
       setLoading(false)
     }
   }
+  const selected = (result?.scenarios ?? []).filter((s: any) => s.demand_level === demand)
+  const baseline = selected.find((s: any) => s.scenario === 'Baseline')
+  const best = [...selected].sort((a: any,b: any) => b.first_visit_sla_pct-a.first_visit_sla_pct || a.mean_first_visit_hours-b.mean_first_visit_hours)[0]
   return (
     <div className="page-stack">
       <div className="welcome-row">
@@ -1251,6 +1254,12 @@ export function SimulationPage() {
                   ))}
                 </select>
               </label>
+              {baseline && best && <section className="outcome-board">
+                <h3>{tr('Outcome summary')}</h3><p>{tr('Best scenario by visit target')}: <strong>{tr(best.scenario)}</strong></p>
+                <div className="outcome-grid"><div><small>{tr('Baseline')}</small><b>{baseline.first_visit_sla_pct}%</b></div><div><small>{tr('Visits within target')}</small><b>{best.first_visit_sla_pct}%</b></div><div><small>{tr('Change in target coverage (percentage points)')}</small><b>{(best.first_visit_sla_pct-baseline.first_visit_sla_pct).toFixed(1)}</b></div><div><small>{tr('Change in mean visit time (hours)')}</small><b>{(best.mean_first_visit_hours-baseline.mean_first_visit_hours).toFixed(1)}</b></div></div>
+                {best.first_visit_sla_pct <= baseline.first_visit_sla_pct && <p>{tr('No simulated improvement in target coverage')}</p>}
+                <small>{tr('Illustrative until calibrated')}</small>
+              </section>}
               {result.playback && (
                 <Playback trace={result.playback.find((t: any) => t.level === demand)} />
               )}

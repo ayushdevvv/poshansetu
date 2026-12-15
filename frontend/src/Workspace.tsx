@@ -143,8 +143,7 @@ export default function Workspace({
       icon: DatabaseZap,
       panels: [
         ['district-data', 'District data'],
-        ['trust', 'Data Trust Lab'],
-        ['quality', 'Data Quality Checker'],
+        ['trust', 'Data Quality Checker'],
         ...(admin ? [['import', 'Data imports']] : []),
       ],
     },
@@ -290,11 +289,11 @@ export default function Workspace({
       onNavigate={go}
     />
   ) : panel === 'trust' ? (
-    <DataTrust
+    <div className="page-stack trust-combined"><DataTrust
       centres={centres}
       onRefresh={refresh}
       canRecalculate={['admin', 'supervisor'].includes(user.role)}
-    />
+    /><DistrictLab page="quality" children={children} actions={actions} referrals={referrals} centres={centres} /></div>
   ) : panel === 'children' ? (
     <ChildDirectory children={children} onReload={refresh} />
   ) : panel === 'actions' ? (
@@ -341,7 +340,7 @@ export default function Workspace({
           <div className="ps-sections">
             <button aria-pressed={!isWorker} onClick={() => switchSection(false)}>
               <Landmark />
-              {tr('District')}
+              {tr('District Authority')}
             </button>
             <button aria-pressed={isWorker} onClick={() => switchSection(true)}>
               <HandHeart />
@@ -349,7 +348,7 @@ export default function Workspace({
             </button>
           </div>
         ) : (
-          <strong className="ps-assigned">{tr(isWorker ? 'Worker' : 'District')}</strong>
+          <strong className="ps-assigned">{tr(isWorker ? 'Worker' : 'District Authority')}</strong>
         )}
         <small className="ps-caption">{tr(isWorker ? 'Field team' : 'District workspace')}</small>
         <nav className="ps-nav side-nav">
@@ -468,7 +467,7 @@ export default function Workspace({
               <small>{tr('Say briefing, child reports, maternal care or referrals.')}</small>
             </div>
           )}
-          <div key={panel} className="ps-screen">
+          <div key={panel} className={"ps-screen view-" + panel}>
             {workerView && !centre ? tr('No centres yet') : content}
           </div>
           <footer>{tr('PoshanSetu · Decision support, not clinical diagnosis')}</footer>

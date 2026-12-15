@@ -85,9 +85,11 @@ export function DistrictLab({
       </small>
     </div>
   )
+  const stats = (items: [string, number | string][]) => <div className="outcome-grid lab-stats">{items.map(([label,value]) => <div key={label}><small>{tr(label)}</small><b>{typeof value === 'number' ? value.toLocaleString() : value}</b></div>)}</div>
   if (page === 'monitor')
     return (
       <div className="page-stack">
+        {stats([['Centres',centres.length],['Centres with scores',centres.filter(s=>s.dcs != null).length],['Open tasks',centres.reduce((n,s)=>n+s.open_actions,0)],['Average confidence',centres.some(s=>s.dcs != null)?(centres.reduce((n,s)=>n+(s.dcs??0),0)/centres.filter(s=>s.dcs!=null).length).toFixed(1):'—']])}
         <Workload centres={centres} actions={actions} />
         <section className="ps-card">
           {filter}
@@ -131,7 +133,9 @@ export function DistrictLab({
     )
   if (page === 'recovery')
     return (
-      <section className="ps-card">
+      <section className="ps-card recovery-board">
+        <h2>{tr('Referral stages')}</h2>
+        {stats(['referred','acknowledged','follow_up','closed'].map(s=>[s,referrals.filter(r=>r.status===s).length]))}
         {filter}
         {refs.slice(0, limit).map((r) => (
           <div className="lab-ref" key={r.id}>
@@ -169,6 +173,7 @@ export function DistrictLab({
         <h2>{tr(page === 'timeline' ? 'Mother & Child Timeline' : 'Evidence requiring review')}</h2>
         {filter}
       </div>
+      {page !== 'timeline' && stats([['Loaded children',children.length],['Growth concerns',children.filter(c=>review(c).warning).length],['Records requiring verification',children.filter(c=>review(c).flags.length>0).length]])}
       {!c ? (
         <section className="panel">
           {tr(query ? 'No matching records' : 'No flags in loaded records')}
@@ -196,6 +201,7 @@ export function DistrictLab({
             {!!row.flags.length && (
               <div className="ps-flags">{row.flags.map((f) => tr(f.label)).join(' · ')}</div>
             )}
+            {page === 'warning' && stats([['Open tasks',actions.filter(a=>a.child_id===c.id && a.status!=='closed' && a.status!=='completed').length],['Referral',referrals.filter(r=>r.child_id===c.id).length]])}
             <h3>{tr('Weight (kg)')}</h3>
             <GrowthChart child={c} />
             {register?.records
@@ -215,6 +221,11 @@ export function DistrictLab({
                   {tr(r.facility_name)} · {tr(r.status)}
                 </div>
               ))}
+            {page === 'timeline' && <section className="journey-board"><h3>{tr('Care journey')}</h3>{[
+              ...c.measurements.map(m=>({date:m.date,label:tr('Measurement'),detail:`${m.weight_kg} ${tr('kg')} · ${m.height_cm??'—'} ${tr('cm')}`})),
+              ...referrals.filter(r=>r.child_id===c.id).flatMap(r=>[[r.referred_on,'referred'],[r.acknowledged_at,'acknowledged'],[r.followup_at,'follow_up'],[r.closed_at,'closed']].filter(([date])=>date).map(([date,status])=>({date:date!,label:tr('Referral')+' · '+tr(status!),detail:tr(r.facility_name)}))),
+              ...actions.filter(a=>a.child_id===c.id && a.due_at).map(a=>({date:a.due_at!,label:tr('Task')+' · '+tr(a.status),detail:tr(a.title)}))
+            ].sort((a,b)=>b.date.localeCompare(a.date)).map((e,i)=><div className="journey-event" key={i}><small>{e.date.slice(0,10)}</small><strong>{e.label}</strong><span>{e.detail}</span></div>)}</section>}
             <details>
               <summary>
                 {tr('Measurement history')} ({c.measurements.length})
