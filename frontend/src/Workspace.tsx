@@ -277,6 +277,7 @@ export default function Workspace({
       centreId={isWorker ? Number(centre) || undefined : undefined}
       guest={guest}
       readOnly={!isWorker || (!guest && !['worker', 'asha', 'anm'].includes(user.role))}
+      onFieldWorkerAccess={() => (guest ? onSwitch('worker') : onSignIn())}
     />
   )
   const content = isWorker ? (

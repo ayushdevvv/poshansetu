@@ -1461,3 +1461,55 @@ button {
 .view-access .panel-head { padding-left:14px; border-left:4px solid #6786bc; }
 .view-warning .ps-card, .view-warning .panel { border-radius:19px; }
 .view-timeline .ps-card, .view-timeline .panel { border-radius:19px; }
+
+/* Accessibility pass: improve readability in predictor, data and care workspaces. */
+.ps-frame .ps-content{font-size:16px}
+.ps-frame .ps-screen .welcome-row h1{font-size:clamp(30px,3vw,40px);line-height:1.12}
+.ps-frame .ps-screen .welcome-row p,
+.ps-frame .ps-screen .panel-head p,
+.ps-frame .ps-screen .detail-panel p,
+.ps-frame .ps-screen .panel td,
+.ps-frame .ps-screen .panel th,
+.ps-frame .ps-screen .care-page p,
+.ps-frame .ps-screen .care-page label,
+.ps-frame .ps-screen .care-page input,
+.ps-frame .ps-screen .care-page select,
+.ps-frame .ps-screen .care-page textarea{font-size:15px;line-height:1.55}
+.ps-frame .ps-screen .panel h2,
+.ps-frame .ps-screen .detail-panel h2{font-size:25px;line-height:1.2}
+.ps-frame .ps-screen .panel h3,
+.ps-frame .ps-screen .detail-panel h3{font-size:20px;line-height:1.3}
+.ps-frame .ps-screen .panel small,
+.ps-frame .ps-screen .detail-panel small,
+.ps-frame .ps-screen .source-label,
+.ps-frame .ps-screen .eyebrow{font-size:13px;line-height:1.5;color:#53697a}
+.ps-frame .ps-screen .panel th{font-size:14px;color:#314b5f;font-weight:750}
+.ps-frame .ps-screen .panel td{font-size:15px;color:#1c3549}
+.ps-frame .ps-screen input,
+.ps-frame .ps-screen select,
+.ps-frame .ps-screen textarea{font-size:15px;min-height:44px}
+.ps-frame .ps-screen textarea{min-height:100px}
+.ps-frame .ps-screen button:not(.icon-button){font-size:14px}
+.ps-frame .ps-screen .button,
+.ps-frame .ps-screen .link-button{min-height:42px}
+.ps-frame .ps-screen .forecast-box{padding:18px;border-radius:14px;border:1px solid #dce6ec}
+.ps-frame .ps-screen .forecast-box strong{font-size:19px;color:#087969;line-height:1.5}
+.ps-frame .ps-screen .forecast-box p,
+.ps-frame .ps-screen .forecast-box span{font-size:14px;color:#435d70;line-height:1.55}
+.ps-frame .ps-screen .measure-point span,
+.ps-frame .ps-screen .measure-point strong{font-size:14px}
+.ps-frame .ps-screen .recharts-cartesian-axis-tick-value{font-size:13px!important;fill:#344f64!important}
+.ps-frame .ps-screen .recharts-legend-item-text{font-size:14px!important;color:#344f64!important}
+.ps-frame .ps-screen .care-event small{font-size:13px;color:#526779}
+.ps-frame .ps-screen .care-event strong{font-size:16px;color:#183449}
+.ps-frame .ps-screen .care-event p{font-size:14px;color:#425d70}
+.ps-frame .ps-nav button{font-size:15px;min-height:48px}
+.ps-frame .ps-caption{font-size:12px}
+.ps-frame .deskbar>strong{font-size:18px}
+.ps-frame .ps-tabs button{font-size:14px;min-height:45px;padding-inline:16px}
+@media(max-width:700px){
+  .ps-frame .ps-content{padding:18px 14px 28px}
+  .ps-frame .ps-screen .panel th{font-size:13px}
+  .ps-frame .ps-screen .panel td{font-size:14px}
+  .ps-frame .ps-screen .recharts-cartesian-axis-tick-value{font-size:12px!important}
+}

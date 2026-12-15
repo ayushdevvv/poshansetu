@@ -5033,5 +5033,70 @@
     "Confirmed",
     "पुष्टि की गई",
     "पुष्टी केली"
+  ],
+  "Start a new digital card": [
+    "Start a new digital card",
+    "नया डिजिटल कार्ड शुरू करें",
+    "नवीन डिजिटल कार्ड सुरू करा"
+  ],
+  "Create maternal card": [
+    "Create maternal card",
+    "मातृ कार्ड बनाएं",
+    "मातृ कार्ड तयार करा"
+  ],
+  "Create child card": [
+    "Create child card",
+    "बाल कार्ड बनाएं",
+    "बाल कार्ड तयार करा"
+  ],
+  "Card entry and verification are completed by a field worker.": [
+    "Card entry and verification are completed by a field worker.",
+    "कार्ड की जानकारी और सत्यापन फील्ड वर्कर द्वारा किया जाता है।",
+    "कार्डची नोंद आणि पडताळणी फील्ड वर्कर करतात."
+  ],
+  "Sign in as field worker": [
+    "Sign in as field worker",
+    "फील्ड वर्कर के रूप में साइन इन करें",
+    "फील्ड वर्कर म्हणून साइन इन करा"
+  ],
+  "Where to upload a physical MCP card": [
+    "Where to upload a physical MCP card",
+    "भौतिक MCP कार्ड कहाँ अपलोड करें",
+    "मूळ MCP कार्ड कुठे अपलोड करायचे"
+  ],
+  "Choose Maternal or Child above. In the next screen, use Take photo or Upload image in the Source Document panel.": [
+    "Choose Maternal or Child above. In the next screen, use Take photo or Upload image in the Source Document panel.",
+    "ऊपर मातृ या बाल कार्ड चुनें। अगली स्क्रीन में Source Document पैनल से फोटो लें या इमेज अपलोड करें।",
+    "वर मातृ किंवा बाल कार्ड निवडा. पुढील स्क्रीनवरील Source Document विभागातून फोटो घ्या किंवा प्रतिमा अपलोड करा."
+  ],
+  "Open a field-worker account to capture a card, review extracted details and submit the worker verification.": [
+    "Open a field-worker account to capture a card, review extracted details and submit the worker verification.",
+    "कार्ड की फोटो लेने, निकाली गई जानकारी जाँचने और सत्यापन के लिए फील्ड वर्कर खाते से खोलें।",
+    "कार्डचा फोटो घेण्यासाठी, काढलेली माहिती तपासण्यासाठी आणि पडताळणीसाठी फील्ड वर्कर खात्यात उघडा."
+  ],
+  "Verify": [
+    "Verify",
+    "सत्यापित करें",
+    "पडताळा"
+  ],
+  "Start with a maternal card or child card. Upload the physical card image in the next step.": [
+    "Start with a maternal card or child card. Upload the physical card image in the next step.",
+    "मातृ या बाल कार्ड से शुरू करें। अगले चरण में भौतिक कार्ड की तस्वीर अपलोड करें।",
+    "मातृ किंवा बाल कार्ड निवडून सुरुवात करा. पुढील टप्प्यात मूळ कार्डाचा फोटो अपलोड करा."
+  ],
+  "Use the camera on a phone or select an existing image. JPG, PNG or WEBP up to 8 MB.": [
+    "Use the camera on a phone or select an existing image. JPG, PNG or WEBP up to 8 MB.",
+    "फोन के कैमरे से फोटो लें या मौजूदा JPG, PNG या WEBP इमेज चुनें। अधिकतम आकार 8 MB है।",
+    "फोनच्या कॅमेऱ्याने फोटो घ्या किंवा JPG, PNG किंवा WEBP प्रतिमा निवडा. कमाल आकार 8 MB."
+  ],
+  "This field-worker account has no centre assigned. Ask the district administrator to assign a centre before extracting or saving a card.": [
+    "This field-worker account has no centre assigned. Ask the district administrator to assign a centre before extracting or saving a card.",
+    "इस फील्ड वर्कर खाते को कोई केंद्र नहीं सौंपा गया है। कार्ड निकालने या सहेजने से पहले जिला प्रशासक से केंद्र आवंटित करवाएं।",
+    "या फील्ड वर्कर खात्याला केंद्र नियुक्त केलेले नाही. कार्डमधील माहिती काढण्यापूर्वी किंवा जतन करण्यापूर्वी जिल्हा प्रशासकाकडून केंद्र नियुक्त करून घ्या."
+  ],
+  "Guest mode lets you preview the capture and form. Sign in with a field-worker account for OCR extraction and secure saving.": [
+    "Guest mode lets you preview the capture and form. Sign in with a field-worker account for OCR extraction and secure saving.",
+    "गेस्ट मोड में आप फोटो और फॉर्म का पूर्वावलोकन कर सकते हैं। OCR और सुरक्षित सेव करने के लिए फील्ड वर्कर खाते से साइन इन करें।",
+    "गेस्ट मोडमध्ये फोटो आणि फॉर्मचे पूर्वावलोकन करता येते. OCR आणि सुरक्षित जतनासाठी फील्ड वर्कर खात्यात साइन इन करा."
   ]
 }

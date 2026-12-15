@@ -112,10 +112,12 @@ export default function DigitalMCPCard({
   centreId,
   guest = false,
   readOnly = false,
+  onFieldWorkerAccess,
 }: {
   centreId?: number
   guest?: boolean
   readOnly?: boolean
+  onFieldWorkerAccess?: () => void
 }) {
   const { show } = useToast()
   const [cards, setCards] = useState<MCPRecord[]>([])
@@ -185,6 +187,21 @@ export default function DigitalMCPCard({
     setOcrText('')
     if (cameraRef.current) cameraRef.current.value = ''
     if (uploadRef.current) uploadRef.current.value = ''
+  }
+
+  function selectPhoto(file?: File) {
+    if (!file) return
+    const supported = ['image/jpeg', 'image/png', 'image/webp']
+    if (!supported.includes(file.type)) {
+      show('Choose a JPG, PNG or WEBP image', 'These formats can be previewed before extraction.', 'info')
+      return
+    }
+    if (file.size > 8 * 1024 * 1024) {
+      show('Image is too large', 'Choose an image smaller than 8 MB.', 'info')
+      return
+    }
+    setPhoto(file)
+    setOcrText('')
   }
 
   function newCard(type: RecordType) {
@@ -351,6 +368,25 @@ export default function DigitalMCPCard({
           <div className="mcp-art-baby"><Baby size={38} /></div>
           <div className="mcp-art-plus">+</div>
         </div>
+        <div className="mcp-hero-actions">
+          {canEdit ? (
+            <>
+              <span>{tr('Start a new digital card')}</span>
+              <button className="mcp-hero-action maternal" onClick={() => newCard('maternal')}><HeartPulse size={18} /> {tr('Create maternal card')} <ChevronRight size={16} /></button>
+              <button className="mcp-hero-action child" onClick={() => newCard('child')}><Baby size={18} /> {tr('Create child card')} <ChevronRight size={16} /></button>
+            </>
+          ) : (
+            <>
+              <span>{tr('Card entry and verification are completed by a field worker.')}</span>
+              <button className="mcp-hero-action child" onClick={onFieldWorkerAccess}><UserRound size={18} /> {tr('Sign in as field worker')} <ChevronRight size={16} /></button>
+            </>
+          )}
+        </div>
+      </section>
+
+      <section className="mcp-workflow-hint">
+        <div><strong>{tr('Where to upload a physical MCP card')}</strong><p>{canEdit ? tr('Choose Maternal or Child above. In the next screen, use Take photo or Upload image in the Source Document panel.') : tr('Open a field-worker account to capture a card, review extracted details and submit the worker verification.')}</p></div>
+        <div className="mcp-workflow-steps"><span><Camera size={16} /> {tr('Capture')}</span><ChevronRight size={15}/><span><ScanLine size={16} /> {tr('Review')}</span><ChevronRight size={15}/><span><ShieldCheck size={16} /> {tr('Verify')}</span></div>
       </section>
 
       <section className="mcp-stat-grid">
@@ -379,7 +415,7 @@ export default function DigitalMCPCard({
                 ))}
               </div>
             ) : (
-              <div className="mcp-empty-list"><div className="mcp-empty-icon"><FilePlus2 size={26} /></div><h3>{tr('No digital cards yet')}</h3><p>{tr('Create a maternal or child record from a physical MCP card. New records appear here after worker verification.')}</p></div>
+              <div className="mcp-empty-list"><div className="mcp-empty-icon"><FilePlus2 size={26} /></div><h3>{tr('No digital cards yet')}</h3><p>{tr('Start with a maternal card or child card. Upload the physical card image in the next step.')}</p>{canEdit ? <div className="mcp-empty-actions"><button onClick={() => newCard('maternal')}><HeartPulse size={17}/>{tr('Maternal card')}</button><button onClick={() => newCard('child')}><Baby size={17}/>{tr('Child card')}</button></div> : <button className="mcp-primary-btn" onClick={onFieldWorkerAccess}>{tr('Sign in as field worker')}</button>}</div>
             )}
           </section>
 
@@ -435,13 +471,14 @@ export default function DigitalMCPCard({
               {photoUrl ? (
                 <div className="mcp-image-preview"><img src={photoUrl} alt={tr('Uploaded MCP card preview')} /><button onClick={resetPhoto} aria-label={tr('Remove image')}><X size={16} /></button><span><Check size={14} /> {tr('Image ready for review')}</span></div>
               ) : (
-                <div className="mcp-upload-drop"><span><Camera size={25} /></span><strong>{tr('Add a photo of the physical card')}</strong><p>{tr('Use the camera on a phone or select an existing image. JPG, PNG, WEBP or TIFF up to 8 MB.')}</p><div className="mcp-upload-actions"><button onClick={() => cameraRef.current?.click()}><Camera size={16} /> {tr('Take photo')}</button><button onClick={() => uploadRef.current?.click()}><Upload size={16} /> {tr('Upload image')}</button></div></div>
+                <div className="mcp-upload-drop"><span><Camera size={25} /></span><strong>{tr('Add a photo of the physical card')}</strong><p>{tr('Use the camera on a phone or select an existing image. JPG, PNG or WEBP up to 8 MB.')}</p><div className="mcp-upload-actions"><button onClick={() => cameraRef.current?.click()}><Camera size={16} /> {tr('Take photo')}</button><button onClick={() => uploadRef.current?.click()}><Upload size={16} /> {tr('Upload image')}</button></div></div>
               )}
-              <input ref={cameraRef} className="mcp-hidden-file" type="file" accept="image/*" capture="environment" onChange={(event) => setPhoto(event.target.files?.[0] || null)} />
-              <input ref={uploadRef} className="mcp-hidden-file" type="file" accept="image/*" onChange={(event) => setPhoto(event.target.files?.[0] || null)} />
-              <button className="mcp-extract-btn" disabled={!photo || extracting || readOnly || guest} onClick={() => void runExtraction()}>{extracting ? <><Spinner /> {tr('Reading card image')}</> : <><ScanLine size={17} /> {tr('Extract text for review')}</>}</button>
+              <input ref={cameraRef} className="mcp-hidden-file" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" onChange={(event) => selectPhoto(event.target.files?.[0])} />
+              <input ref={uploadRef} className="mcp-hidden-file" type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => selectPhoto(event.target.files?.[0])} />
+              <button className="mcp-extract-btn" disabled={!photo || extracting || readOnly || guest || !centreId} onClick={() => void runExtraction()}>{extracting ? <><Spinner /> {tr('Reading card image')}</> : <><ScanLine size={17} /> {tr('Extract text for review')}</>}</button>
               <div className="mcp-privacy-note"><LockKeyhole size={15} /><span>{tr('The uploaded image is processed for extraction and is not retained as a stored medical record.')}</span></div>
-              {guest && <p className="mcp-guest-note">{tr('Sign in with a field-worker account to use assisted extraction and save records to the centre register.')}</p>}
+              {!centreId && !guest && <p className="mcp-setup-warning">{tr('This field-worker account has no centre assigned. Ask the district administrator to assign a centre before extracting or saving a card.')}</p>}
+              {guest && <p className="mcp-guest-note">{tr('Guest mode lets you preview the capture and form. Sign in with a field-worker account for OCR extraction and secure saving.')}</p>}
               {ocrText && <details className="mcp-ocr-text"><summary>{tr('View captured text')}</summary><pre>{ocrText}</pre></details>}
             </section>
 
@@ -462,7 +499,6 @@ export default function DigitalMCPCard({
         </section>
       )}
 
-      {!draft && canEdit && <div className="mcp-floating-actions"><span>{tr('Create a new record')}</span><button onClick={() => newCard('maternal')}><HeartPulse size={17} /> {tr('Maternal card')}</button><button onClick={() => newCard('child')}><Baby size={17} /> {tr('Child card')}</button></div>}
       <div className="mcp-footer-note"><ShieldCheck size={15} /> {tr('PoshanSetu stores only worker-confirmed details. The original physical card remains the source document.')}</div>
     </div>
   )

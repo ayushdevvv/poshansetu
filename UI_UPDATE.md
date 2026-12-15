@@ -1,13 +1,9 @@
-# District authority UI revision
-Source update based on District Worker (2). Landing.tsx and landing.css unchanged.
-Data Trust and record verification share a single page. Warning view adds counts of loaded children, growth concerns, verification flags and linked actions. Timeline combines dated measurement and referral events with task due dates (not completion dates); existing maternal events remain visible. Recovery shows stage counts; centre monitoring shows score coverage and workload. Scenario outcomes compare baseline and highest target coverage within the selected demand level; changes are simulated, not observed health outcomes. Language selector styling improved; language switching still reloads to preserve existing translation architecture.
-Validation: translation catalogue and regional voice-language verifier passed; modified TSX files passed TypeScript transpilation syntax checks. Full build blocked by unavailable npm dependency cache. Run npm ci and npm run build in frontend before deployment. Stale dist removed intentionally.
+# UI update: MCP capture discoverability and readable type
 
-## Landing page revision
-Landing page replaced with the PoshanSetu Techfest release landing (same markup and styling). Explore workspace opens the district workspace, Anganwadi view opens the worker workspace, Sign in opens the login modal. Manrope is bundled locally and scoped to the landing page (frontend/src/techfest-landing.css) so headings match the Techfest look without Google Fonts. Added dependency: @fontsource-variable/manrope. Full build and verify passed.
-
-
-## Digital MCP Card edition
-Added a dedicated Digital MCP Card sidebar section to both District Authority and Worker workspaces. The page has a card library, separate maternal and child record forms, mobile camera capture, physical-image upload and preview, transient OCR extraction suggestions, maternal ANC/Hb/BP history, birth details, breastfeeding guidance, immunisation, nutrition services, follow-ups, pregnancy-register linking and print-ready records. Every populated field must be individually confirmed and the field worker must complete a final verification statement before the API will save. District accounts can review and print; assigned worker/ASHA/ANM accounts create and verify. Source images are not retained. Added Tesseract OCR packages, centre-scoped API routes, audit events and Alembic migration `0004_digital_mcp_cards`.
-
-Validation: backend Python compilation passed; all new MCP card API tests passed (4 tests); existing backend tests passed when run against a fresh isolated SQLite database, except one simulator test excluded because SimPy is not installed in this execution environment. Translation catalogue and project verifier passed. TSX syntax parsing passed. A full frontend production build could not be run because `npm ci` timed out while downloading dependencies; run `npm ci` and `npm run build` in `frontend` before deployment.
+- Promoted Create maternal card and Create child card into the MCP page hero so entry is visible immediately rather than below the record library.
+- Added a clear upload instruction strip and empty-state actions. The editor shows Take photo and Upload image side by side, image preview, then Extract text for review.
+- Added client-side validation for JPG, PNG and WEBP images up to 8 MB.
+- Added a clear field-worker sign-in path in District Authority. District accounts remain read/print only; field-worker accounts perform medical field confirmation and save.
+- Increased MCP labels, form values, buttons, record cards and helper text. Improved contrast and type sizes in Growth Predictor, Data Quality, care pages, tables and chart axes.
+- Kept Mother & Child Care, Child Health Predictor, About Data, Child Reports and other existing sections independent from Digital MCP Card.
+- Kept the existing rule that extracted clinical information is only saved after every populated field has been confirmed by a field worker.

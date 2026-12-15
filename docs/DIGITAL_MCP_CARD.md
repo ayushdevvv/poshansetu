@@ -54,3 +54,11 @@ alembic upgrade head
 ```
 
 Local development uses the existing `Base.metadata.create_all` initialisation path. Existing production databases receive the new table through Alembic migration `0004_digital_mcp_cards`.
+
+## Where to find capture and upload actions
+
+- In the **Worker** workspace, open **Digital MCP Card** in the sidebar. The two large actions at the top are **Create maternal card** and **Create child card**.
+- After selecting a card type, use **Take photo** to open the phone camera, or **Upload image** to choose a saved JPG, PNG or WEBP file. The selected image is previewed in the Source Document panel before extraction.
+- Choose **Extract text for review** after the image preview appears. Then review and confirm every populated field before saving.
+- In **District Authority**, Digital MCP Card is a read-and-print workspace. Use **Sign in as field worker** in the MCP Card page to switch to an assigned field-worker account for capture, extraction and worker verification. This is intentional: district accounts cannot save a record as though they were the verifying field worker.
+- Maternal care, child growth prediction, child reports, district data and data-quality tools remain separate sections. MCP Card is an additional record-management section and does not replace those workflows.

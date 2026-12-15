@@ -71,3 +71,7 @@ The backend uses Tesseract OCR with English, Hindi and Marathi language packs. R
 ## Update an existing deployment
 
 Back up the database. Deploy the included API and frontend together. In `api` run `alembic upgrade head` before starting the server. The included Render start command does this. Production requires `DEMO_MODE=false`, a secret key, bootstrap settings on first launch and allowed frontend origins. Use `frontend` as the Vercel root, set `VITE_API_URL` to the HTTPS API URL ending in `/api/v1`, and build with Node 22.12 or later using `npm ci` and `npm run build`. The included dist is for local testing. See `docs/DEPLOYMENT.md` and `docs/RELEASE_STATUS.md` before any real use.
+
+## Digital MCP Card: exact upload path
+
+Open the **Worker** workspace from the first screen, then choose **Digital MCP Card** in the sidebar. On the MCP Card page, click **Create maternal card** or **Create child card** at the top. In the editor's **Source Document** panel choose **Take photo** (phone camera) or **Upload image** (saved JPG, PNG or WEBP). Preview the image, click **Extract text for review**, correct the fields and confirm every populated field before saving. A field-worker account with an assigned centre is required for OCR and database saving. District Authority accounts can view and print verified cards; the page includes a **Sign in as field worker** action for capture and verification. Mother & Child Care, Growth Predictor, Child Reports and About Data remain separate workspace sections.
