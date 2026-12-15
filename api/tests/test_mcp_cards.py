@@ -44,8 +44,15 @@ def world():
         db.commit()
     client = TestClient(app)
 
-    def call(role, method, path, body=None):
-        return client.request(method, "/api/v1" + path, headers=headers.get(role, {}), json=body)
+    def call(role, method, path, body=None, files=None, data=None):
+        kwargs = {"headers": headers.get(role, {})}
+        if body is not None:
+            kwargs["json"] = body
+        if files is not None:
+            kwargs["files"] = files
+        if data is not None:
+            kwargs["data"] = data
+        return client.request(method, "/api/v1" + path, **kwargs)
 
     try:
         yield call, factory
@@ -137,3 +144,41 @@ def test_ocr_suggestions_only_copy_explicit_label_values():
         "edd": "18/02/2027",
     }
     assert "diagnosis" not in extracted
+
+
+def test_guest_can_run_transient_ocr_without_login_or_centre(world, monkeypatch):
+    from io import BytesIO
+    from PIL import Image
+    import pytesseract
+    from app.mcp_cards import OCR_ATTEMPTS
+
+    OCR_ATTEMPTS.clear()
+    monkeypatch.setattr(pytesseract, "get_languages", lambda config="": ["eng", "hin", "mar"])
+    monkeypatch.setattr(
+        pytesseract,
+        "image_to_string",
+        lambda picture, lang, config: "MCP Card No: MH-1042\nMother Name: Savita Patil\nHb: 10.4",
+    )
+    image = Image.new("RGB", (120, 80), "white")
+    buffer = BytesIO()
+    image.save(buffer, format="PNG")
+    buffer.seek(0)
+
+    call, _ = world
+    response = call(
+        "anonymous",
+        "POST",
+        "/public/mcp-cards/extract",
+        files={"image": ("card.png", buffer.getvalue(), "image/png")},
+        data={"record_type": "maternal", "language": "eng"},
+    )
+    assert response.status_code == 200, response.text
+    payload = response.json()
+    assert payload["suggestions"] == {
+        "card_number": "MH-1042",
+        "mother_name": "Savita Patil",
+        "haemoglobin": "10.4",
+    }
+    assert payload["requires_worker_review"] is True
+    assert payload["image_retained"] is False
+    assert payload["persistent"] is False

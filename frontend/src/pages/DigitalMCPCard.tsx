@@ -27,6 +27,7 @@ import { Spinner } from '../components/Feedback'
 import './mcp-card.css'
 
 type RecordType = 'maternal' | 'child'
+const GUEST_CARDS_KEY = 'ps-guest-mcp-previews'
 type CardData = Record<string, string>
 type MCPRecord = {
   id: string
@@ -123,6 +124,7 @@ export default function DigitalMCPCard({
   const [cards, setCards] = useState<MCPRecord[]>([])
   const [selectedId, setSelectedId] = useState('')
   const [loading, setLoading] = useState(true)
+  const [guestPreviewLoaded, setGuestPreviewLoaded] = useState(false)
   const [busy, setBusy] = useState(false)
   const [extracting, setExtracting] = useState(false)
   const [draft, setDraft] = useState<Draft | null>(null)
@@ -130,6 +132,7 @@ export default function DigitalMCPCard({
   const [photo, setPhoto] = useState<File | null>(null)
   const [photoUrl, setPhotoUrl] = useState('')
   const [ocrText, setOcrText] = useState('')
+  const [ocrLanguage, setOcrLanguage] = useState<'auto' | 'eng' | 'hin' | 'mar'>('auto')
   const [pregnancies, setPregnancies] = useState<PregnancyOption[]>([])
   const cameraRef = useRef<HTMLInputElement>(null)
   const uploadRef = useRef<HTMLInputElement>(null)
@@ -139,7 +142,7 @@ export default function DigitalMCPCard({
   const groups = useMemo(() => groupsFor(fields), [draft?.record_type])
   const populated = draft ? fields.filter((field) => (draft.data[field.key] || '').trim()) : []
   const unverified = draft ? populated.filter((field) => !draft.verified_fields.includes(field.key)) : []
-  const canEdit = !readOnly
+  const canEdit = guest || !readOnly
   const isLocal = guest
 
   useEffect(() => {
@@ -147,8 +150,20 @@ export default function DigitalMCPCard({
     async function load() {
       setLoading(true)
       if (guest) {
-        setCards([])
-        setSelectedId('')
+        let previews: MCPRecord[] = []
+        try {
+          const stored = sessionStorage.getItem(GUEST_CARDS_KEY)
+          const parsed = stored ? JSON.parse(stored) : []
+          previews = Array.isArray(parsed)
+            ? parsed.filter((row) => row && row.provenance === 'guest_preview' && ['maternal', 'child'].includes(row.record_type))
+            : []
+        } catch {
+          previews = []
+        }
+        if (!alive) return
+        setCards(previews)
+        setSelectedId(previews[0]?.id || '')
+        setGuestPreviewLoaded(true)
         setLoading(false)
         return
       }
@@ -171,6 +186,24 @@ export default function DigitalMCPCard({
     void load()
     return () => { alive = false }
   }, [centreId, guest])
+
+  useEffect(() => {
+    if (!guest || !guestPreviewLoaded) return
+    try {
+      if (cards.length) sessionStorage.setItem(GUEST_CARDS_KEY, JSON.stringify(cards))
+      else sessionStorage.removeItem(GUEST_CARDS_KEY)
+    } catch {
+      // A private browsing mode may disable session storage; current-page preview still works.
+    }
+  }, [cards, guest, guestPreviewLoaded])
+
+  useEffect(() => {
+    if (guest) return
+    try {
+      sessionStorage.removeItem(GUEST_CARDS_KEY)
+    } catch {}
+    setGuestPreviewLoaded(false)
+  }, [guest])
 
   useEffect(() => {
     if (!photo) {
@@ -248,21 +281,18 @@ export default function DigitalMCPCard({
       show('Choose a card image first', 'Take a camera photo or upload a clear image.', 'info')
       return
     }
-    if (guest) {
-      show('Sign in to extract card details', 'Image extraction is available to authenticated field workers. You can still enter and review details in this preview.', 'info')
-      return
-    }
-    if (!centreId) {
+    if (!guest && !centreId) {
       show('Select an assigned centre', '', 'info')
       return
     }
     const body = new FormData()
-    body.append('centre_id', String(centreId))
+    if (centreId) body.append('centre_id', String(centreId))
     body.append('record_type', draft.record_type)
+    body.append('language', ocrLanguage)
     body.append('image', photo)
     setExtracting(true)
     try {
-      const result = await api<{ suggestions: CardData; ocr_text: string; language_packs: string[]; image_retained: boolean }>('/mcp-cards/extract', { method: 'POST', body })
+      const result = await api<{ suggestions: CardData; ocr_text: string; language_packs: string[]; image_retained: boolean; persistent?: boolean }>('/public/mcp-cards/extract', { method: 'POST', body })
       const suggested = result.suggestions || {}
       setDraft((current) => current ? {
         ...current,
@@ -287,7 +317,7 @@ export default function DigitalMCPCard({
       return
     }
     if (!workerConfirmed) {
-      show('Confirm worker verification', 'Confirm that you compared the record with the physical card and checked each field.', 'info')
+      show(isLocal ? 'Confirm preview review' : 'Confirm worker verification', isLocal ? 'Confirm that you reviewed every populated field for this session preview.' : 'Confirm that you compared the record with the physical card and checked each field.', 'info')
       return
     }
     const payload = {
@@ -310,14 +340,14 @@ export default function DigitalMCPCard({
           linked_pregnancy_id: draft.linked_pregnancy_id || null,
           data: { ...draft.data },
           verified_fields: [...draft.verified_fields],
-          verified_by_name: 'Current field worker',
-          verified_at: new Date().toISOString(),
+          verified_by_name: 'Guest preview',
+          verified_at: null,
           created_at: new Date().toISOString(),
           updated_at: new Date().toISOString(),
-          provenance: 'local_preview',
+          provenance: 'guest_preview',
         }
         setCards((current) => [result, ...current.filter((item) => item.id !== result.id)])
-        show('Digital card saved in this preview', 'This guest-session record is not sent to the PoshanSetu database.', 'success')
+        show('Guest preview saved', 'This card is available in this browser session only. It is not an official worker-verified record.', 'success')
       } else {
         result = await api<MCPRecord>(draft.id ? `/mcp-cards/${draft.id}` : '/mcp-cards', {
           method: draft.id ? 'PATCH' : 'POST',
@@ -357,8 +387,7 @@ export default function DigitalMCPCard({
           <h1>{tr('Digital MCP Card')}</h1>
           <p>{tr('Bring maternal and child health history into one verified digital record.')}</p>
           <div className="mcp-hero-meta">
-            <span><LockKeyhole size={14} /> {tr('Centre-scoped records')}</span>
-            <span><BadgeCheck size={14} /> {tr('Worker-confirmed before saving')}</span>
+            {guest ? <><span><Camera size={14} /> {tr('Guest OCR enabled')}</span><span><Printer size={14} /> {tr('Session preview and print')}</span></> : <><span><LockKeyhole size={14} /> {tr('Centre-scoped records')}</span><span><BadgeCheck size={14} /> {tr('Worker-confirmed before saving')}</span></>}
           </div>
         </div>
         <div className="mcp-hero-art" aria-hidden="true">
@@ -385,7 +414,7 @@ export default function DigitalMCPCard({
       </section>
 
       <section className="mcp-workflow-hint">
-        <div><strong>{tr('Where to upload a physical MCP card')}</strong><p>{canEdit ? tr('Choose Maternal or Child above. In the next screen, use Take photo or Upload image in the Source Document panel.') : tr('Open a field-worker account to capture a card, review extracted details and submit the worker verification.')}</p></div>
+        <div><strong>{tr('Where to upload a physical MCP card')}</strong><p>{guest ? tr('Guest mode can capture, extract, edit and print a session-only preview without signing in. Official centre records still require a field worker to verify and save.') : canEdit ? tr('Choose Maternal or Child above. In the next screen, use Take photo or Upload image in the Source Document panel.') : tr('Open a field-worker account to capture a card, review extracted details and submit the worker verification.')}</p></div>
         <div className="mcp-workflow-steps"><span><Camera size={16} /> {tr('Capture')}</span><ChevronRight size={15}/><span><ScanLine size={16} /> {tr('Review')}</span><ChevronRight size={15}/><span><ShieldCheck size={16} /> {tr('Verify')}</span></div>
       </section>
 
@@ -409,7 +438,7 @@ export default function DigitalMCPCard({
                   <button key={record.id} className={'mcp-record-row ' + (selectedId === record.id ? 'active' : '')} onClick={() => setSelectedId(record.id)}>
                     <span className={'mcp-record-avatar ' + record.record_type}>{record.record_type === 'maternal' ? <HeartPulse /> : <Baby />}</span>
                     <span className="mcp-record-copy"><strong>{record.data.mother_name || record.data.child_name || tr(record.record_type === 'maternal' ? 'Maternal record' : 'Child record')}</strong><small>{record.card_number || record.data.child_name || record.data.mother_name || tr('Card number not entered')}</small><small>{record.centre_name || tr('Assigned centre')} · {dateLabel(record.updated_at)}</small></span>
-                    <span className="mcp-record-status"><CheckCircle2 size={15} /> {tr('Verified')}</span>
+                    <span className={'mcp-record-status ' + (record.provenance === 'guest_preview' ? 'preview' : '')}><CheckCircle2 size={15} /> {tr(record.provenance === 'guest_preview' ? 'Guest preview' : 'Verified')}</span>
                     <ChevronRight size={17} className="mcp-record-chevron" />
                   </button>
                 ))}
@@ -424,7 +453,7 @@ export default function DigitalMCPCard({
               <>
                 <div className="mcp-detail-top">
                   <div><span className="mcp-overline">{tr('DIGITAL RECORD')}</span><h2>{selected.data.mother_name || selected.data.child_name || tr('MCP Card')}</h2><p>{selected.card_number || tr('Card number not entered')} · {selected.centre_name || tr('Assigned centre')}</p></div>
-                  <span className="mcp-verified-pill"><CheckCircle2 size={15} /> {tr('Worker verified')}</span>
+                  <span className={'mcp-verified-pill ' + (selected.provenance === 'guest_preview' ? 'preview' : '')}><CheckCircle2 size={15} /> {tr(selected.provenance === 'guest_preview' ? 'Preview only' : 'Worker verified')}</span>
                 </div>
                 <div className="mcp-detail-facts">
                   <div><small>{tr('Record type')}</small><strong>{tr(selected.record_type === 'maternal' ? 'Maternal' : 'Child')}</strong></div>
@@ -447,7 +476,7 @@ export default function DigitalMCPCard({
                     if (!values.length) return null
                     return <section key={group}><h2>{group}</h2><table><tbody>{values.map((field) => <tr key={field.key}><th>{field.label}</th><td>{selected.data[field.key]}</td></tr>)}</tbody></table></section>
                   })}
-                  <p className="mcp-print-verification">Worker verified by {selected.verified_by_name || 'Field worker'} on {dateLabel(selected.verified_at)}.</p>
+                  <p className="mcp-print-verification">{selected.provenance === 'guest_preview' ? 'Guest session preview. Not an official worker-verified record.' : `Worker verified by ${selected.verified_by_name || 'Field worker'} on ${dateLabel(selected.verified_at)}.`}</p>
                   <small>For continuity of care. This record does not replace clinical assessment or the original MCP card.</small>
                 </div>
               </>
@@ -475,10 +504,11 @@ export default function DigitalMCPCard({
               )}
               <input ref={cameraRef} className="mcp-hidden-file" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" onChange={(event) => selectPhoto(event.target.files?.[0])} />
               <input ref={uploadRef} className="mcp-hidden-file" type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => selectPhoto(event.target.files?.[0])} />
-              <button className="mcp-extract-btn" disabled={!photo || extracting || readOnly || guest || !centreId} onClick={() => void runExtraction()}>{extracting ? <><Spinner /> {tr('Reading card image')}</> : <><ScanLine size={17} /> {tr('Extract text for review')}</>}</button>
-              <div className="mcp-privacy-note"><LockKeyhole size={15} /><span>{tr('The uploaded image is processed for extraction and is not retained as a stored medical record.')}</span></div>
-              {!centreId && !guest && <p className="mcp-setup-warning">{tr('This field-worker account has no centre assigned. Ask the district administrator to assign a centre before extracting or saving a card.')}</p>}
-              {guest && <p className="mcp-guest-note">{tr('Guest mode lets you preview the capture and form. Sign in with a field-worker account for OCR extraction and secure saving.')}</p>}
+              <label className="mcp-ocr-language"><span>{tr('Card language')}</span><select value={ocrLanguage} onChange={(event) => setOcrLanguage(event.target.value as 'auto' | 'eng' | 'hin' | 'mar')}><option value="auto">{tr('Auto · English, Hindi and Marathi')}</option><option value="eng">English</option><option value="hin">हिन्दी</option><option value="mar">मराठी</option></select></label>
+              <button className="mcp-extract-btn" disabled={!photo || extracting || readOnly || (!guest && !centreId)} onClick={() => void runExtraction()}>{extracting ? <><Spinner /> {tr('Reading card image')}</> : <><ScanLine size={17} /> {tr('Extract text for review')}</>}</button>
+              <div className="mcp-privacy-note"><LockKeyhole size={15} /><span>{tr('The uploaded image is processed in memory for OCR and is not retained. Extracted fields are suggestions and must be reviewed.')}</span></div>
+              {!centreId && !guest && <p className="mcp-setup-warning">{tr('This field-worker account has no centre assigned. Ask the district administrator to assign a centre before saving an official record. Guest and image preview remain available.')}</p>}
+              {guest && <p className="mcp-guest-note">{tr('No login is needed for camera capture, image upload, OCR extraction, editing or printing. Guest cards stay in this browser session. Official centre records require authenticated field-worker verification.')}</p>}
               {ocrText && <details className="mcp-ocr-text"><summary>{tr('View captured text')}</summary><pre>{ocrText}</pre></details>}
             </section>
 
@@ -492,14 +522,14 @@ export default function DigitalMCPCard({
                   return <label className={'mcp-input-field ' + (field.multiline ? 'wide' : '')} key={field.key}><span>{tr(field.label)}</span>{field.multiline ? <textarea rows={3} value={value} placeholder={field.hint ? tr(field.hint) : ''} onChange={(event) => changeField(field.key, event.target.value)} /> : <input value={value} placeholder={field.hint ? tr(field.hint) : ''} onChange={(event) => changeField(field.key, event.target.value)} />}{value.trim() && <button type="button" className={'mcp-verify-field ' + (verified ? 'checked' : '')} onClick={() => toggleVerified(field.key, !verified)}><Check size={13} /> {tr(verified ? 'Confirmed' : 'Confirm this field')}</button>}</label>
                 })}</div></section>)}
               </div>
-              <div className="mcp-verification-box"><div className="mcp-verification-title"><ShieldCheck size={20} /><div><strong>{tr('Worker verification')}</strong><p>{tr('Compare the digital details with the physical card and confirm every populated field before saving.')}</p></div></div><label className="mcp-confirm-line"><input type="checkbox" checked={workerConfirmed} onChange={(event) => setWorkerConfirmed(event.target.checked)} disabled={unverified.length > 0} /><span>{tr('I have checked the entered information against the physical MCP card and confirm it is ready to save.')}</span></label>{unverified.length > 0 && <small className="mcp-unverified-hint">{unverified.length} {tr('populated fields still need confirmation.')}</small>}</div>
+              <div className="mcp-verification-box"><div className="mcp-verification-title"><ShieldCheck size={20} /><div><strong>{tr(isLocal ? 'Preview review' : 'Worker verification')}</strong><p>{tr(isLocal ? 'Review every populated field against the card. This guest preview is not an official verified health record.' : 'Compare the digital details with the physical card and confirm every populated field before saving.')}</p></div></div><label className="mcp-confirm-line"><input type="checkbox" checked={workerConfirmed} onChange={(event) => setWorkerConfirmed(event.target.checked)} disabled={unverified.length > 0} /><span>{tr(isLocal ? 'I have reviewed the populated fields for this guest preview. I understand this does not verify an official health record.' : 'I have checked the entered information against the physical MCP card and confirm it is ready to save.')}</span></label>{unverified.length > 0 && <small className="mcp-unverified-hint">{unverified.length} {tr('populated fields still need confirmation.')}</small>}</div>
               <div className="mcp-save-row"><button className="mcp-cancel-btn" onClick={cancelDraft}>{tr('Cancel')}</button><button className="mcp-primary-btn" disabled={!canEdit || busy || !populated.length || unverified.length > 0 || !workerConfirmed} onClick={() => void saveCard()}>{busy ? <><Spinner /> {tr('Saving verified record')}</> : <><ShieldCheck size={17} /> {tr('Verify and save card')}</>}</button></div>
             </section>
           </div>
         </section>
       )}
 
-      <div className="mcp-footer-note"><ShieldCheck size={15} /> {tr('PoshanSetu stores only worker-confirmed details. The original physical card remains the source document.')}</div>
+      <div className="mcp-footer-note"><ShieldCheck size={15} /> {tr(guest ? 'Guest scans and previews are temporary. PoshanSetu stores official centre records only after authenticated field-worker verification. The original physical card remains the source document.' : 'PoshanSetu stores only worker-confirmed details. The original physical card remains the source document.')}</div>
     </div>
   )
 }

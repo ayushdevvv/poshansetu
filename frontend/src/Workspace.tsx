@@ -149,15 +149,7 @@ export default function Workspace({
       ],
     },
     { label: 'Digital MCP Card', icon: ScanHeart, panels: [['mcp-card', 'Digital MCP Card']] },
-    {
-      label: 'Care & referrals',
-      icon: HeartHandshake,
-      panels: [
-        ['actions', 'Actions & referrals'],
-        ['recovery', 'Referral & Recovery'],
-        ['care', 'Maternal care'],
-      ],
-    },
+    { label: 'Maternal & Child Care', icon: BookHeart, panels: [['care', 'Maternal & Child Care']] },
     {
       label: 'Centres',
       icon: MapPinned,
@@ -171,9 +163,8 @@ export default function Workspace({
   const worker: Group[] = [
     { label: 'Daily tasks', icon: CalendarCheck, panels: [['daily', 'Daily tasks']] },
     { label: 'Child reports', icon: Baby, panels: [['reports', 'Child reports']] },
-    { label: 'Maternal care', icon: BookHeart, panels: [['care', 'Maternal care']] },
+    { label: 'Maternal & Child Care', icon: BookHeart, panels: [['care', 'Maternal & Child Care']] },
     { label: 'Digital MCP Card', icon: ScanHeart, panels: [['mcp-card', 'Digital MCP Card']] },
-    { label: 'Referrals', icon: Hospital, panels: [['referrals', 'Referrals']] },
   ]
   const groups = isWorker ? worker : district
   const group = groups.find((g) => g.panels.some((p) => p[0] === page)) || groups[0]
@@ -236,8 +227,8 @@ export default function Workspace({
     if (/report|child|बच्च|रिपोर्ट|अहवाल|बालक|मुला/i.test(raw)) go('reports')
     else if (/mcp|digital card|मातृ|माता|mother child protection/i.test(raw)) go('mcp-card')
     else if (/maternal|pregnan|गर्भ|मातृ|माता/i.test(raw)) go('care')
-    else if (/refer|रेफ|संदर्भ/i.test(raw)) go('referrals')
-    else show('Try speaking again', 'Say briefing, child reports, maternal care or referrals.', 'info')
+    else if (/refer|रेफ|संदर्भ/i.test(raw)) go(isWorker ? 'daily' : 'care')
+    else show('Try speaking again', 'Say briefing, child reports, maternal care or referrals in Daily tasks.', 'info')
   }
   if (busy) return <PageLoading label={tr('Preparing your workspace')} />
   if (!overview && !isWorker)
@@ -261,14 +252,15 @@ export default function Workspace({
       centres={centres}
       startCentre={centre}
       fixedCentre={workerView}
-      openChild={
-        isWorker
-          ? (id) => {
-              sessionStorage.setItem('ps-report', String(id))
-              go('reports')
-            }
-          : undefined
-      }
+      openChild={(id) => {
+        if (isWorker) {
+          sessionStorage.setItem('ps-report', String(id))
+          go('reports')
+        } else {
+          sessionStorage.setItem('ps-district-child', String(id))
+          go('children')
+        }
+      }}
     />
   )
   const mcpCard = (
@@ -276,7 +268,7 @@ export default function Workspace({
       key={panel + centre}
       centreId={isWorker ? Number(centre) || undefined : undefined}
       guest={guest}
-      readOnly={!isWorker || (!guest && !['worker', 'asha', 'anm'].includes(user.role))}
+      readOnly={!guest && (!isWorker || !['worker', 'asha', 'anm'].includes(user.role))}
       onFieldWorkerAccess={() => (guest ? onSwitch('worker') : onSignIn())}
     />
   )
@@ -314,7 +306,10 @@ export default function Workspace({
   ) : panel === 'actions' ? (
     <ActionCentre actions={actions} referrals={referrals} onReload={refresh} />
   ) : panel === 'care' ? (
-    care
+    <div className="page-stack care-management-screen">
+      {care}
+      <ActionCentre actions={actions} referrals={referrals} onReload={refresh} />
+    </div>
   ) : panel === 'twin' ? (
     <TwinPage centres={centres} />
   ) : panel === 'simulation' ? (
@@ -396,6 +391,9 @@ export default function Workspace({
           <button
             onClick={() => {
               silence()
+              if (guest) {
+                try { sessionStorage.removeItem('ps-guest-mcp-previews') } catch {}
+              }
               onLogout()
             }}
           >
@@ -418,7 +416,7 @@ export default function Workspace({
               className="icon-button ps-bell"
               title={tr('Notifications')}
               aria-label={tr('Notifications')}
-              onClick={() => go(isWorker ? 'daily' : 'actions')}
+              onClick={() => go(isWorker ? 'daily' : 'care')}
             >
               <Bell size={18} />
             </button>
@@ -480,7 +478,7 @@ export default function Workspace({
           {isWorker && panel === 'daily' && (
             <div className="voice-nav">
               <Dictate label="Ask by voice" receive={voiceNav} translateToEnglish />
-              <small>{tr('Say briefing, child reports, maternal care or referrals.')}</small>
+              <small>{tr('Say briefing, child reports, maternal care or referrals in Daily tasks.')}</small>
             </div>
           )}
           <div key={panel} className={"ps-screen view-" + panel}>

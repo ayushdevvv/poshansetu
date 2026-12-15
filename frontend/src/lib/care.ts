@@ -18,6 +18,7 @@ export type Pregnancy = {
   assigned_to: Owner | null
   due: string | null
   revision: number
+  provenance?: string
   events: CareEvent[]
   pending?: boolean
 }
@@ -76,7 +77,7 @@ export function localCare(records: Pregnancy[], path: string, b: any, role: stri
     return record
   }
   const p = records.find((x) => x.id === path.split('/')[2])
-  if (!p || !p.assigned_to || p.revision !== b.revision)
+  if (!p || (!p.assigned_to && role !== 'admin') || p.revision !== b.revision)
     throw Error('This record has changed. Review the latest version.')
   if ((p.assigned_to !== role && role !== 'admin') || !services[role]?.includes(service))
     throw Error('This action is outside your assignment.')

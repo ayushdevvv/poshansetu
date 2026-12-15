@@ -5098,5 +5098,255 @@
     "Guest mode lets you preview the capture and form. Sign in with a field-worker account for OCR extraction and secure saving.",
     "गेस्ट मोड में आप फोटो और फॉर्म का पूर्वावलोकन कर सकते हैं। OCR और सुरक्षित सेव करने के लिए फील्ड वर्कर खाते से साइन इन करें।",
     "गेस्ट मोडमध्ये फोटो आणि फॉर्मचे पूर्वावलोकन करता येते. OCR आणि सुरक्षित जतनासाठी फील्ड वर्कर खात्यात साइन इन करा."
+  ],
+  "A continuous record from pregnancy through early childhood.": [
+    "A continuous record from pregnancy through early childhood.",
+    "गर्भावस्था से शुरुआती बचपन तक की निरंतर देखभाल का रिकॉर्ड।",
+    "गर्भधारणेपासून बालपणाच्या सुरुवातीपर्यंतची सलग काळजी नोंद."
+  ],
+  "Add Service Record": [
+    "Add Service Record",
+    "सेवा रिकॉर्ड जोड़ें",
+    "सेवा नोंद जोडा"
+  ],
+  "Antenatal reviews": [
+    "Antenatal reviews",
+    "प्रसवपूर्व जाँच",
+    "गर्भपूर्व तपासण्या"
+  ],
+  "Auto · English, Hindi and Marathi": [
+    "Auto · English, Hindi and Marathi",
+    "स्वचालित · अंग्रेज़ी, हिंदी और मराठी",
+    "स्वयंचलित · इंग्रजी, हिंदी आणि मराठी"
+  ],
+  "Card language": [
+    "Card language",
+    "कार्ड की भाषा",
+    "कार्डची भाषा"
+  ],
+  "Care Timeline": [
+    "Care Timeline",
+    "देखभाल समयरेखा",
+    "काळजी कालरेषा"
+  ],
+  "Care history will appear here": [
+    "Care history will appear here",
+    "देखभाल का इतिहास यहाँ दिखाई देगा",
+    "काळजीचा इतिहास येथे दिसेल"
+  ],
+  "Care in progress": [
+    "Care in progress",
+    "देखभाल जारी है",
+    "काळजी सुरू आहे"
+  ],
+  "Continuity of care": [
+    "Continuity of care",
+    "निरंतर देखभाल",
+    "सातत्यपूर्ण काळजी"
+  ],
+  "Documented immunisations": [
+    "Documented immunisations",
+    "दर्ज किए गए टीकाकरण",
+    "नोंदवलेली लसीकरणे"
+  ],
+  "Guest OCR enabled": [
+    "Guest OCR enabled",
+    "अतिथि OCR उपलब्ध",
+    "अतिथी OCR उपलब्ध"
+  ],
+  "Guest mode can capture, extract, edit and print a session-only preview without signing in. Official centre records still require a field worker to verify and save.": [
+    "Guest mode can capture, extract, edit and print a session-only preview without signing in. Official centre records still require a field worker to verify and save.",
+    "अतिथि मोड में बिना लॉगिन फोटो लेना, जानकारी निकालना, संपादित करना और सत्र का प्रीव्यू प्रिंट करना संभव है। आधिकारिक केंद्र रिकॉर्ड के लिए फील्ड वर्कर का सत्यापन और सेव करना आवश्यक है।",
+    "अतिथी मोडमध्ये लॉगिनशिवाय फोटो घेणे, माहिती काढणे, संपादित करणे आणि सत्रातील पूर्वावलोकन प्रिंट करणे शक्य आहे. अधिकृत केंद्र नोंदींसाठी क्षेत्रीय कर्मचाऱ्याचे सत्यापन आणि सेव करणे आवश्यक आहे."
+  ],
+  "Historical pregnancy completed": [
+    "Historical pregnancy completed",
+    "पिछली गर्भावस्था पूरी हुई",
+    "मागील गर्भधारणा पूर्ण"
+  ],
+  "Home visits": [
+    "Home visits",
+    "घर पर मुलाक़ातें",
+    "घरभेटी"
+  ],
+  "MATERNAL REGISTER": [
+    "MATERNAL REGISTER",
+    "मातृत्व रजिस्टर",
+    "मातृत्व नोंदवही"
+  ],
+  "Maternal & Child Care": [
+    "Maternal & Child Care",
+    "मातृ एवं शिशु देखभाल",
+    "माता व बालकांची काळजी"
+  ],
+  "Maternal Register": [
+    "Maternal Register",
+    "मातृत्व रजिस्टर",
+    "मातृत्व नोंदवही"
+  ],
+  "Most recent first · Append-only service history": [
+    "Most recent first · Append-only service history",
+    "सबसे नई प्रविष्टि पहले · सेवा इतिहास में बदलाव नहीं किया जाता",
+    "नवीनतम नोंद प्रथम · सेवांचा इतिहास जोडत राहणारा"
+  ],
+  "Next scheduled care activities": [
+    "Next scheduled care activities",
+    "अगली निर्धारित देखभाल गतिविधियाँ",
+    "पुढील नियोजित काळजी उपक्रम"
+  ],
+  "No login is needed for camera capture, image upload, OCR extraction, editing or printing. Guest cards stay in this browser session. Official centre records require authenticated field-worker verification.": [
+    "No login is needed for camera capture, image upload, OCR extraction, editing or printing. Guest cards stay in this browser session. Official centre records require authenticated field-worker verification.",
+    "कैमरा, इमेज अपलोड, OCR, संपादन या प्रिंट के लिए लॉगिन आवश्यक नहीं है। अतिथि कार्ड इसी ब्राउज़र सत्र में रहते हैं। आधिकारिक केंद्र रिकॉर्ड के लिए प्रमाणित फील्ड वर्कर का सत्यापन आवश्यक है।",
+    "कॅमेरा, प्रतिमा अपलोड, OCR, संपादन किंवा प्रिंटसाठी लॉगिनची गरज नाही. अतिथी कार्ड या ब्राउझर सत्रापुरतेच राहतात. अधिकृत केंद्र नोंदींसाठी प्रमाणित क्षेत्रीय कर्मचाऱ्याचे सत्यापन आवश्यक आहे."
+  ],
+  "No maternal records yet": [
+    "No maternal records yet",
+    "अभी कोई मातृत्व रिकॉर्ड नहीं है",
+    "अद्याप मातृत्व नोंदी नाहीत"
+  ],
+  "No records": [
+    "No records",
+    "कोई रिकॉर्ड नहीं",
+    "नोंदी नाहीत"
+  ],
+  "No scheduled follow-ups in this register.": [
+    "No scheduled follow-ups in this register.",
+    "इस रजिस्टर में कोई अगली मुलाक़ात निर्धारित नहीं है।",
+    "या नोंदवहीत पुढील भेट नियोजित नाही."
+  ],
+  "Not recorded": [
+    "Not recorded",
+    "दर्ज नहीं है",
+    "नोंद नाही"
+  ],
+  "Pregnancy registration": [
+    "Pregnancy registration",
+    "गर्भावस्था पंजीकरण",
+    "गर्भधारणा नोंदणी"
+  ],
+  "Pseudonymous maternal and child care records": [
+    "Pseudonymous maternal and child care records",
+    "छद्म पहचान वाले मातृ एवं शिशु देखभाल रिकॉर्ड",
+    "टोपण ओळख असलेल्या माता व बालक काळजी नोंदी"
+  ],
+  "Record a maternal service to build the timeline.": [
+    "Record a maternal service to build the timeline.",
+    "समयरेखा बनाने के लिए मातृ सेवा दर्ज करें।",
+    "कालरेषा तयार करण्यासाठी मातृ सेवा नोंदवा."
+  ],
+  "Recorded service events": [
+    "Recorded service events",
+    "दर्ज की गई सेवा घटनाएँ",
+    "नोंदवलेल्या सेवा घटना"
+  ],
+  "Register a pregnancy to begin a continuous care history.": [
+    "Register a pregnancy to begin a continuous care history.",
+    "निरंतर देखभाल इतिहास शुरू करने के लिए गर्भावस्था दर्ज करें।",
+    "सलग काळजी इतिहास सुरू करण्यासाठी गर्भधारणेची नोंद करा."
+  ],
+  "Revision History": [
+    "Revision History",
+    "संशोधन इतिहास",
+    "बदलांचा इतिहास"
+  ],
+  "Revision history": [
+    "Revision history",
+    "संशोधन इतिहास",
+    "बदलांचा इतिहास"
+  ],
+  "Schedule Follow-up": [
+    "Schedule Follow-up",
+    "अगली मुलाक़ात तय करें",
+    "पुढील भेट नियोजित करा"
+  ],
+  "Select maternal record": [
+    "Select maternal record",
+    "मातृत्व रिकॉर्ड चुनें",
+    "मातृत्व नोंद निवडा"
+  ],
+  "Service recorded": [
+    "Service recorded",
+    "सेवा दर्ज की गई",
+    "सेवा नोंदवली"
+  ],
+  "Session preview and print": [
+    "Session preview and print",
+    "सत्र प्रीव्यू और प्रिंट",
+    "सत्र पूर्वावलोकन आणि प्रिंट"
+  ],
+  "The uploaded image is processed in memory for OCR and is not retained. Extracted fields are suggestions and must be reviewed.": [
+    "The uploaded image is processed in memory for OCR and is not retained. Extracted fields are suggestions and must be reviewed.",
+    "अपलोड की गई छवि को OCR के लिए मेमोरी में प्रोसेस किया जाता है और सुरक्षित नहीं रखा जाता। निकाले गए फ़ील्ड सुझाव हैं, जिनकी समीक्षा आवश्यक है।",
+    "अपलोड केलेली प्रतिमा OCR साठी मेमरीमध्ये प्रक्रिया केली जाते आणि जतन केली जात नाही. काढलेली फील्ड ही सूचना आहेत; त्यांची पडताळणी आवश्यक आहे."
+  ],
+  "This field-worker account has no centre assigned. Ask the district administrator to assign a centre before saving an official record. Guest and image preview remain available.": [
+    "This field-worker account has no centre assigned. Ask the district administrator to assign a centre before saving an official record. Guest and image preview remain available.",
+    "इस फील्ड वर्कर खाते को कोई केंद्र आवंटित नहीं है। आधिकारिक रिकॉर्ड सेव करने से पहले जिला प्रशासक से केंद्र आवंटित करवाएँ। अतिथि और छवि प्रीव्यू उपलब्ध हैं।",
+    "या क्षेत्रीय कर्मचारी खात्याला केंद्र नियुक्त केलेले नाही. अधिकृत नोंद सेव करण्यापूर्वी जिल्हा प्रशासकाकडून केंद्र नियुक्त करून घ्या. अतिथी आणि प्रतिमा पूर्वावलोकन उपलब्ध आहे."
+  ],
+  "Upcoming Follow-ups": [
+    "Upcoming Follow-ups",
+    "आगामी अनुवर्ती मुलाक़ातें",
+    "आगामी पाठपुरावा भेटी"
+  ],
+  "View Child Profile": [
+    "View Child Profile",
+    "बच्चे की प्रोफ़ाइल देखें",
+    "बालकाची प्रोफाइल पहा"
+  ],
+  "View Revision History": [
+    "View Revision History",
+    "संशोधन इतिहास देखें",
+    "बदलांचा इतिहास पहा"
+  ],
+  "documented": [
+    "documented",
+    "दर्ज",
+    "नोंदवले"
+  ],
+  "Preview review": [
+    "Preview review",
+    "प्रीव्यू की समीक्षा",
+    "पूर्वावलोकन तपासणी"
+  ],
+  "Guest preview": [
+    "Guest preview",
+    "अतिथि प्रीव्यू",
+    "अतिथी पूर्वावलोकन"
+  ],
+  "Preview only": [
+    "Preview only",
+    "केवल प्रीव्यू",
+    "फक्त पूर्वावलोकन"
+  ],
+  "I have reviewed the populated fields for this guest preview. I understand this does not verify an official health record.": [
+    "I have reviewed the populated fields for this guest preview. I understand this does not verify an official health record.",
+    "मैंने इस अतिथि प्रीव्यू के सभी भरे हुए फ़ील्ड देख लिए हैं। मैं समझता/समझती हूँ कि इससे आधिकारिक स्वास्थ्य रिकॉर्ड का सत्यापन नहीं होता।",
+    "मी या अतिथी पूर्वावलोकनातील भरलेली सर्व फील्ड तपासली आहेत. यामुळे अधिकृत आरोग्य नोंदीचे सत्यापन होत नाही, हे मला समजते."
+  ],
+  "Review every populated field against the card. This guest preview is not an official verified health record.": [
+    "Review every populated field against the card. This guest preview is not an official verified health record.",
+    "कार्ड से हर भरे हुए फ़ील्ड की तुलना करें। यह अतिथि प्रीव्यू आधिकारिक सत्यापित स्वास्थ्य रिकॉर्ड नहीं है।",
+    "कार्डशी प्रत्येक भरलेले फील्ड तपासा. हे अतिथी पूर्वावलोकन अधिकृत सत्यापित आरोग्य नोंद नाही."
+  ],
+  "Save guest preview": [
+    "Save guest preview",
+    "अतिथि प्रीव्यू सेव करें",
+    "अतिथी पूर्वावलोकन जतन करा"
+  ],
+  "Guest session preview. Not an official worker-verified record.": [
+    "Guest session preview. Not an official worker-verified record.",
+    "अतिथि सत्र का प्रीव्यू। यह फील्ड वर्कर द्वारा सत्यापित आधिकारिक रिकॉर्ड नहीं है।",
+    "अतिथी सत्राचे पूर्वावलोकन. ही क्षेत्रीय कर्मचाऱ्याने सत्यापित केलेली अधिकृत नोंद नाही."
+  ],
+  "Guest scans and previews are temporary. PoshanSetu stores official centre records only after authenticated field-worker verification. The original physical card remains the source document.": [
+    "Guest scans and previews are temporary. PoshanSetu stores official centre records only after authenticated field-worker verification. The original physical card remains the source document.",
+    "अतिथि स्कैन और प्रीव्यू अस्थायी हैं। PoshanSetu आधिकारिक केंद्र रिकॉर्ड केवल प्रमाणित फील्ड वर्कर के सत्यापन के बाद सेव करता है। मूल भौतिक कार्ड ही स्रोत दस्तावेज़ रहता है।",
+    "अतिथी स्कॅन आणि पूर्वावलोकने तात्पुरती असतात. प्रमाणित क्षेत्रीय कर्मचाऱ्याच्या सत्यापनानंतरच PoshanSetu अधिकृत केंद्र नोंदी जतन करते. मूळ भौतिक कार्ड हाच स्रोत दस्तऐवज राहतो."
+  ],
+  "Say briefing, child reports, maternal care or referrals in Daily tasks.": [
+    "Say briefing, child reports, maternal care or referrals in Daily tasks.",
+    "डेली टास्क में सारांश, बच्चों की रिपोर्ट, मातृ देखभाल या रेफरल बोलें।",
+    "दैनंदिन कामांमध्ये आढावा, बालकांचे अहवाल, माता सेवा किंवा संदर्भ बोला."
   ]
 }

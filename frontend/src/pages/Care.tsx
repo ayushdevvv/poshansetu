@@ -10,6 +10,11 @@ import {
   ClipboardList,
   HeartHandshake,
   X,
+  HeartPulse,
+  Baby,
+  History,
+  CalendarCheck,
+  Check,
 } from 'lucide-react'
 import { api } from '../lib/api'
 import { tr } from '../lib/language'
@@ -47,6 +52,7 @@ function CareForm({
   record,
   onClose,
   done,
+  initialService,
 }: {
   role: string
   centre: number
@@ -54,10 +60,11 @@ function CareForm({
   record?: Pregnancy
   onClose: () => void
   done: (id: string) => void
+  initialService?: string
 }) {
   const [note, setNote] = useState('')
   const available = services[role],
-    [service, setService] = useState(record ? available[0] : 'registration')
+    [service, setService] = useState(record ? (initialService && available.includes(initialService) ? initialService : available[0]) : 'registration')
   const [when, setWhen] = useState(isoDay()),
     [busy, setBusy] = useState(false)
   const { show } = useToast()
@@ -247,7 +254,9 @@ export default function Care({
     [filter, setFilter] = useState(daily ? 'mine' : 'all'),
     [query, setQuery] = useState(''),
     [version, setVersion] = useState(0),
-    [working, setWorking] = useState(false)
+    [working, setWorking] = useState(false),
+    [formService, setFormService] = useState<string | undefined>(),
+    [revisionOpen, setRevisionOpen] = useState(false)
   const { show } = useToast()
   const reload = () => setVersion((v) => v + 1)
   useEffect(() => {
@@ -296,7 +305,7 @@ export default function Care({
     .sort((a, b) => (a.due || 'z').localeCompare(b.due || 'z'))
   const item = visible.find((p) => p.id === selected) || visible[0]
   const linked = data.children.find((c) => c.id === item?.child_id)
-  const canAct = item?.assigned_to && (role === 'admin' || item.assigned_to === role)
+  const canAct = !!item && (role === 'admin' || item.assigned_to === role)
   const referrals = data.referrals.filter((r) =>
     role === 'asha'
       ? r.status === 'acknowledged'
@@ -325,6 +334,92 @@ export default function Care({
       setWorking(false)
     }
   }
+  if (!daily && !referralsOnly) {
+    const events = item ? [...item.events].sort((a, b) => b.performed_on.localeCompare(a.performed_on)) : []
+    const eventCount = (service: string) => item?.events.filter((event) => event.service === service).length || 0
+    const registration = item?.events.find((event) => event.service === 'registration')
+    const upcoming = rows
+      .filter((record) => !!record.assigned_to && !!record.due && record.due >= isoDay())
+      .sort((a, b) => String(a.due).localeCompare(String(b.due)))
+      .slice(0, 4)
+    const dateText = (value?: string | null) => {
+      if (!value) return '—'
+      const parsed = new Date(value + (value.length === 10 ? 'T00:00:00' : ''))
+      return Number.isNaN(parsed.valueOf()) ? value : parsed.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+    }
+    const statusText = item?.assigned_to ? tr('Care in progress') : tr('Historical pregnancy completed')
+    return (
+      <div className="care-page care-reference-page">
+        <header className="care-reference-header">
+          <div>
+            <div className="care-reference-eyebrow"><span /> {tr('NUTRITION INTELLIGENCE')}</div>
+            <h1>{tr('Maternal & Child Care')}</h1>
+            <p>{tr('A continuous record from pregnancy through early childhood.')}</p>
+          </div>
+          <div className="care-reference-actions">
+            {!user.centre_id && !fixedCentre && <select className="care-centre-select" aria-label={tr('Choose centre')} value={centre} onChange={(event) => { setData(undefined); setCentre(Number(event.target.value)); select('') }}>{centres.map((site) => <option key={site.id} value={site.id}>{tr(site.name)}</option>)}</select>}
+            <button className="care-reference-button secondary" disabled={!item || !canAct} onClick={() => { if (item) { setFormService('follow_up'); setForm(item) } }}><CalendarCheck size={17} /> {tr('Schedule Follow-up')}</button>
+            <button className="care-reference-button primary" disabled={!item || !canAct} onClick={() => { if (item) { setFormService(undefined); setForm(item) } }}><Plus size={18} /> {tr('Add Service Record')}</button>
+            {!rows.length && services[role] && <button className="care-reference-button primary" onClick={() => { setFormService(undefined); setForm('new') }}><Plus size={18} /> {tr('Register pregnancy')}</button>}
+          </div>
+        </header>
+
+        <div className="care-reference-layout">
+          <div className="care-reference-left">
+            <section className="panel care-register-card">
+              <div className="care-reference-card-heading">
+                <div><h2>{tr('Maternal Register')}</h2><p>{tr('Pseudonymous maternal and child care records')}</p></div>
+                <select aria-label={tr('Select maternal record')} value={item?.id || ''} onChange={(event) => select(event.target.value)} disabled={!visible.length}>
+                  {visible.length ? visible.map((record) => <option key={record.id} value={record.id}>{record.code}</option>) : <option value="">{tr('No records')}</option>}
+                </select>
+              </div>
+              {item ? <>
+                <div className="care-register-identity">
+                  <span className="care-register-icon"><HeartPulse size={25} /></span>
+                  <div><strong>{item.code}</strong><small>{tr('Linked child')} · {linked?.pseudonymous_id || '—'} · {tr(data.centre)}</small></div>
+                </div>
+                <span className={'care-register-status ' + (item.assigned_to ? 'active' : '')}>{statusText}</span>
+                <div className="care-register-facts">
+                  <div><span>{tr('Pregnancy registration')}</span><strong>{dateText(item.registered_on || registration?.performed_on)}</strong></div>
+                  <div><span>{tr('Expected delivery')}</span><strong>{dateText(item.expected_on)}</strong></div>
+                  <div><span>{tr('Antenatal reviews')}</span><strong>{eventCount('review')} {tr('documented')}</strong></div>
+                  <div><span>{tr('Nutrition services')}</span><strong>{eventCount('nutrition')} {tr('documented')}</strong></div>
+                  <div><span>{tr('Home visits')}</span><strong>{eventCount('home_visit')} {tr('documented')}</strong></div>
+                  <div><span>{tr('Documented immunisations')}</span><strong>{eventCount('immunisation') ? `${eventCount('immunisation')} ${tr('documented')}` : tr('Not recorded')}</strong></div>
+                </div>
+                <div className="care-register-actions">
+                  <button disabled={!linked || !openChild} onClick={() => linked && openChild?.(linked.id)}><Baby size={16} /> {tr('View Child Profile')}</button>
+                  <button onClick={() => setRevisionOpen(true)}><History size={16} /> {tr('View Revision History')}</button>
+                </div>
+              </> : <div className="care-reference-empty"><HeartPulse size={28} /><h3>{tr('No maternal records yet')}</h3><p>{tr('Register a pregnancy to begin a continuous care history.')}</p>{services[role] && <button className="care-reference-button primary" onClick={() => { setFormService(undefined); setForm('new') }}><Plus size={17} /> {tr('Register pregnancy')}</button>}</div>}
+            </section>
+
+            <section className="panel care-upcoming-card">
+              <div className="care-reference-card-heading"><div><h2>{tr('Upcoming Follow-ups')}</h2><p>{tr('Next scheduled care activities')}</p></div><span className="care-upcoming-count">{upcoming.length}</span></div>
+              {upcoming.length ? <div className="care-upcoming-list">{upcoming.map((record) => <button key={record.id} onClick={() => { select(record.id); setFilter('all'); setQuery('') }}><span><CalendarCheck size={17} /><strong>{record.code}</strong><small>{tr(roles[record.assigned_to || 'worker'])} · {dateText(record.due)}</small></span><span>{tr('View')} <ArrowRight size={15} /></span></button>)}</div> : <div className="care-upcoming-empty"><Check size={17} /> {tr('No scheduled follow-ups in this register.')}</div>}
+            </section>
+          </div>
+
+          <section className="panel care-timeline-card">
+            <div className="care-reference-card-heading">
+              <div><h2>{tr('Care Timeline')}</h2><p>{tr('Most recent first · Append-only service history')}</p></div>
+              <span className="care-continuity-pill">{tr('Continuity of care')}</span>
+            </div>
+            {item && events.length ? <div className="care-reference-timeline">{events.map((event, index) => <article className="care-reference-event" key={`${event.service}-${event.performed_on}-${index}`}>
+              <span className="care-reference-event-mark"><Check size={13} /></span>
+              <div className="care-reference-event-copy"><strong>{tr(labels[event.service] || event.service)}</strong><p>{event.note || (event.assigned_to ? `${tr(roles[event.assigned_to])} · ${dateText(event.due)}` : tr('Service recorded'))}</p>{event.assigned_to && event.due && <small>{tr('Next')} · {tr(roles[event.assigned_to])} · {dateText(event.due)}</small>}</div>
+              <time>{dateText(event.performed_on)}</time>
+            </article>)}</div> : <div className="care-reference-empty"><CalendarDays size={28} /><h3>{tr('Care history will appear here')}</h3><p>{tr('Record a maternal service to build the timeline.')}</p></div>}
+          </section>
+        </div>
+
+        {revisionOpen && item && <div className="modal-backdrop" onClick={() => setRevisionOpen(false)}><section className="modal-card care-revision-modal" role="dialog" aria-modal="true" aria-label={tr('Revision history')} onClick={(event) => event.stopPropagation()}><div className="modal-head"><div><small>{tr('MATERNAL REGISTER')}</small><h2>{tr('Revision History')} · {item.code}</h2><p>{tr('Recorded service events')} · {item.revision}</p></div><button className="icon-button" onClick={() => setRevisionOpen(false)} aria-label={tr('Close')}><X size={18}/></button></div><Timeline record={item}/></section></div>}
+
+        {form && <CareForm role={role} centre={centre} data={data} record={form === 'new' ? undefined : form} initialService={formService} onClose={() => setForm(undefined)} done={(id) => { setForm(undefined); setFormService(undefined); select(id); setFilter('all'); setQuery(''); reload() }} />}
+      </div>
+    )
+  }
+
   return (
     <div className="page-stack care-page">
       {!referralsOnly && (
@@ -535,9 +630,11 @@ export default function Care({
           centre={centre}
           data={data}
           record={form === 'new' ? undefined : form}
+          initialService={formService}
           onClose={() => setForm(undefined)}
           done={(id) => {
             setForm(undefined)
+            setFormService(undefined)
             select(id)
             setFilter(daily ? 'mine' : 'all')
             setQuery('')

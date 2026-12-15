@@ -277,6 +277,15 @@ export function ChildDirectory({ children, onReload }: { children: Child[]; onRe
       if (ticket === request.current) setForecastLoading(false)
     }
   }
+  useEffect(() => {
+    const target = Number(sessionStorage.getItem('ps-district-child') || 0)
+    if (!target) return
+    const child = children.find((entry) => entry.id === target)
+    if (child) {
+      sessionStorage.removeItem('ps-district-child')
+      void getForecast(child)
+    }
+  }, [children])
   return (
     <div className="page-stack">
       <div className="welcome-row">

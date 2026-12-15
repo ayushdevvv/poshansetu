@@ -131,6 +131,23 @@ def test_all_roles_and_handoff(world):
     assert call("anm", "POST", url, event(7, "review", "worker")).status_code == 409
 
 
+def test_admin_can_reopen_completed_record_for_child_follow_up(world):
+    call, _ = world
+    p = registration()
+    assert call("worker", "POST", "/care", p).status_code == 200
+    url = "/care/" + p["id"] + "/events"
+    handoff = call("asha", "POST", url, event(1, "home_visit", "anm"))
+    assert handoff.status_code == 200, handoff.text
+    closed = call("anm", "POST", url, event(2, "close", None))
+    assert closed.status_code == 200, closed.text
+    assert closed.json()["assigned_to"] is None
+
+    reopened = call("admin", "POST", url, event(3, "follow_up", "asha"))
+    assert reopened.status_code == 200, reopened.text
+    assert reopened.json()["assigned_to"] == "asha"
+    assert reopened.json()["revision"] == 4
+
+
 def test_scope_and_capabilities(world):
     call, _ = world
     assert call("anonymous", "GET", "/care?centre_id=1").status_code == 401

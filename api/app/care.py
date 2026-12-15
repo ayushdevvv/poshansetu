@@ -234,7 +234,7 @@ def add_service(db, user, key, b):
         raise HTTPException(404, "Pregnancy record not found.")
     check(db, user, p.centre_id)
     conflict(
-        not p.assigned_to or p.revision != b.revision,
+        (not p.assigned_to and user.role != "admin") or p.revision != b.revision,
         latest={
             "code": p.code,
             "service": p.events[-1].service,

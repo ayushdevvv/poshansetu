@@ -4,10 +4,11 @@ import json
 import re
 from collections import defaultdict, deque
 from datetime import datetime
+import time
 from io import BytesIO
 from uuid import uuid4
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -28,7 +29,9 @@ ALLOWED_FIELDS = {
     "child_sex", "birth_weight", "birth_details", "breastfeeding_guidance",
     "immunisation_history", "nutrition_services", "follow_up_records",
 }
-OCR_ATTEMPTS: dict[int, deque] = defaultdict(deque)
+OCR_ATTEMPTS: dict[str, deque] = defaultdict(deque)
+OCR_WINDOW_SECONDS = 600
+OCR_REQUEST_LIMIT = 12
 MAX_IMAGE_BYTES = 8 * 1024 * 1024
 
 
@@ -222,32 +225,43 @@ def update_mcp_card(
     return _card_out(card, db)
 
 
-@router.post("/mcp-cards/extract")
+@router.post("/public/mcp-cards/extract")
+@router.post("/mcp-cards/extract", include_in_schema=False)
 async def extract_mcp_card(
-    centre_id: int = Form(...),
+    request: Request,
     record_type: str = Form(...),
+    language: str = Form("auto"),
     image: UploadFile = File(...),
-    db: Session = Depends(get_db),
-    user: User = Depends(current_user),
 ):
-    if user.role not in FIELD_ROLES:
-        raise HTTPException(403, "Sign in with a field-worker account to extract card details.")
-    _scope(db, user, centre_id)
+    """Run transient OCR for guests and signed-in users; never save the image or OCR result."""
     if record_type not in {"maternal", "child"}:
         raise HTTPException(422, "Choose a maternal or child card.")
-    attempts = OCR_ATTEMPTS[user.id]
-    now = datetime.utcnow().timestamp()
-    while attempts and attempts[0] < now - 600:
+    language_map = {
+        "auto": ("eng", "hin", "mar"),
+        "eng": ("eng",),
+        "hin": ("hin",),
+        "mar": ("mar",),
+    }
+    if language not in language_map:
+        raise HTTPException(422, "Choose English, Hindi, Marathi or automatic language selection.")
+
+    # Public OCR is intentionally separate from record access. A short per-client
+    # limit protects CPU while allowing a guest demonstrator to scan without login.
+    ip = request.client.host if request.client else "unknown"
+    attempts = OCR_ATTEMPTS[ip]
+    now = time.time()
+    while attempts and attempts[0] < now - OCR_WINDOW_SECONDS:
         attempts.popleft()
-    if len(attempts) >= 12:
+    if len(attempts) >= OCR_REQUEST_LIMIT:
         raise HTTPException(429, "Too many card scans. Try again in a few minutes.")
-    attempts.append(now)
+
     content_type = (image.content_type or "").lower()
     if content_type not in {"image/jpeg", "image/png", "image/webp", "image/tiff"}:
         raise HTTPException(415, "Upload a JPG, PNG, WEBP or TIFF card image.")
     raw = await image.read(MAX_IMAGE_BYTES + 1)
     if not raw or len(raw) > MAX_IMAGE_BYTES:
         raise HTTPException(413, "The image must be smaller than 8 MB.")
+
     try:
         from PIL import Image, ImageOps
         import pytesseract
@@ -259,15 +273,19 @@ async def extract_mcp_card(
             raise ValueError("Image dimensions are too large.")
     except ImportError:
         raise HTTPException(503, "Card extraction is not configured on this server. Use manual entry or contact the administrator.")
-    except HTTPException:
-        raise
     except Exception:
         raise HTTPException(422, "The uploaded file is not a readable image.")
+
+    # Count only an image that passed validation. OCR itself is performed in
+    # memory and the original bytes are discarded when the request completes.
+    attempts.append(now)
     try:
         available = set(pytesseract.get_languages(config=""))
-        preferred = [code for code in ("eng", "hin", "mar") if code in available]
+        preferred = [code for code in language_map[language] if code in available]
         if not preferred:
-            raise HTTPException(503, "No supported OCR language packs are installed on this server.")
+            names = {"eng": "English", "hin": "Hindi", "mar": "Marathi"}
+            requested = ", ".join(names[c] for c in language_map[language])
+            raise HTTPException(503, f"The requested OCR language pack is not installed: {requested}.")
         text = pytesseract.image_to_string(picture, lang="+".join(preferred), config="--psm 6")
     except HTTPException:
         raise
@@ -280,4 +298,5 @@ async def extract_mcp_card(
         "language_packs": preferred,
         "requires_worker_review": True,
         "image_retained": False,
+        "persistent": False,
     }
