@@ -1,4 +1,14 @@
-import { Guide, Listen, Briefing } from '../components/Voice'
+import Reports, { Place } from './Reports'
+import {
+  Guide,
+  Listen,
+  Briefing,
+  Dictate,
+  spokenNumber,
+  silence,
+  spell,
+  sayDate,
+} from '../components/Voice'
 import { isoDay, nextStep, type Register } from '../lib/care'
 import { tr } from '../lib/language'
 import { FormEvent, useEffect, useState } from 'react'
@@ -17,7 +27,7 @@ import { Button } from '../components/Feedback'
 import Empty from '../components/Empty'
 import type { Action, Child, Referral } from '../lib/types'
 
-type WorkerData = {
+export type WorkerData = {
   centre: { id: number; code: string; name: string; district: string; block: string; provenance: string }
   children: Child[]
   actions: Action[]
@@ -28,11 +38,21 @@ export default function WorkerWorkspace({
   onReload,
   centreId,
   openCare,
+  page,
+  readOnly = false,
+  go,
 }: {
   openCare: () => void
+  page: string
+  readOnly?: boolean
+  go: (page: string) => void
   onReload?: () => void
   centreId?: string
 }) {
+  const [focus, setFocus] = useState(() => Number(sessionStorage.getItem('ps-report')))
+  useEffect(() => {
+    sessionStorage.removeItem('ps-report')
+  }, [])
   const [data, setData] = useState<WorkerData | null>(null),
     [loading, setLoading] = useState(true),
     [selected, setSelected] = useState<Child | null>(null),
@@ -60,11 +80,13 @@ export default function WorkerWorkspace({
     }
   }
   async function load() {
-    setLoading(true)
+    if (!data) setLoading(true)
     try {
       setData(
         await api<WorkerData>(
-          '/worker/overview' + (centreId ? '?centre_id=' + encodeURIComponent(centreId) : ''),
+          readOnly
+            ? '/worker/reports'
+            : '/worker/overview' + (centreId ? '?centre_id=' + encodeURIComponent(centreId) : ''),
         ),
       )
     } catch (e: any) {
@@ -105,6 +127,8 @@ export default function WorkerWorkspace({
       saved?.queued
         ? show('Saved on device')
         : show('Measurement saved', 'Any follow-up flag will be reviewed by the responsible team.')
+      setFocus(selected.id)
+      setEstimate(null)
       setShowForm(false)
       setWeight('')
       setHeight('')
@@ -189,269 +213,254 @@ export default function WorkerWorkspace({
     )
   return (
     <div className="page-stack">
-      <div className="welcome-row">
-        <div>
-          <div className="eyebrow">
-            {tr('ANGANWADI WORKSPACE ·')}
-            {data.centre.code}
+      {page === 'daily' && (
+        <>
+          <div className="welcome-row">
+            <div>
+              <div className="eyebrow">
+                {tr('ANGANWADI WORKSPACE ·')} {data.centre.code}
+              </div>
+              <h1>{tr('Your daily view')}</h1>
+            </div>
           </div>
-          <h1>{tr('Your daily view')}</h1>
-          <p className="muted">
-            {tr(data.centre.name)} · {tr(data.centre.block)}, {tr(data.centre.district)}
-          </p>
-        </div>
-        <div className="button-row worker-head-actions">
-          <span className="source-label">
-            {data.centre.provenance === 'synthetic_demo' ? tr('Demo workspace') : tr('Assigned centre')}
-          </span>
-          <Button
-            variant="secondary"
-            onClick={() => setShowReferral(true)}
-            disabled={!data.children.length}
-          >
-            <Plus size={14} /> {tr('New referral')}
-          </Button>
-        </div>
-      </div>
-      <Briefing
-        tasks={data.actions.length + careTasks.length}
-        refs={data.referrals.length}
-        due={
-          data.actions.filter((a) => a.due_at && a.due_at.slice(0, 10) <= isoDay()).length +
-          careTasks.filter((c) => c.due && c.due <= isoDay()).length
-        }
-      />
-      {careTasks.length > 0 && (
-        <section className="panel">
-          <div className="care-line spread">
-            <h3>{tr('Maternal care')}</h3>
-            <Button variant="secondary" onClick={openCare}>
-              {tr('Record service')}
+          <Place centre={data.centre} />
+          <Briefing
+            tasks={data.actions.length + careTasks.length}
+            refs={data.referrals.length}
+            due={
+              data.actions.filter((a) => a.due_at && a.due_at.slice(0, 10) <= isoDay()).length +
+              careTasks.filter((c) => c.due && c.due <= isoDay()).length
+            }
+          />
+          {careTasks.length > 0 && (
+            <section className="panel">
+              <div className="care-line spread">
+                <h3>{tr('Maternal care')}</h3>
+                <Button variant="secondary" onClick={openCare}>
+                  {tr('Record service')}
+                </Button>
+              </div>
+              {careTasks.map((p) => (
+                <div key={p.id} className="care-line spread queue-row">
+                  <span>
+                    <strong>{p.code}</strong> · {tr('Next follow-up')} · {p.due}
+                  </span>
+                  <Listen
+                    label="Task instructions"
+                    parts={[
+                      'mat',
+                      ...spell(p.code),
+                      'food',
+                      ...(p.due ? ['next' as const, ...sayDate(p.due)] : []),
+                    ]}
+                  />
+                </div>
+              ))}
+            </section>
+          )}
+          <div className="care-line">
+            <Button onClick={() => go('reports')}>
+              <Ruler size={17} />
+              {tr('Child reports')} · {data.children.length}
+            </Button>
+            <Button variant="secondary" onClick={() => go('referrals')}>
+              <HeartHandshake size={17} />
+              {tr('Open referrals')} · {data.referrals.length}
+            </Button>
+            <Button
+              variant="secondary"
+              onClick={() => {
+                setReferralChild('')
+                setShowReferral(true)
+              }}
+              disabled={!data.children.length}
+            >
+              <Plus size={15} />
+              {tr('New referral')}
             </Button>
           </div>
-          {careTasks.map((p) => (
-            <div key={p.id} className="care-line spread queue-row">
-              <span>
-                <strong>{p.code}</strong> · {tr('Next follow-up')} · {p.due}
-              </span>
-              <Listen label="Task instructions" parts={['food']} />
-            </div>
-          ))}
-        </section>
-      )}
-      <div className="kpi-grid three">
-        <div className="kpi-card">
-          <span>{tr('Children in register')}</span>
-          <strong>{data.children.length}</strong>
-          <small>{tr('Active pseudonymous records')}</small>
-        </div>
-        <div className="kpi-card">
-          <span>{tr('Pending tasks')}</span>
-          <strong>{data.actions.length + careTasks.length}</strong>
-          <small>{tr('Assigned follow-ups')}</small>
-        </div>
-        <div className="kpi-card">
-          <span>{tr('Open referrals')}</span>
-          <strong>{data.referrals.length}</strong>
-          <small>{tr('Awaiting update or closure')}</small>
-        </div>
-      </div>
-      <section className="panel">
-        <div className="panel-head">
-          <div>
-            <h3>{tr("Today's follow-ups")}</h3>
-            <p>{tr('Work that has been assigned to your centre')}</p>
-          </div>
-          <CalendarCheck size={18} />
-        </div>
-        {data.actions.length ? (
-          data.actions.map((a) => (
-            <div className="work-row" key={a.id}>
-              <span className={`severity-icon ${a.severity}`}>
-                <ClipboardList size={17} />
-              </span>
-              <div className="work-copy">
-                <strong>{tr(a.title)}</strong>
-                <span>
-                  {a.child_code} {tr('· Due')}
-                  {a.due_at
-                    ? new Date(a.due_at).toLocaleDateString(document.documentElement.lang + '-IN')
-                    : tr('not set')}
-                </span>
-                <small>{tr(a.description)}</small>
+          <section className="panel">
+            <div className="panel-head">
+              <div>
+                <h3>{tr("Today's follow-ups")}</h3>
+                <p>{tr('Work that has been assigned to your centre')}</p>
               </div>
-              <div className="work-actions">
-                <span className={`status-pill ${a.status === 'completed' ? 'good' : 'watch'}`}>
-                  {tr(a.status)}
-                </span>
-                {a.status !== 'completed' && <Listen parts={['check']} />}{' '}
-                {a.status !== 'completed' && (
-                  <Button variant="secondary" onClick={() => updateAction(a, 'completed')}>
-                    <CheckCircle2 size={14} /> {tr('Complete')}
-                  </Button>
-                )}
-              </div>
+              <CalendarCheck size={18} />
             </div>
-          ))
-        ) : (
-          <Empty
-            title={tr('No pending tasks')}
-            body={tr('Any new follow-up assigned to your centre will appear here.')}
-          />
-        )}
-      </section>
-      <section className="panel">
-        <div className="panel-head">
-          <div>
-            <h3>{tr('Child register')}</h3>
-            <p>{tr('Record a measurement or review the recent history.')}</p>
-          </div>
-          <span className="soft-count">{data.children.length}</span>
-        </div>
-        {data.children.length ? (
-          <div className="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>{tr('Child reference')}</th>
-                  <th>{tr('Service location')}</th>
-                  <th>{tr('Age')}</th>
-                  <th>{tr('Latest weight')}</th>
-                  <th>{tr('Last recorded')}</th>
-                  <th></th>
-                </tr>
-              </thead>
-              <tbody>
-                {data.children.map((ch) => {
-                  const latest = ch.measurements[ch.measurements.length - 1]
-                  return (
-                    <tr key={ch.id}>
-                      <td>
-                        <strong>{ch.pseudonymous_id}</strong>
-                      </td>
-                      <td>
-                        {tr(data.centre.name)} · {tr(data.centre.block)}, {tr(data.centre.district)}
-                      </td>
-                      <td>
-                        {ch.age_months} {tr('months')}
-                      </td>
-                      <td>{latest ? `${latest.weight_kg.toFixed(2)} ${tr('kg')}` : '—'}</td>
-                      <td>{latest?.date || '—'}</td>
-                      <td>
+            {data.actions.length ? (
+              data.actions.map((a) => (
+                <div className="work-row" key={a.id}>
+                  <span className={`severity-icon ${a.severity}`}>
+                    <ClipboardList size={17} />
+                  </span>
+                  <div className="work-copy">
+                    <strong>{tr(a.title)}</strong>
+                    <span>
+                      {a.child_code} {tr('· Due')}{' '}
+                      {a.due_at
+                        ? new Date(a.due_at).toLocaleDateString(document.documentElement.lang + '-IN')
+                        : tr('not set')}
+                    </span>
+                    <small>{tr(a.description)}</small>
+                  </div>
+                  <div className="work-actions">
+                    <span className={`status-pill ${a.status === 'completed' ? 'good' : 'watch'}`}>
+                      {tr(a.status)}
+                    </span>
+                    {a.status !== 'completed' && (
+                      <>
+                        <Listen
+                          parts={['child', ...spell(a.child_code), 'check']}
+                          spoken={a.child_code + '. ' + tr(a.title) + '. ' + tr(a.description)}
+                        />
                         <button
-                          className="link-button"
+                          className="listen"
                           onClick={() => {
-                            setSelected(ch)
-                            setDateValue(isoDay())
-                            setWeight('')
-                            setHeight('')
-                            setShowForm(true)
+                            sessionStorage.setItem('ps-report', String(a.child_id))
+                            go('reports')
                           }}
                         >
-                          <Plus size={14} /> {tr('Add measurement')}
-                        </button>{' '}
-                        <Button
-                          variant="secondary"
-                          loading={estimating}
-                          onClick={() => reviewEstimate(ch)}
-                        >
-                          {tr('Growth estimate')}
-                        </Button>
-                      </td>
-                    </tr>
-                  )
-                })}
-              </tbody>
-            </table>
-          </div>
-        ) : (
-          <Empty
-            title={tr('No children assigned')}
-            body={tr('Ask your supervisor to confirm the centre register.')}
-          />
-        )}
-      </section>
-      {estimate && (
-        <section className="panel">
-          <h3>
-            {tr('30 day growth estimate ·')}
-            {estimate.pseudonymous_id}
-          </h3>
-          <p>
-            <strong>
-              {estimate.predicted_weight_kg} {tr('kg')}
-            </strong>{' '}
-            {tr('on')}
-            {estimate.forecast_date}
-          </p>
-          <p className="muted">{tr('Experimental estimate for demonstration. Not a diagnosis.')}</p>
-        </section>
+                          {tr('Child report')}
+                        </button>
+                      </>
+                    )}{' '}
+                    {a.status !== 'completed' && (
+                      <Button variant="secondary" onClick={() => updateAction(a, 'completed')}>
+                        <CheckCircle2 size={14} /> {tr('Complete')}
+                      </Button>
+                    )}
+                  </div>
+                </div>
+              ))
+            ) : (
+              <Empty
+                title={tr('No pending tasks')}
+                body={tr('Any new follow-up assigned to your centre will appear here.')}
+              />
+            )}
+          </section>
+        </>
       )}
-      <section className="panel">
-        <div className="panel-head">
-          <div>
-            <h3>{tr('Referral follow-up')}</h3>
-            <p>{tr('Keep each referral status up to date.')}</p>
+      {page === 'reports' && (
+        <Reports
+          data={data}
+          initialId={focus}
+          maternal={maternal}
+          readOnly={readOnly}
+          measure={(c) => {
+            silence()
+            setFocus(c.id)
+            setSelected(c)
+            setDateValue(isoDay())
+            setWeight('')
+            setHeight('')
+            setShowForm(true)
+          }}
+          refer={(c) => {
+            silence()
+            setFocus(c.id)
+            setReferralChild(String(c.id))
+            setShowReferral(true)
+          }}
+          estimate={estimate}
+          estimating={estimating}
+          predict={reviewEstimate}
+        />
+      )}
+      {page === 'referrals' && (
+        <>
+          <div className="care-line spread">
+            <h1>{tr('Referrals')}</h1>
+            <Button
+              disabled={!data.children.length}
+              onClick={() => {
+                setReferralChild('')
+                setShowReferral(true)
+              }}
+            >
+              <Plus size={15} />
+              {tr('New referral')}
+            </Button>
           </div>
-          <HeartHandshake size={18} />
-        </div>
-        {data.referrals.length ? (
-          data.referrals.map((r) => (
-            <div className="work-row" key={r.id}>
-              <span className="severity-icon watch">
-                <HeartHandshake size={17} />
-              </span>
-              <div className="work-copy">
-                <strong>
-                  {r.child_code} · {tr(r.facility_name)}
-                </strong>
-                <span>{tr(r.reason)}</span>
-                <small>
-                  {tr('Referred')}
-                  {new Date(r.referred_on).toLocaleDateString(document.documentElement.lang + '-IN')}
-                </small>
+          <section className="panel">
+            <div className="panel-head">
+              <div>
+                <h3>{tr('Referral follow-up')}</h3>
+                <p>{tr('Keep each referral status up to date.')}</p>
               </div>
-              <div className="work-actions">
-                <span className="status-pill watch">{tr(r.status.replace('_', ' '))}</span>
-                <Listen parts={[r.status as 'referred' | 'acknowledged' | 'follow_up']} />
-                <select
-                  disabled={r.id < 0}
-                  className="small-select"
-                  value={r.status}
-                  onChange={(e) => referralStatus(r, e.target.value)}
-                >
-                  <option
-                    disabled={r.status !== 'referred' && nextStep[r.status] !== 'referred'}
-                    value="referred"
-                  >
-                    {tr('Referred')}
-                  </option>
-                  <option
-                    disabled={r.status !== 'acknowledged' && nextStep[r.status] !== 'acknowledged'}
-                    value="acknowledged"
-                  >
-                    {tr('Acknowledged')}
-                  </option>
-                  <option
-                    disabled={r.status !== 'follow_up' && nextStep[r.status] !== 'follow_up'}
-                    value="follow_up"
-                  >
-                    {tr('Follow up')}
-                  </option>
-                  <option
-                    disabled={r.status !== 'closed' && nextStep[r.status] !== 'closed'}
-                    value="closed"
-                  >
-                    {tr('Closed')}
-                  </option>
-                </select>
-              </div>
+              <HeartHandshake size={18} />
             </div>
-          ))
-        ) : (
-          <Empty title={tr('No open referrals')} body={tr('New referral journeys will appear here.')} />
-        )}
-      </section>
+            {data.referrals.length ? (
+              data.referrals.map((r) => (
+                <div className="work-row" key={r.id}>
+                  <span className="severity-icon watch">
+                    <HeartHandshake size={17} />
+                  </span>
+                  <div className="work-copy">
+                    <strong>
+                      {r.child_code} · {tr(r.facility_name)}
+                    </strong>
+                    <span>{tr(r.reason)}</span>
+                    <small>
+                      {tr('Referred')}{' '}
+                      {new Date(r.referred_on).toLocaleDateString(document.documentElement.lang + '-IN')}
+                    </small>
+                  </div>
+                  <div className="work-actions">
+                    <span className="status-pill watch">{tr(r.status.replace('_', ' '))}</span>
+                    <Listen parts={[r.status as 'referred' | 'acknowledged' | 'follow_up']} />
+                    <button
+                      className="listen"
+                      onClick={() => {
+                        sessionStorage.setItem('ps-report', String(r.child_id))
+                        go('reports')
+                      }}
+                    >
+                      {tr('Child report')}
+                    </button>
+                    <select
+                      disabled={r.id < 0}
+                      className="small-select"
+                      value={r.status}
+                      onChange={(e) => referralStatus(r, e.target.value)}
+                    >
+                      <option
+                        disabled={r.status !== 'referred' && nextStep[r.status] !== 'referred'}
+                        value="referred"
+                      >
+                        {tr('Referred')}{' '}
+                      </option>
+                      <option
+                        disabled={r.status !== 'acknowledged' && nextStep[r.status] !== 'acknowledged'}
+                        value="acknowledged"
+                      >
+                        {tr('Acknowledged')}
+                      </option>
+                      <option
+                        disabled={r.status !== 'follow_up' && nextStep[r.status] !== 'follow_up'}
+                        value="follow_up"
+                      >
+                        {tr('Follow up')}
+                      </option>
+                      <option
+                        disabled={r.status !== 'closed' && nextStep[r.status] !== 'closed'}
+                        value="closed"
+                      >
+                        {tr('Closed')}
+                      </option>
+                    </select>
+                  </div>
+                </div>
+              ))
+            ) : (
+              <Empty
+                title={tr('No open referrals')}
+                body={tr('New referral journeys will appear here.')}
+              />
+            )}
+          </section>
+        </>
+      )}
       {showForm && selected && (
         <div className="modal-backdrop" onClick={() => setShowForm(false)}>
           <form className="modal-card" onClick={(e) => e.stopPropagation()} onSubmit={saveMeasurement}>
@@ -491,6 +500,16 @@ export default function WorkerWorkspace({
                 placeholder={tr('e.g. 8.25')}
               />
             </label>
+            <Dictate
+              label="Speak weight"
+              receive={(s) => {
+                const v = spokenNumber(s)
+                if (v) {
+                  setWeight(v)
+                  show('Check the value before saving', v, 'info')
+                } else show('Try speaking again', 'You can also type.', 'info')
+              }}
+            />
             <label>
               {tr('Length / height (cm), if measured')}
               <input
@@ -503,6 +522,16 @@ export default function WorkerWorkspace({
                 placeholder={tr('Optional')}
               />
             </label>
+            <Dictate
+              label="Speak height"
+              receive={(s) => {
+                const v = spokenNumber(s)
+                if (v) {
+                  setHeight(v)
+                  show('Check the value before saving', v, 'info')
+                } else show('Try speaking again', 'You can also type.', 'info')
+              }}
+            />
             <div className="button-row">
               <Button variant="secondary" onClick={() => setShowForm(false)}>
                 {tr('Cancel')}
@@ -546,6 +575,12 @@ export default function WorkerWorkspace({
                 placeholder={tr('Facility name')}
               />
             </label>
+            <Dictate
+              label="Speak facility"
+              receive={(s) => {
+                setFacility(s)
+              }}
+            />
             <label>
               {tr('Reason for referral')}
               <input
@@ -555,6 +590,12 @@ export default function WorkerWorkspace({
                 placeholder={tr('Brief factual reason')}
               />
             </label>
+            <Dictate
+              label="Speak reason"
+              receive={(s) => {
+                setReason(s)
+              }}
+            />
             <p className="muted small">
               {tr(
                 'Record the referral made by the appropriate health professional. This form does not determine clinical eligibility.',

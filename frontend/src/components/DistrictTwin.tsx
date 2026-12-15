@@ -134,9 +134,7 @@ export default function DistrictTwin({
         </span>
       </div>
       <div className="twin-note">
-        {tr(
-          'Schematic demonstration view. Marker positions are illustrative, not geographic coordinates.',
-        )}
+        {tr('Marker positions are schematic. They do not indicate addresses.')}
       </div>
     </div>
   )

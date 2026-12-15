@@ -2,15 +2,12 @@
 
 A decision-support workspace for nutrition data quality, child growth monitoring and follow-up operations.
 
-Start with [the field care walkthrough](START_HERE.md) for the ready-to-run local app, demo logins and offline test.
+Start with [the district and worker walkthrough](START_HERE.md) for the ready-to-run local app, demo logins and offline test.
 
-## Workspaces
+## Two sections
 
-- **District Administrator:** district overview, Data Trust Lab, pseudonymous growth register, actions and referral management, schematic 3D district twin, operational what-if simulation, CSV data imports and growth-model readiness.
-- **Anganwadi Worker:** assigned centre, daily follow-ups, pseudonymous child register, measurement entry and referral updates.
-
-- **ASHA** manages assigned home visits and family follow-ups.
-- **ANM** records antenatal reviews, immunisations and outcomes.
+- **District** groups oversight, what-if simulations, growth estimates, public data, quality review, care, referrals and centre management into six pages. The top tabs keep related tools together. Charts are confined to this section.
+- **Worker** has four pages for daily tasks, child reports, maternal care and referrals. Anganwadi, ASHA and ANM have different assignments and write permissions. Reports support spoken playback, voice commands and a keyboard fallback in English, Hindi and Marathi.
 
 ## Run locally
 
@@ -55,7 +52,7 @@ See `docs/DATA_AND_SAFETY.md` and `docs/ML_MODEL_HANDOFF.md`.
 
 ## Guest exploration
 
-The public landing page opens four guest roles without an account. Guest records are isolated, fictional browser fixtures, never read from the production database. Guest sessions persist within a browser tab; demo edits persist in IndexedDB; official changes require authentication. Scenario comparison uses a bounded public simulation route (five or fewer repeated runs per scenario); authenticated comparisons use the configured run count. Real records, imports and account administration require an assigned account. The public simulation throttle is per process and should be replaced with a shared limiter before a high-traffic launch.
+The two entry points support district, Anganwadi, ASHA and ANM guest roles without an account. Guest records are isolated, fictional browser fixtures, never read from the production database. Guest sessions persist within a browser tab; demo edits persist in IndexedDB; official changes require authentication. Scenario comparison uses a bounded public simulation route (five or fewer repeated runs per scenario); authenticated comparisons use the configured run count. Real records, imports and account administration require an assigned account. The public simulation throttle is per process and should be replaced with a shared limiter before a high-traffic launch.
 
 The UI uses the supplied BriefReady visual reference for spacious cards, rounded controls, typography and feedback, with PoshanSetu's own green palette.
 
@@ -63,7 +60,7 @@ The UI uses the supplied BriefReady visual reference for spacious cards, rounded
 Set `VITE_API_URL=https://poshansetu-api.onrender.com/api/v1` in Vercel (use your actual Render hostname). Set `ALLOWED_ORIGINS=https://your-vercel-project.vercel.app,http://localhost:5173,http://127.0.0.1:5173` in Render. Origins must not contain paths. Redeploy both services after changing environment variables. Bearer authentication uses no cross-site cookies.
 
 ## Techfest demonstration update
-The supplied combined-cohort Random Forest is enabled for fictional records only, including guest workspaces. Real records remain excluded. The artifact uses scikit-learn 1.8.0 and its original five feature names. Public guest estimates use the fictional measurements in the sample workspace. The district library exposes the supplied historical observations; these are not independently verified. Guest edits remain isolated in IndexedDB. The synthetic experiment in `models/research/synthetic_experiment` compares direct and gain-based estimators using disjoint child splits; the validation-selected candidate did not beat direct RF on the synthetic test, so it was not promoted. No new real training data was supplied, and no improved real-world accuracy is claimed. Run `python models/research/synthetic_experiment/evaluate.py` to reproduce the experiment.
+The supplied combined-cohort Random Forest is enabled for fictional records only, including guest workspaces. Real records remain excluded. The artifact uses scikit-learn 1.8.0 and its original five feature names. Public guest estimates use the fictional measurements in the guest workspace. The district library exposes the supplied historical observations; these are not independently verified. Guest edits remain isolated in IndexedDB. The synthetic experiment in `models/research/synthetic_experiment` compares direct and gain-based estimators using disjoint child splits; the validation-selected candidate did not beat direct RF on the synthetic test, so it was not promoted. No new real training data was supplied, and no improved real-world accuracy is claimed. Run `python models/research/synthetic_experiment/evaluate.py` to reproduce the experiment.
 
 ## Native Python deployment
 

@@ -1,3 +1,4 @@
+import { Dictate, spell, sayDate } from '../components/Voice'
 import { newId } from '../lib/care'
 import { useEffect, useState, type FormEvent } from 'react'
 import {
@@ -54,6 +55,7 @@ function CareForm({
   onClose: () => void
   done: (id: string) => void
 }) {
+  const [note, setNote] = useState('')
   const available = services[role],
     [service, setService] = useState(record ? available[0] : 'registration')
   const [when, setWhen] = useState(isoDay()),
@@ -178,11 +180,17 @@ function CareForm({
           <textarea
             required={!!record}
             name="note"
+            value={note}
+            onChange={(e) => setNote(e.target.value)}
             minLength={record ? 2 : 0}
             maxLength={500}
             placeholder={tr('Use references only. Omit names and contact details.')}
           />
         </label>
+        <Dictate
+          label="Speak notes"
+          receive={(s) => setNote((n) => (n + ' ' + s).trim().slice(0, 500))}
+        />
         {!closing && (
           <div className="care-fields">
             <label>
@@ -218,11 +226,17 @@ export default function Care({
   centres,
   daily = false,
   startCentre,
+  openChild,
+  referralsOnly = false,
+  fixedCentre = false,
 }: {
   user: User
   centres: Centre[]
   daily?: boolean
   startCentre?: string
+  openChild?: (id: number) => void
+  referralsOnly?: boolean
+  fixedCentre?: boolean
 }) {
   const role = user.role
   const [centre, setCentre] = useState(Number(startCentre) || user.centre_id || centres[0]?.id || 0)
@@ -313,151 +327,179 @@ export default function Care({
   }
   return (
     <div className="page-stack care-page">
-      <div className="welcome-row">
-        <div>
-          <div className="eyebrow">
-            {tr(data.centre)} · {tr(roles[role])}
-          </div>
-          <h1>
-            {tr(daily ? (role === 'asha' ? 'ASHA home visits' : 'ANM service desk') : 'Maternal care')}
-          </h1>
-          <p className="muted">
-            {tr(
-              role === 'asha'
-                ? 'Record home visits and coordinate follow-ups.'
-                : role === 'anm'
-                  ? 'Review pregnancies, immunisation and referral outcomes.'
-                  : 'Coordinate care across the centre team.',
-            )}
-          </p>
-        </div>
-        <div className="care-line">
-          {!user.centre_id && (
-            <select
-              aria-label={tr('Choose centre')}
-              value={centre}
-              onChange={(e) => {
-                setData(undefined)
-                setCentre(+e.target.value)
-                select('')
-              }}
-            >
-              {centres.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {tr(c.name)}
-                </option>
-              ))}
-            </select>
-          )}
-          <button className="icon-button" aria-label={tr('Refresh')} onClick={reload}>
-            <RefreshCw size={16} />
-          </button>
-          {services[role] && (
-            <Button onClick={() => setForm('new')}>
-              <Plus size={16} />
-              {tr('Register pregnancy')}
-            </Button>
-          )}
-        </div>
-      </div>
-      {daily && <Briefing tasks={mine.length} refs={referrals.length} due={mine.filter(due).length} />}
-      <div className="care-metrics">
-        {[
-          ['all', 'All records', rows.length],
-          ...(teams.includes(role) ? [['mine', 'My assignments', mine.length]] : []),
-          ['due', 'Due by today', rows.filter(due).length],
-          ['closed', 'Closed', rows.filter((p) => !p.assigned_to).length],
-        ].map(([key, label, n]) => (
-          <button
-            className={filter === key ? 'active' : ''}
-            key={key}
-            onClick={() => setFilter(String(key))}
-          >
-            <span>{tr(String(label))}</span>
-            <strong>{n}</strong>
-          </button>
-        ))}
-      </div>
-      <div className="care-layout">
-        <section className="panel care-index">
-          <input
-            type="search"
-            aria-label={tr('Pregnancy reference')}
-            placeholder={tr('Search reference')}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-          {!visible.length && <p>{tr('No matching records')}</p>}
-          {visible.map((p) => (
-            <button
-              key={p.id}
-              className={item.id === p.id ? 'selected' : ''}
-              onClick={() => select(p.id)}
-            >
-              <span>
-                <strong>{p.code}</strong>
-                <small>{tr(p.assigned_to ? roles[p.assigned_to] : 'Closed')}</small>
-              </span>
-              <small className={due(p) ? 'warn' : ''}>{p.pending ? tr('Pending') : p.due}</small>
-            </button>
-          ))}
-        </section>
-        <section className="panel care-detail">
-          {!item ? (
-            <p>{tr('Select a record to review care history.')}</p>
-          ) : (
-            <>
-              <div className="care-line spread">
-                <div>
-                  <small>{tr('Pregnancy reference')}</small>
-                  <h2>{item.code}</h2>
-                </div>
-                {canAct && (
-                  <Button onClick={() => setForm(item)}>
-                    <ClipboardList size={16} />
-                    {tr('Record service')}
-                  </Button>
+      {!referralsOnly && (
+        <>
+          <div className="welcome-row">
+            <div>
+              <div className="eyebrow">
+                {tr(data.centre)} · {tr(roles[role])}
+              </div>
+              <h1>
+                {tr(
+                  daily ? (role === 'asha' ? 'ASHA home visits' : 'ANM service desk') : 'Maternal care',
                 )}
-              </div>
-              <div className="care-info">
-                <div>
-                  <CalendarDays size={15} />
-                  {tr('Expected delivery')}
-                  <strong>{item.expected_on}</strong>
-                </div>
-                <div>
-                  <HeartHandshake size={15} />
-                  {tr('Linked child')}
-                  <strong>{linked?.pseudonymous_id || '—'}</strong>
-                </div>
-              </div>
-              <div className="care-line spread next-care">
-                <div>
-                  <small>{tr('Next follow-up')}</small>
-                  <strong>
-                    {item.assigned_to ? tr(roles[item.assigned_to]) + ' · ' + item.due : tr('Closed')}
-                  </strong>
-                </div>
-                {item.assigned_to && (
+              </h1>
+              <p className="muted">
+                {tr(
+                  role === 'asha'
+                    ? 'Record home visits and coordinate follow-ups.'
+                    : role === 'anm'
+                      ? 'Review pregnancies, immunisation and referral outcomes.'
+                      : 'Coordinate care across the centre team.',
+                )}
+              </p>
+            </div>
+            <div className="care-line">
+              {!user.centre_id && !fixedCentre && (
+                <select
+                  aria-label={tr('Choose centre')}
+                  value={centre}
+                  onChange={(e) => {
+                    setData(undefined)
+                    setCentre(+e.target.value)
+                    select('')
+                  }}
+                >
+                  {centres.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {tr(c.name)}
+                    </option>
+                  ))}
+                </select>
+              )}
+              <button className="icon-button" aria-label={tr('Refresh')} onClick={reload}>
+                <RefreshCw size={16} />
+              </button>
+              {services[role] && (
+                <Button onClick={() => setForm('new')}>
+                  <Plus size={16} />
+                  {tr('Register pregnancy')}
+                </Button>
+              )}
+            </div>
+          </div>
+          {daily && (
+            <Briefing tasks={mine.length} refs={referrals.length} due={mine.filter(due).length} />
+          )}
+          {!daily && (
+            <div className="care-metrics">
+              {[
+                ['all', 'All records', rows.length],
+                ...(teams.includes(role) ? [['mine', 'My assignments', mine.length]] : []),
+                ['due', 'Due by today', rows.filter(due).length],
+                ['closed', 'Closed', rows.filter((p) => !p.assigned_to).length],
+              ].map(([key, label, n]) => (
+                <button
+                  className={filter === key ? 'active' : ''}
+                  key={key}
+                  onClick={() => setFilter(String(key))}
+                >
+                  <span>{tr(String(label))}</span>
+                  <strong>{n}</strong>
+                </button>
+              ))}
+            </div>
+          )}
+          <div className="care-layout">
+            <section className="panel care-index">
+              <input
+                type="search"
+                aria-label={tr('Pregnancy reference')}
+                placeholder={tr('Search reference')}
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+              {!visible.length && <p>{tr('No matching records')}</p>}
+              {visible.map((p) => (
+                <button
+                  key={p.id}
+                  className={item.id === p.id ? 'selected' : ''}
+                  onClick={() => select(p.id)}
+                >
+                  <span>
+                    <strong>{p.code}</strong>
+                    <small>{tr(p.assigned_to ? roles[p.assigned_to] : 'Closed')}</small>
+                  </span>
+                  <small className={due(p) ? 'warn' : ''}>{p.pending ? tr('Pending') : p.due}</small>
+                </button>
+              ))}
+            </section>
+            <section className="panel care-detail">
+              {!item ? (
+                <p>{tr('Select a record to review care history.')}</p>
+              ) : (
+                <>
+                  <div className="care-line spread">
+                    <div>
+                      <small>{tr('Pregnancy reference')}</small>
+                      <h2>{item.code}</h2>
+                    </div>
+                    {canAct && (
+                      <Button onClick={() => setForm(item)}>
+                        <ClipboardList size={16} />
+                        {tr('Record service')}
+                      </Button>
+                    )}
+                  </div>
                   <Listen
-                    label="Task instructions"
+                    label="Hear report"
                     parts={[
-                      item.assigned_to === 'asha'
-                        ? 'visit'
-                        : item.assigned_to === 'anm'
-                          ? 'review'
-                          : 'food',
+                      'mat',
+                      ...spell(item.code),
+                      'delivery',
+                      ...sayDate(item.expected_on),
+                      ...(item.due ? ['next' as const, ...sayDate(item.due)] : []),
                     ]}
                   />
-                )}
-              </div>
-              <h3>{tr('Care history')}</h3>
-              <Timeline record={item} />
-            </>
-          )}
-        </section>
-      </div>
-      {daily && (
+                  <div className="care-info">
+                    <div>
+                      <CalendarDays size={15} />
+                      {tr('Expected delivery')}
+                      <strong>{item.expected_on}</strong>
+                    </div>
+                    <div>
+                      <HeartHandshake size={15} />
+                      {tr('Linked child')}
+                      {linked && openChild ? (
+                        <button className="link-button" onClick={() => openChild(linked.id)}>
+                          {linked.pseudonymous_id} ↗
+                        </button>
+                      ) : (
+                        <strong>{linked?.pseudonymous_id || '—'}</strong>
+                      )}
+                    </div>
+                  </div>
+                  <div className="care-line spread next-care">
+                    <div>
+                      <small>{tr('Next follow-up')}</small>
+                      <strong>
+                        {item.assigned_to
+                          ? tr(roles[item.assigned_to]) + ' · ' + item.due
+                          : tr('Closed')}
+                      </strong>
+                    </div>
+                    {item.assigned_to && (
+                      <Listen
+                        label="Task instructions"
+                        parts={[
+                          item.assigned_to === 'asha'
+                            ? 'visit'
+                            : item.assigned_to === 'anm'
+                              ? 'review'
+                              : 'food',
+                        ]}
+                      />
+                    )}
+                  </div>
+                  <h3>{tr('Care history')}</h3>
+                  <Timeline record={item} />
+                </>
+              )}
+            </section>
+          </div>
+        </>
+      )}
+      {(daily || referralsOnly) && (
         <section className="panel">
           <h3>{tr('Child referrals')}</h3>
           {!referrals.length && <p>{tr('No pending tasks')}</p>}
@@ -472,6 +514,11 @@ export default function Care({
                 </p>
               </div>
               <div className="care-line">
+                {openChild && (
+                  <button className="listen" onClick={() => openChild(r.child_id)}>
+                    {tr('Child report')}
+                  </button>
+                )}
                 <Listen parts={[r.status as 'referred' | 'acknowledged' | 'follow_up']} />
                 <Button variant="secondary" disabled={working || r.id < 0} onClick={() => advance(r)}>
                   <CheckCircle2 size={15} />
@@ -492,7 +539,7 @@ export default function Care({
           done={(id) => {
             setForm(undefined)
             select(id)
-            setFilter('all')
+            setFilter(daily ? 'mine' : 'all')
             setQuery('')
             reload()
           }}

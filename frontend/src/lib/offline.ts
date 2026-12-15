@@ -132,7 +132,12 @@ async function refreshSnapshots(scope: string) {
     for (const key of keys) {
       if (current !== scope || !navigator.onLine) return
       const path = key.slice(scope.length + 1)
-      if (!path.startsWith('/worker/overview') && !path.startsWith('/care?')) continue
+      if (
+        !path.startsWith('/worker/reports') &&
+        !path.startsWith('/worker/overview') &&
+        !path.startsWith('/care?')
+      )
+        continue
       const value = await send(path)
       if (current === scope) await store('views', (s) => s.put(value, key))
     }
@@ -217,7 +222,7 @@ function project(path: string, data: any, w: Write) {
 export async function readView(path: string, load: () => Promise<any>) {
   if (
     !current ||
-    !/^\/(worker\/overview|care\?|admin\/(children|overview|centres|actions|referrals|dcs\/history))/.test(
+    !/^\/(worker\/(overview|reports)|care\?|admin\/(children|overview|centres|actions|referrals|dcs\/history))/.test(
       path,
     )
   )
@@ -241,7 +246,7 @@ export async function readView(path: string, load: () => Promise<any>) {
     if (w.error) blocked.add(stream(w))
     if (!blocked.has(stream(w))) project(path, data, w)
   }
-  if (path.startsWith('/worker/overview')) {
+  if (path.startsWith('/worker/overview') || path.startsWith('/worker/reports')) {
     data.actions = data.actions.filter((a: any) => ['open', 'in_progress'].includes(a.status))
     data.referrals = data.referrals.filter((r: any) => !['closed', 'cancelled'].includes(r.status))
   }

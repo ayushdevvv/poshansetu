@@ -35,9 +35,9 @@ const period = new Date().toISOString().slice(0, 7)
 const dateAgo = (days: number) => isoDay(-days)
 const centres: Centre[] = Array.from({ length: 500 }, (_, i) => ({
   id: i + 1,
-  code: `SAMPLE-${i + 1}`,
-  name: `Sample centre ${i + 1}`,
-  district: 'Nandurbar (fictional study)',
+  code: `AWC-${String(i + 1).padStart(3, '0')}`,
+  name: `Anganwadi centre ${i + 1}`,
+  district: 'Nandurbar',
   block: `Block ${1 + Math.floor(i / 84)}`,
   map_x: 5 + (i % 25) * 3.6,
   map_y: 5 + Math.floor(i / 25) * 4.5,
@@ -60,10 +60,10 @@ const generateChildren = () =>
   centres.flatMap((c) =>
     Array.from({ length: 20 }, (_, i) => ({
       id: c.id * 100 + i,
-      pseudonymous_id: `SAMPLE-${c.id}-${i + 1}`,
+      pseudonymous_id: `CH-${String(c.id).padStart(3, '0')}-${String(i + 1).padStart(2, '0')}`,
       centre_id: c.id,
       centre_name: c.name,
-      age_months: 24 + i,
+      age_months: 15 + i,
       sex: i % 2 ? 'F' : 'M',
       measurements: [330, 300, 270, 240, 210, 180, 150, 120, 90, 60, 30, 0].map((d, j) => ({
         date: dateAgo(d + (i % 11 === 0 ? 61 : 1)),
@@ -119,8 +119,8 @@ function assign(c: Child, initial = false) {
 }
 const model = { available: true, message: 'Experimental estimates for fictional records.' }
 const overview: Overview = {
-  district: 'Illustrative district',
-  state: 'Sample workspace',
+  district: 'Nandurbar',
+  state: 'Maharashtra',
   centre_count: 500,
   child_count: 10000,
   open_actions: 1,
@@ -170,11 +170,17 @@ export function guestRead(path: string): unknown {
     case '/admin/model/status':
     case '/worker/model/status':
       return model
+    case '/worker/reports':
     case '/worker/overview':
       return {
         centre: centres[0],
         children: children.filter((c) => c.centre_id === 1),
-        actions: actions.filter((a) => a.centre_id === 1 && ['open', 'in_progress'].includes(a.status)),
+        actions: actions.filter(
+          (a) =>
+            (!['asha', 'anm'].includes(role || '') || a.owner_role === role) &&
+            a.centre_id === 1 &&
+            ['open', 'in_progress'].includes(a.status),
+        ),
         referrals: referrals.filter(
           (r) => r.centre_id === 1 && !['closed', 'cancelled'].includes(r.status),
         ),
@@ -222,6 +228,20 @@ async function restore() {
     actions.push(...saved.actions)
     referrals.push(...saved.referrals)
     history = saved.history || []
+    // Migrate earlier generated references without losing local visits or measurements.
+    const codes = new Map<number, string>()
+    for (const c of children) {
+      if (c.pseudonymous_id.startsWith('SAMPLE-')) {
+        c.pseudonymous_id =
+          'CH-' + String(c.centre_id).padStart(3, '0') + '-' + String((c.id % 100) + 1).padStart(2, '0')
+        c.centre_name = centres[c.centre_id - 1].name
+      }
+      codes.set(c.id, c.pseudonymous_id)
+    }
+    for (const entry of [...referrals, ...actions]) {
+      entry.child_code = codes.get(entry.child_id) || entry.child_code
+      entry.centre_name = centres[entry.centre_id - 1].name
+    }
   } else {
     children.push(...generateChildren())
     children.forEach((child) => assign(child, true))
@@ -235,12 +255,20 @@ async function restore() {
         centre_name: a.centre_name,
         facility_name: 'Sample health centre',
         reason: 'Fictional follow-up',
-        status: 'referred',
-        referred_on: dateAgo(2),
-        acknowledged_at: null,
-        followup_at: null,
-        closed_at: null,
-        outcome_note: '',
+        status: [
+          'referred',
+          'acknowledged',
+          'follow_up',
+          'closed',
+          'referred',
+          'acknowledged',
+          'referred',
+        ][referrals.length % 7],
+        referred_on: dateAgo(6),
+        acknowledged_at: [0, 4, 6].includes(referrals.length % 7) ? null : dateAgo(5),
+        followup_at: [2, 3].includes(referrals.length % 7) ? dateAgo(3) : null,
+        closed_at: referrals.length % 7 === 3 ? dateAgo(2) : null,
+        outcome_note: referrals.length % 7 === 3 ? 'Follow-up recorded' : '',
         provenance,
       })
     }
@@ -314,6 +342,7 @@ export function guestForecastBody(id: number) {
   const c = children.find((x) => x.id === id)
   if (!c) throw new Error('Sample record not found.')
   return JSON.stringify({
+    age_months: c.age_months,
     measurements: c.measurements.map((m) => ({
       date: m.date,
       weight_kg: m.weight_kg,
@@ -367,6 +396,7 @@ export async function guestWrite(path: string, options: RequestInit): Promise<un
     if (
       !/^\d{4}-\d{2}-\d{2}$/.test(b.measurement_date) ||
       b.measurement_date > dateAgo(0) ||
+      b.measurement_date < dateAgo(c.age_months * 30) ||
       !Number.isFinite(b.weight_kg) ||
       b.weight_kg <= 0 ||
       b.weight_kg > 40 ||

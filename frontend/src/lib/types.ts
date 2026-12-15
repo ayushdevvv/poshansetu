@@ -82,6 +82,8 @@ export type Overview = {
   child_count: number
   open_actions: number
   open_referrals: number
+  monthly_measurements?: { period: string; n: number; value: number }[]
+  referral_stages?: Record<string, number>
   average_dcs: number | null
   period: string
   dcs_history: { period: string; score: number }[]

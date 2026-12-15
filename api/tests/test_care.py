@@ -296,3 +296,35 @@ def test_trace_uses_simulation_clock_and_resource_capacity():
             [1, 0.75, 1], abs=0.00002
         )
         last = times[-1]
+
+
+@pytest.mark.parametrize("role", ["asha", "anm"])
+def test_report_scope_cannot_be_changed_by_query(world, role):
+    call, factory = world
+    result = call(role, "GET", "/worker/reports?centre_id=2")
+    assert result.status_code == 200
+    data = result.json()
+    assert data["centre"]["id"] == 1
+    assert [child["id"] for child in data["children"]] == [1]
+    assert data["actions"] == []
+    assert call(role, "GET", "/worker/overview").status_code == 403
+    assert call(role, "GET", "/admin/overview").status_code == 403
+
+
+def test_generated_forecast_at_last_centre(world):
+    call, _ = world
+    body = {
+        "measurements": [
+            {
+                "date": (today() - timedelta(days=days)).isoformat(),
+                "weight_kg": 8.1 + i / 10,
+                "height_cm": 76,
+            }
+            for i, days in enumerate([60, 30, 0])
+        ]
+    }
+    route = "/public/demo-forecast/"
+    old = call(None, "POST", route + "50019", body)
+    assert old.status_code == 422 and "two years" in old.json()["detail"]
+    assert call(None, "POST", route + "50100", body).status_code == 404
+    assert call(None, "POST", route + "50020", body).status_code == 404

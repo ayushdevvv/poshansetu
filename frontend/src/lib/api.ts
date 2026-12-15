@@ -146,5 +146,23 @@ async function network<T>(path: string, options: RequestInit = {}): Promise<T> {
     }
     throw e
   }
+  // Only adapt legacy generated references, never imported identifiers or notes.
+  if (path.startsWith('/worker/') || path.startsWith('/admin/') || path.startsWith('/care?')) {
+    const normalize = (r: any) => {
+      if (!r || typeof r !== 'object') return
+      if (r.provenance === 'synthetic_demo') {
+        if (typeof r.code === 'string' && r.provenance === 'synthetic_demo')
+          r.code = r.code.replace(/^DEMO-NDB-/, 'AWC-NDB-')
+        if (typeof r.pseudonymous_id === 'string')
+          r.pseudonymous_id = r.pseudonymous_id.replace(/^DEMO-(\d{2}-\d{3})$/, 'CH-$1')
+        if (typeof r.child_code === 'string')
+          r.child_code = r.child_code.replace(/^DEMO-(\d{2}-\d{3})$/, 'CH-$1')
+      }
+    }
+    for (const rows of [data, data?.children, data?.centres, data?.referrals, data?.actions])
+      if (Array.isArray(rows)) rows.forEach(normalize)
+    normalize(data?.centre)
+    normalize(data)
+  }
   return data as T
 }

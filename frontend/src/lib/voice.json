@@ -1,17 +1,377 @@
 {
- "brief":["Today’s briefing.","आज की जानकारी।","आजचा आढावा."],
- "tasks":["Pending tasks.","लंबित काम।","प्रलंबित कामे."],
- "refs":["Open referrals.","खुले रेफरल।","प्रलंबित संदर्भ."],
- "due":["Follow-ups due today or overdue.","आज या पहले के बाकी फॉलो अप।","आजची किंवा मागील प्रलंबित भेटी."],
- "visit":["Check the case reference. Record the home visit and assign the next follow-up.","केस का कोड जाँचें। घर की भेंट दर्ज करें और अगली भेंट सौंपें।","नोंद क्रमांक तपासा. गृहभेट नोंदवा आणि पुढील भेटीची जबाबदारी द्या."],
- "review":["Check the service record. Enter the verified service and plan the next visit.","सेवा रिकॉर्ड जाँचें। सत्यापित सेवा दर्ज करें और अगली भेंट तय करें।","सेवा नोंद तपासा. खात्री केलेली सेवा नोंदवा आणि पुढील भेट ठरवा."],
- "food":["Verify the nutrition service. Record what was provided and schedule follow-up.","पोषण सेवा की पुष्टि करें। दी गई सेवा दर्ज करें और अगली भेंट तय करें।","पोषण सेवा तपासा. दिलेली सेवा नोंदवा आणि पुढील भेट ठरवा."],
- "check":["Check the child reference and the flagged measurements. Complete the task only after verification.","बच्चे का कोड और चिह्नित माप जाँचें। पुष्टि के बाद ही कार्य पूरा करें।","बालकाचा क्रमांक आणि चिन्हांकित मोजमाप तपासा. खात्री झाल्यावरच काम पूर्ण करा."],
- "referred":["Check the facility and confirm receipt before acknowledging this referral.","स्वास्थ्य केंद्र और रेफरल मिलने की पुष्टि के बाद ही इसे स्वीकार करें।","आरोग्य केंद्र आणि संदर्भ मिळाल्याची खात्री झाल्यावरच तो स्वीकारा."],
- "acknowledged":["Confirm the follow-up with the family and record the visit.","परिवार से संपर्क की पुष्टि करें और भेंट दर्ज करें।","कुटुंबाशी संपर्क झाल्याची खात्री करा आणि भेट नोंदवा."],
- "follow_up":["Record a verified outcome before closing this referral.","रेफरल बंद करने से पहले सत्यापित परिणाम दर्ज करें।","संदर्भ बंद करण्यापूर्वी खात्री केलेला परिणाम नोंदवा."],
- "date":["Confirm the child reference. Choose the date the measurement was taken.","बच्चे का कोड जाँचें। माप लेने की तारीख चुनें।","बालकाचा क्रमांक तपासा. मोजमाप घेतल्याची तारीख निवडा."],
- "weight":["Enter the observed weight in kilograms. Do not estimate.","मापा गया वजन किलोग्राम में भरें। अनुमान न लगाएँ।","मोजलेले वजन किलोग्रॅममध्ये भरा. अंदाज लावू नका."],
- "height":["Enter length or height in centimetres. If it was not measured, leave it blank.","लंबाई या ऊँचाई सेंटीमीटर में भरें। माप नहीं लिया तो खाली छोड़ें।","लांबी किंवा उंची सेंटीमीटरमध्ये भरा. मोजली नसल्यास रिकामे ठेवा."],
- "confirm":["Review the date, values and units. Press save measurement only when correct.","तारीख, मान और इकाइयाँ जाँचें। सही होने पर ही माप सहेजें।","तारीख, मोजमाप आणि एकके तपासा. योग्य असल्यासच मोजमाप जतन करा."]
+ "brief": [
+  "Today’s briefing.",
+  "आज की जानकारी।",
+  "आजचा आढावा."
+ ],
+ "tasks": [
+  "Pending tasks.",
+  "लंबित काम।",
+  "प्रलंबित कामे."
+ ],
+ "refs": [
+  "Open referrals.",
+  "खुले रेफरल।",
+  "प्रलंबित संदर्भ."
+ ],
+ "due": [
+  "Follow-ups due today or overdue.",
+  "आज या पहले के बाकी फॉलो अप।",
+  "आजची किंवा मागील प्रलंबित भेटी."
+ ],
+ "visit": [
+  "Check the case reference. Record the home visit and assign the next follow-up.",
+  "केस का कोड जाँचें। घर की भेंट दर्ज करें और अगली भेंट सौंपें।",
+  "नोंद क्रमांक तपासा. गृहभेट नोंदवा आणि पुढील भेटीची जबाबदारी द्या."
+ ],
+ "review": [
+  "Check the service record. Enter the verified service and plan the next visit.",
+  "सेवा रिकॉर्ड जाँचें। सत्यापित सेवा दर्ज करें और अगली भेंट तय करें।",
+  "सेवा नोंद तपासा. खात्री केलेली सेवा नोंदवा आणि पुढील भेट ठरवा."
+ ],
+ "food": [
+  "Verify the nutrition service. Record what was provided and schedule follow-up.",
+  "पोषण सेवा की पुष्टि करें। दी गई सेवा दर्ज करें और अगली भेंट तय करें।",
+  "पोषण सेवा तपासा. दिलेली सेवा नोंदवा आणि पुढील भेट ठरवा."
+ ],
+ "check": [
+  "Check the child reference and the flagged measurements. Complete the task only after verification.",
+  "बच्चे का कोड और चिह्नित माप जाँचें। पुष्टि के बाद ही कार्य पूरा करें।",
+  "बालकाचा क्रमांक आणि चिन्हांकित मोजमाप तपासा. खात्री झाल्यावरच काम पूर्ण करा."
+ ],
+ "referred": [
+  "Check the facility and confirm receipt before acknowledging this referral.",
+  "स्वास्थ्य केंद्र और रेफरल मिलने की पुष्टि के बाद ही इसे स्वीकार करें।",
+  "आरोग्य केंद्र आणि संदर्भ मिळाल्याची खात्री झाल्यावरच तो स्वीकारा."
+ ],
+ "acknowledged": [
+  "Confirm the follow-up with the family and record the visit.",
+  "परिवार से संपर्क की पुष्टि करें और भेंट दर्ज करें।",
+  "कुटुंबाशी संपर्क झाल्याची खात्री करा आणि भेट नोंदवा."
+ ],
+ "follow_up": [
+  "Record a verified outcome before closing this referral.",
+  "रेफरल बंद करने से पहले सत्यापित परिणाम दर्ज करें।",
+  "संदर्भ बंद करण्यापूर्वी खात्री केलेला परिणाम नोंदवा."
+ ],
+ "date": [
+  "Confirm the child reference. Choose the date the measurement was taken.",
+  "बच्चे का कोड जाँचें। माप लेने की तारीख चुनें।",
+  "बालकाचा क्रमांक तपासा. मोजमाप घेतल्याची तारीख निवडा."
+ ],
+ "weight": [
+  "Enter the observed weight in kilograms. Do not estimate.",
+  "मापा गया वजन किलोग्राम में भरें। अनुमान न लगाएँ।",
+  "मोजलेले वजन किलोग्रॅममध्ये भरा. अंदाज लावू नका."
+ ],
+ "height": [
+  "Enter length or height in centimetres. If it was not measured, leave it blank.",
+  "लंबाई या ऊँचाई सेंटीमीटर में भरें। माप नहीं लिया तो खाली छोड़ें।",
+  "लांबी किंवा उंची सेंटीमीटरमध्ये भरा. मोजली नसल्यास रिकामे ठेवा."
+ ],
+ "confirm": [
+  "Review the date, values and units. Press save measurement only when correct.",
+  "तारीख, मान और इकाइयाँ जाँचें। सही होने पर ही माप सहेजें।",
+  "तारीख, मोजमाप आणि एकके तपासा. योग्य असल्यासच मोजमाप जतन करा."
+ ],
+ "child": [
+  "Child reference",
+  "बच्चे का कोड",
+  "बालकाचा क्रमांक"
+ ],
+ "age": [
+  "Age",
+  "उम्र",
+  "वय"
+ ],
+ "months": [
+  "months",
+  "महीने",
+  "महिने"
+ ],
+ "measured": [
+  "Last measured on",
+  "माप की तारीख",
+  "मोजमापाची तारीख"
+ ],
+ "mass": [
+  "Weight",
+  "वज़न",
+  "वजन"
+ ],
+ "kg": [
+  "kilograms",
+  "किलोग्राम",
+  "किलोग्रॅम"
+ ],
+ "stature": [
+  "Length or height",
+  "लंबाई या ऊँचाई",
+  "लांबी किंवा उंची"
+ ],
+ "cm": [
+  "centimetres",
+  "सेंटीमीटर",
+  "सेंटीमीटर"
+ ],
+ "point": [
+  "point",
+  "दशमलव",
+  "दशांश"
+ ],
+ "centre": [
+  "Anganwadi centre",
+  "आंगनवाड़ी केंद्र",
+  "अंगणवाडी केंद्र"
+ ],
+ "block": [
+  "Block",
+  "खंड",
+  "तालुका"
+ ],
+ "district": [
+  "District",
+  "जिला",
+  "जिल्हा"
+ ],
+ "nandurbar": [
+  "Nandurbar",
+  "नंदुरबार",
+  "नंदुरबार"
+ ],
+ "c1": [
+  "Akrani North, Akrani",
+  "अक्राणी उत्तर, अक्राणी",
+  "अक्राणी उत्तर, अक्राणी"
+ ],
+ "c2": [
+  "Dhadgaon Central, Dhadgaon",
+  "धड़गांव मध्य, धड़गांव",
+  "धडगाव मध्य, धडगाव"
+ ],
+ "c3": [
+  "Akkalkuwa East, Akkalkuwa",
+  "अक्कलकुवा पूर्व, अक्कलकुवा",
+  "अक्कलकुवा पूर्व, अक्कलकुवा"
+ ],
+ "c4": [
+  "Taloda Community, Taloda",
+  "तलोदा सामुदायिक, तलोदा",
+  "तळोदा समुदाय, तळोदा"
+ ],
+ "c5": [
+  "Shahada South, Shahada",
+  "शहादा दक्षिण, शहादा",
+  "शहादा दक्षिण, शहादा"
+ ],
+ "c6": [
+  "Nandurbar Rural, Nandurbar",
+  "नंदुरबार ग्रामीण, नंदुरबार",
+  "नंदुरबार ग्रामीण, नंदुरबार"
+ ],
+ "none": [
+  "No measurements recorded",
+  "अभी कोई माप दर्ज नहीं है",
+  "अजून मोजमाप नोंदवलेले नाही"
+ ],
+ "place": [
+  "Service location",
+  "सेवा का स्थान",
+  "सेवेचे ठिकाण"
+ ],
+ "gap": [
+  "Missing recent measurement",
+  "हाल का माप उपलब्ध नहीं है",
+  "अलीकडील मोजमाप उपलब्ध नाही"
+ ],
+ "delta": [
+  "Large weight change",
+  "वज़न में बड़ा बदलाव",
+  "वजनात मोठा बदल"
+ ],
+ "same": [
+  "Repeated weight",
+  "वज़न बार बार समान है",
+  "वजन वारंवार समान आहे"
+ ],
+ "duplicate": [
+  "Duplicate date",
+  "एक ही तारीख दो बार है",
+  "तारीख पुन्हा नोंदवली आहे"
+ ],
+ "flat": [
+  "No gain across three records",
+  "तीन मापों में वज़न नहीं बढ़ा",
+  "तीन नोंदींमध्ये वजन वाढले नाही"
+ ],
+ "dash": [
+  "dash",
+  "डैश",
+  "डॅश"
+ ],
+ "siteCode": [
+  "Centre code",
+  "केंद्र का कोड",
+  "केंद्राचा क्रमांक"
+ ],
+ "estimated": [
+  "Estimated weight after thirty days",
+  "तीस दिनों बाद अनुमानित वज़न",
+  "तीस दिवसांनंतर अंदाजित वजन"
+ ],
+ "research": [
+  "Research estimate only",
+  "सिर्फ शोध के लिए अनुमान",
+  "फक्त संशोधनासाठी अंदाज"
+ ],
+ "home": [
+  "Home visit",
+  "गृह भेंट",
+  "गृहभेट"
+ ],
+ "mat": [
+  "Pregnancy reference",
+  "गर्भावस्था का कोड",
+  "गर्भधारणेचा क्रमांक"
+ ],
+ "next": [
+  "Next follow-up",
+  "अगली भेंट",
+  "पुढील भेट"
+ ],
+ "delivery": [
+  "Expected delivery",
+  "प्रसव की संभावित तारीख",
+  "प्रसूतीची अपेक्षित तारीख"
+ ],
+ "letterA": [
+  "A",
+  "ए",
+  "ए"
+ ],
+ "letterB": [
+  "B",
+  "बी",
+  "बी"
+ ],
+ "letterC": [
+  "C",
+  "सी",
+  "सी"
+ ],
+ "letterD": [
+  "D",
+  "डी",
+  "डी"
+ ],
+ "letterE": [
+  "E",
+  "ई",
+  "ई"
+ ],
+ "letterF": [
+  "F",
+  "एफ",
+  "एफ"
+ ],
+ "letterG": [
+  "G",
+  "जी",
+  "जी"
+ ],
+ "letterH": [
+  "H",
+  "एच",
+  "एच"
+ ],
+ "letterI": [
+  "I",
+  "आई",
+  "आई"
+ ],
+ "letterJ": [
+  "J",
+  "जे",
+  "जे"
+ ],
+ "letterK": [
+  "K",
+  "के",
+  "के"
+ ],
+ "letterL": [
+  "L",
+  "एल",
+  "एल"
+ ],
+ "letterM": [
+  "M",
+  "एम",
+  "एम"
+ ],
+ "letterN": [
+  "N",
+  "एन",
+  "एन"
+ ],
+ "letterO": [
+  "O",
+  "ओ",
+  "ओ"
+ ],
+ "letterP": [
+  "P",
+  "पी",
+  "पी"
+ ],
+ "letterQ": [
+  "Q",
+  "क्यू",
+  "क्यू"
+ ],
+ "letterR": [
+  "R",
+  "आर",
+  "आर"
+ ],
+ "letterS": [
+  "S",
+  "एस",
+  "एस"
+ ],
+ "letterT": [
+  "T",
+  "टी",
+  "टी"
+ ],
+ "letterU": [
+  "U",
+  "यू",
+  "यू"
+ ],
+ "letterV": [
+  "V",
+  "वी",
+  "वी"
+ ],
+ "letterW": [
+  "W",
+  "डब्ल्यू",
+  "डब्ल्यू"
+ ],
+ "letterX": [
+  "X",
+  "एक्स",
+  "एक्स"
+ ],
+ "letterY": [
+  "Y",
+  "वाई",
+  "वाई"
+ ],
+ "letterZ": [
+  "Z",
+  "ज़ेड",
+  "ज़ेड"
+ ]
 }

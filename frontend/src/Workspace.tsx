@@ -2,8 +2,8 @@ import Care from './pages/Care'
 import { roles } from './lib/care'
 import type { GuestRole } from './lib/guest'
 import { Sync } from './components/Sync'
-import { silence } from './components/Voice'
-import { DistrictLab, modules } from './pages/DistrictLab'
+import { Dictate, silence } from './components/Voice'
+import { DistrictLab } from './pages/DistrictLab'
 import { tr, LanguageTools } from './lib/language'
 import { useEffect, useMemo, useState } from 'react'
 import {
@@ -45,19 +45,27 @@ import {
 import { useToast } from './components/Toast'
 import { PageLoading } from './components/Feedback'
 
-const adminNav = [
-  ...modules.map((m) => ({ id: m[0], label: tr(m[1]), icon: Activity, group: tr('INTELLIGENCE') })),
-  { id: 'overview', label: tr('Overview'), icon: LayoutDashboard, group: tr('WORKSPACE') },
-  { id: 'trust', label: tr('Data Trust Lab'), icon: ShieldCheck, group: tr('INTELLIGENCE') },
-  { id: 'children', label: tr('Growth register'), icon: Users, group: tr('INTELLIGENCE') },
-  { id: 'actions', label: tr('Actions & referrals'), icon: ClipboardCheck, group: tr('OPERATIONS') },
-  { id: 'twin', label: tr('District twin'), icon: Map, group: tr('OPERATIONS') },
-  { id: 'simulation', label: tr('What if lab'), icon: ChartNoAxesCombined, group: tr('OPERATIONS') },
-  { id: 'import', label: tr('Data imports'), icon: FileInput, group: tr('DATA') },
-  { id: 'model', label: tr('Growth estimates'), icon: Activity, group: tr('DATA') },
-  { id: 'district-data', label: tr('District data'), icon: Database, group: tr('DATA') },
-  { id: 'access', label: tr('People & access'), icon: Users, group: tr('SETTINGS') },
-]
+import {
+  Landmark,
+  HandHeart,
+  Network,
+  ChartSpline,
+  DatabaseZap,
+  Baby,
+  HeartHandshake,
+  CalendarCheck,
+  BookHeart,
+  ArrowRightLeft,
+  PanelLeftOpen,
+  LogIn,
+  MapPinned,
+  ScanHeart,
+  Hospital,
+  Workflow,
+} from 'lucide-react'
+import { Brand } from './Landing'
+import FieldScene from './components/FieldScene'
+type Group = { label: string; icon: typeof Activity; panels: string[][] }
 export default function Workspace({
   user,
   onLogout,
@@ -72,7 +80,7 @@ export default function Workspace({
   onSwitch: (role: GuestRole) => void
 }) {
   const special = ['asha', 'anm'].includes(user.role)
-  const [page, setPage] = useState(special ? 'daily' : user.role === 'worker' ? 'worker' : 'overview'),
+  const [page, setPage] = useState(''),
     [overview, setOverview] = useState<Overview | null>(null),
     [children, setChildren] = useState<Child[]>([]),
     [busy, setBusy] = useState(true),
@@ -107,68 +115,133 @@ export default function Workspace({
       throw e
     }
   }
+  const centres = overview?.centres || []
+  const centre = centreChoice || String(user.centre_id || centres[0]?.id || '')
+  const admin = user.role === 'admin' && !guest
+  const district: Group[] = [
+    { label: 'Overview', icon: LayoutDashboard, panels: [['overview', 'Overview']] },
+    {
+      label: 'What if simulation',
+      icon: Workflow,
+      panels: [
+        ...(user.role === 'supervisor' ? [] : [['simulation', 'Scenario comparison']]),
+        ['resources', 'Resource Allocation'],
+      ],
+    },
+    {
+      label: 'Child health predictor',
+      icon: ScanHeart,
+      panels: [
+        ['children', 'Growth register'],
+        ['warning', 'Early Warning System'],
+        ['timeline', 'Mother & Child Timeline'],
+        ['model', 'Model details'],
+      ],
+    },
+    {
+      label: 'About data',
+      icon: DatabaseZap,
+      panels: [
+        ['district-data', 'District data'],
+        ['trust', 'Data Trust Lab'],
+        ['quality', 'Data Quality Checker'],
+        ...(admin ? [['import', 'Data imports']] : []),
+      ],
+    },
+    {
+      label: 'Care & referrals',
+      icon: HeartHandshake,
+      panels: [
+        ['actions', 'Actions & referrals'],
+        ['recovery', 'Referral & Recovery'],
+        ['care', 'Maternal care'],
+      ],
+    },
+    {
+      label: 'Centres',
+      icon: MapPinned,
+      panels: [
+        ['twin', 'District twin'],
+        ['monitor', 'Government Monitoring'],
+        ...(admin ? [['access', 'People & access']] : []),
+      ],
+    },
+  ]
+  const worker: Group[] = [
+    { label: 'Daily tasks', icon: CalendarCheck, panels: [['daily', 'Daily tasks']] },
+    { label: 'Child reports', icon: Baby, panels: [['reports', 'Child reports']] },
+    { label: 'Maternal care', icon: BookHeart, panels: [['care', 'Maternal care']] },
+    { label: 'Referrals', icon: Hospital, panels: [['referrals', 'Referrals']] },
+  ]
+  const groups = isWorker ? worker : district
+  const group = groups.find((g) => g.panels.some((p) => p[0] === page)) || groups[0]
+  const panel = group.panels.find((p) => p[0] === page)?.[0] || group.panels[0][0]
+  useEffect(() => {
+    const id = sessionStorage.getItem('ps-language-return')
+    sessionStorage.removeItem('ps-language-return')
+    if (id) {
+      const [account, mode, tab, c] = id.split('|')
+      if (account === String(user.id)) {
+        setWorkerView(mode === 'worker' && admin)
+        setCentreChoice(c)
+        setPage(tab)
+      }
+    }
+  }, [])
+  useEffect(() => {
+    const save = () =>
+      sessionStorage.setItem(
+        'ps-language-return',
+        [user.id, isWorker ? 'worker' : 'district', panel, centreChoice].join('|'),
+      )
+    window.addEventListener('before-language', save)
+    return () => window.removeEventListener('before-language', save)
+  }, [panel, centreChoice, isWorker])
   useEffect(() => {
     let alive = true
-    setBusy(true)
-    ;(async () => {
-      try {
-        if (isWorker) {
-          setPage(special ? 'daily' : 'worker')
-        } else await refresh()
-      } catch {
-      } finally {
-        if (alive) setBusy(false)
-      }
-    })()
+    const update = () =>
+      void refresh()
+        .catch(() => {})
+        .finally(() => {
+          if (alive) setBusy(false)
+        })
+    update()
+    window.addEventListener('recordschange', update)
     return () => {
       alive = false
+      window.removeEventListener('recordschange', update)
     }
-  }, [user.id])
-  useEffect(() => {
-    const update = () => void refresh().catch(() => {})
-    window.addEventListener('recordschange', update)
-    return () => window.removeEventListener('recordschange', update)
   }, [isWorker])
-  const title = useMemo(
-    () =>
-      [
-        ...adminNav,
-        { id: 'care', label: tr('Maternal care') },
-        { id: 'daily', label: tr('My assignments') },
-        { id: 'worker', label: tr('My daily view') },
-      ].find((x) => x.id === page)?.label || 'My daily view',
-    [page],
-  )
-  const visibleNav = adminNav.filter((item) => {
-    if (guest && ['access', 'import'].includes(item.id)) return false
-    if (user.role !== 'admin' && (item.id === 'import' || item.id === 'access')) return false
-    if (user.role === 'supervisor' && item.id === 'simulation') return false
-    return true
-  })
-  const groups = visibleNav.reduce<Record<string, typeof adminNav>>((acc, item) => {
-    acc[item.group] = [...(acc[item.group] || []), item]
-    return acc
-  }, {})
-  function navigate(id: string) {
+  function go(id: string) {
     silence()
-    window.scrollTo(0, 0)
     setPage(id)
     setMenuOpen(false)
+    window.scrollTo(0, 0)
+  }
+  function switchSection(field: boolean) {
+    go('')
+    if (field === isWorker) return
+    if (guest) onSwitch(field ? 'worker' : 'admin')
+    else if (admin) setWorkerView(field)
+  }
+  function voiceNav(raw: string) {
+    if (/brief|summary|सारांश|जानकारी|आढावा|ब्रीफिंग/i.test(raw)) {
+      const listen = document.querySelector<HTMLButtonElement>('.briefing .listen')
+      if (listen) listen.click()
+      else show('Try speaking again', 'You can also type.', 'info')
+      return
+    }
+    if (/report|child|बच्च|रिपोर्ट|अहवाल|बालक|मुला/i.test(raw)) go('reports')
+    else if (/maternal|pregnan|गर्भ|मातृ|माता/i.test(raw)) go('care')
+    else if (/refer|रेफ|संदर्भ/i.test(raw)) go('referrals')
+    else show('Try speaking again', 'Say briefing, child reports, maternal care or referrals.', 'info')
   }
   if (busy) return <PageLoading label={tr('Preparing your workspace')} />
-  if (failed && !overview && !isWorker)
+  if (!overview && !isWorker)
     return (
       <div className="page-loading">
         <strong>{tr('Could not open your workspace')}</strong>
-        <button
-          className="button button-primary"
-          onClick={() => {
-            setBusy(true)
-            refresh()
-              .catch(() => {})
-              .finally(() => setBusy(false))
-          }}
-        >
+        <button className="button button-primary" onClick={() => void refresh().catch(() => {})}>
           {tr('Try again')}
         </button>
         <button className="button button-secondary" onClick={onLogout}>
@@ -176,111 +249,125 @@ export default function Workspace({
         </button>
       </div>
     )
+  const care = (
+    <Care
+      key={panel + centre}
+      daily={panel === 'daily'}
+      referralsOnly={panel === 'referrals'}
+      user={user}
+      centres={centres}
+      startCentre={centre}
+      fixedCentre={workerView}
+      openChild={
+        isWorker
+          ? (id) => {
+              sessionStorage.setItem('ps-report', String(id))
+              go('reports')
+            }
+          : undefined
+      }
+    />
+  )
+  const content = isWorker ? (
+    panel === 'care' || (special && panel !== 'reports') ? (
+      care
+    ) : (
+      <WorkerWorkspace
+        key={panel + centre}
+        page={panel}
+        readOnly={special}
+        centreId={workerView ? centre : undefined}
+        openCare={() => go('care')}
+        go={go}
+      />
+    )
+  ) : panel === 'overview' ? (
+    <AdminOverview
+      data={overview!}
+      children={children}
+      actions={actions}
+      referrals={referrals}
+      onNavigate={go}
+    />
+  ) : panel === 'trust' ? (
+    <DataTrust
+      centres={centres}
+      onRefresh={refresh}
+      canRecalculate={['admin', 'supervisor'].includes(user.role)}
+    />
+  ) : panel === 'children' ? (
+    <ChildDirectory children={children} onReload={refresh} />
+  ) : panel === 'actions' ? (
+    <ActionCentre actions={actions} referrals={referrals} onReload={refresh} />
+  ) : panel === 'care' ? (
+    care
+  ) : panel === 'twin' ? (
+    <TwinPage centres={centres} />
+  ) : panel === 'simulation' ? (
+    <SimulationPage />
+  ) : panel === 'resources' ? (
+    <FieldScene />
+  ) : panel === 'import' ? (
+    <ImportData onImported={refresh} />
+  ) : panel === 'model' ? (
+    <ModelReadiness />
+  ) : panel === 'district-data' ? (
+    <DistrictData />
+  ) : panel === 'access' ? (
+    <UserAccess centres={centres} />
+  ) : (
+    <DistrictLab
+      key={panel}
+      page={panel}
+      children={children}
+      actions={actions}
+      referrals={referrals}
+      centres={centres}
+    />
+  )
   return (
-    <div className="app-shell">
-      <aside className={`sidebar ${menuOpen ? 'open' : ''}`}>
-        <div className="brand">
-          <span className="brand-mark">
-            <HeartPulse size={20} />
-          </span>
-          <span>{tr('poshansetu')}</span>
-          <button className="sidebar-close" onClick={() => setMenuOpen(false)}>
-            <X size={18} />
+    <div className={'ps-frame ' + (isWorker ? 'field' : 'district')}>
+      {menuOpen && (
+        <button className="ps-shade" aria-label={tr('Close menu')} onClick={() => setMenuOpen(false)} />
+      )}
+      <aside className={'ps-side ' + (menuOpen ? 'shown' : '')}>
+        <div className="ps-row">
+          <Brand />
+          <button className="ps-mobile" aria-label={tr('Close menu')} onClick={() => setMenuOpen(false)}>
+            <X />
           </button>
         </div>
-        <div className="workspace-switch">
-          <span className="workspace-avatar">{special ? workspaceRole : isWorker ? 'AW' : 'DA'}</span>
-          <span>
-            <strong>
-              {special
-                ? workspaceRole
-                : isWorker
-                  ? tr('Anganwadi workspace')
-                  : user.role === 'cdpo'
-                    ? tr('Block workspace')
-                    : tr('District workspace')}
-            </strong>
-            <small>
-              {isWorker
-                ? tr('Field team')
-                : user.role === 'cdpo'
-                  ? tr('Assigned block')
-                  : user.role === 'district_officer'
-                    ? tr('Assigned district')
-                    : tr('Administrator access')}
-            </small>
-          </span>
-          <ChevronDown size={15} />
-        </div>
-        <nav className="side-nav">
-          {special && (
-            <button
-              className={'nav-item ' + (page === 'daily' ? 'selected' : '')}
-              onClick={() => navigate('daily')}
-            >
-              <ClipboardCheck size={18} />
-              {tr('My assignments')}
+        {guest || admin ? (
+          <div className="ps-sections">
+            <button aria-pressed={!isWorker} onClick={() => switchSection(false)}>
+              <Landmark />
+              {tr('District')}
             </button>
-          )}
-          <button
-            className={'nav-item ' + (page === 'care' ? 'selected' : '')}
-            onClick={() => navigate('care')}
-          >
-            <HeartPulse size={18} />
-            {tr('Maternal care')}
-          </button>
-          {special ? null : isWorker ? (
-            <>
-              <div className="nav-label">{tr('MY WORKSPACE')}</div>
-              <button
-                className={`nav-item ${page === 'worker' ? 'selected' : ''}`}
-                onClick={() => navigate('worker')}
-              >
-                <BookOpenCheck size={17} />
-                {tr('My daily view')}
-              </button>
-              {modules.map((m) => (
-                <button
-                  key={m[0]}
-                  className={`nav-item ${page === m[0] ? 'selected' : ''}`}
-                  onClick={() => navigate(m[0])}
-                >
-                  <Activity size={17} />
-                  {tr(m[1])}
-                </button>
-              ))}
-            </>
-          ) : (
-            Object.entries(groups).map(([group, items]) => (
-              <div key={group}>
-                <div className="nav-label">{group}</div>
-                {items.map((item) => (
-                  <button
-                    key={item.id}
-                    className={`nav-item ${page === item.id ? 'selected' : ''}`}
-                    onClick={() => navigate(item.id)}
-                  >
-                    <item.icon size={17} />
-                    {item.label}
-                    {item.id === 'actions' && actions.length > 0 && (
-                      <span className="nav-count">{actions.length}</span>
-                    )}
-                  </button>
-                ))}
-              </div>
-            ))
-          )}
-        </nav>
-        <div className="sidebar-bottom">
-          <div className="privacy-mini">
-            <ShieldCheck size={16} />
-            <span>
-              <strong>{tr('Privacy by design')}</strong>
-              <small>{tr('Minimum necessary information')}</small>
-            </span>
+            <button aria-pressed={isWorker} onClick={() => switchSection(true)}>
+              <HandHeart />
+              {tr('Worker')}
+            </button>
           </div>
+        ) : (
+          <strong className="ps-assigned">{tr(isWorker ? 'Worker' : 'District')}</strong>
+        )}
+        <small className="ps-caption">{tr(isWorker ? 'Field team' : 'District workspace')}</small>
+        <nav className="ps-nav side-nav">
+          {groups.map((g) => (
+            <button
+              key={g.label}
+              aria-current={g === group ? 'page' : undefined}
+              onClick={() => go(g.panels[0][0])}
+            >
+              <g.icon />
+              {tr(g.label)}
+            </button>
+          ))}
+        </nav>
+        <div className="ps-account">
+          <small>{guest ? tr('Guest workspace') : tr(user.full_name)}</small>
+          <strong>{workspaceRole}</strong>
           <button
-            className="nav-item"
             onClick={() =>
               show(
                 'Help and support',
@@ -289,76 +376,49 @@ export default function Workspace({
               )
             }
           >
-            <CircleHelp size={17} />
+            <CircleHelp />
             {tr('Help & support')}
           </button>
-          <button className="nav-item" onClick={onLogout}>
-            <LogOut size={17} />
-            {guest ? tr('Exit workspace') : tr('Sign out')}
+          <button
+            onClick={() => {
+              silence()
+              onLogout()
+            }}
+          >
+            <LogOut />
+            {tr(guest ? 'Exit workspace' : 'Sign out')}
           </button>
         </div>
       </aside>
-      <div className="main-area">
-        <header className="topbar">
-          <button className="mobile-menu" onClick={() => setMenuOpen(true)}>
-            <Menu size={20} />
+      <div className="ps-body">
+        <header className="deskbar">
+          <button className="ps-mobile" aria-label={tr('Open menu')} onClick={() => setMenuOpen(true)}>
+            <Menu />
           </button>
-          <div className="breadcrumb">
-            <span>{tr('PoshanSetu')}</span>
-            <span>/</span>
-            <strong>{title}</strong>
-          </div>
-          <div className="topbar-actions">
+          <strong>{tr(group.label)}</strong>
+          <div className="ps-tools">
+            {guest ? <span className="ps-source">{tr('Generated records')}</span> : <Sync />}
             <LanguageTools />
-            {!guest && <Sync />}
-            {!guest && user.role === 'admin' && (
-              <button
-                className="button button-secondary"
-                onClick={() => {
-                  setWorkerView(!workerView)
-                  setCentreChoice(String(overview?.centres[0]?.id || ''))
-                  setPage(workerView ? 'overview' : 'worker')
-                }}
-              >
-                {workerView ? tr('District workspace') : tr('Anganwadi workspace')}
-              </button>
-            )}
-            <span className="topbar-tag">
-              <span className="pulse-dot" />
-              {guest ? tr('Guest workspace') : tr('Workspace active')}
-            </span>
             <button
-              className="icon-button"
+              className="icon-button ps-bell"
               title={tr('Notifications')}
-              onClick={() => navigate(special ? 'daily' : isWorker ? 'worker' : 'actions')}
+              aria-label={tr('Notifications')}
+              onClick={() => go(isWorker ? 'daily' : 'actions')}
             >
               <Bell size={18} />
             </button>
-            <div className="user-menu">
-              <span className="user-avatar">
-                {user.full_name
-                  ?.split(' ')
-                  .map((x) => x[0])
-                  .slice(0, 2)
-                  .join('') || 'PS'}
-              </span>
-              <span>
-                <strong>{tr(user.full_name)}</strong>
-                <small>{workspaceRole}</small>
-              </span>
-              <button className="icon-button" onClick={onLogout}>
-                <LogOut size={16} />
+            {guest && (
+              <button className="ps-enter" onClick={onSignIn}>
+                <LogIn size={16} />
+                {tr('Sign in')}
               </button>
-            </div>
+            )}
           </div>
         </header>
-        <main className="main-content">
-          {guest && (
-            <div className="guest-banner">
-              <div>
-                <strong>{tr('Explore freely')}</strong>
-                <p>{tr('Fictional records stay on this device.')}</p>
-              </div>
+        <main className="ps-content">
+          {isWorker && guest && (
+            <div className="ps-role">
+              <HandHeart size={18} />
               <select
                 className="switch-role"
                 aria-label={tr('Switch view')}
@@ -368,92 +428,52 @@ export default function Workspace({
                   onSwitch(e.target.value as GuestRole)
                 }}
               >
-                {['admin', 'worker', 'asha', 'anm'].map((r) => (
+                {['worker', 'asha', 'anm'].map((r) => (
                   <option key={r} value={r}>
                     {tr(roles[r])}
                   </option>
                 ))}
               </select>
-              <button className="button button-primary" onClick={onSignIn}>
-                {tr('Sign in')}
-              </button>
             </div>
           )}
-          {page === 'care' || page === 'daily' ? (
-            <Care
-              key={page}
-              daily={page === 'daily'}
-              user={user}
-              centres={overview?.centres || []}
-              startCentre={centreChoice}
-            />
-          ) : modules.some((m) => m[0] === page) ? (
-            <DistrictLab
-              key={page}
-              page={page}
-              worker={isWorker}
-              centreId={centreChoice}
-              guest={guest}
-            />
-          ) : isWorker ? (
-            <>
-              {workerView && (
-                <label>
-                  {tr('Assigned centre')}
-                  <select value={centreChoice} onChange={(e) => setCentreChoice(e.target.value)}>
-                    <option value="">{tr('Choose centre')}</option>
-                    {overview?.centres.map((c) => (
-                      <option key={c.id} value={c.id}>
-                        {tr(c.name)}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              )}
-              {(!workerView || centreChoice) && (
-                <WorkerWorkspace
-                  openCare={() => navigate('care')}
-                  key={centreChoice}
-                  centreId={centreChoice}
-                  onReload={refresh}
-                />
-              )}
-            </>
-          ) : (
-            <>
-              {page === 'overview' && <AdminOverview data={overview} onNavigate={navigate} />}
-              {page === 'trust' && (
-                <DataTrust
-                  centres={overview?.centres || []}
-                  onRefresh={refresh}
-                  canRecalculate={user.role === 'admin' || user.role === 'supervisor'}
-                />
-              )}
-              {page === 'children' && <ChildDirectory children={children} onReload={refresh} />}
-              {page === 'actions' && (
-                <ActionCentre actions={actions} referrals={referrals} onReload={refresh} />
-              )}
-              {page === 'twin' && <TwinPage centres={overview?.centres || []} />}
-              {page === 'simulation' && <SimulationPage />}
-              {page === 'import' && <ImportData onImported={refresh} />}
-              {page === 'model' && <ModelReadiness />}
-              {page === 'district-data' && <DistrictData />}
-              {page === 'access' && <UserAccess centres={overview?.centres || []} />}
-            </>
+          {workerView && (
+            <label className="ps-role">
+              {tr('Assigned centre')}
+              <select value={centre} onChange={(e) => setCentreChoice(e.target.value)}>
+                {centres.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {tr(c.name)}
+                  </option>
+                ))}
+              </select>
+            </label>
           )}
+          {group.panels.length > 1 && (
+            <div className="ps-tabs">
+              {group.panels.map(([id, title]) => (
+                <button key={id} aria-pressed={panel === id} onClick={() => go(id)}>
+                  {tr(title)}
+                </button>
+              ))}
+            </div>
+          )}
+          {failed && !isWorker && (
+            <button className="listen" onClick={() => void refresh().catch(() => {})}>
+              {tr('Try again')}
+            </button>
+          )}
+          {isWorker && panel === 'daily' && (
+            <div className="voice-nav">
+              <Dictate label="Ask by voice" receive={voiceNav} />
+              <small>{tr('Say briefing, child reports, maternal care or referrals.')}</small>
+            </div>
+          )}
+          <div key={panel} className="ps-screen">
+            {workerView && !centre ? tr('No centres yet') : content}
+          </div>
+          <footer>{tr('PoshanSetu · Decision support, not clinical diagnosis')}</footer>
         </main>
-        <footer className="app-footer">
-          <span>{tr('PoshanSetu · Decision support, not clinical diagnosis')}</span>
-          <span>{tr('Demo and imported records are labelled by source')}</span>
-        </footer>
       </div>
-      {menuOpen && (
-        <button
-          className="mobile-overlay"
-          onClick={() => setMenuOpen(false)}
-          aria-label={tr('Close menu')}
-        />
-      )}
     </div>
   )
 }

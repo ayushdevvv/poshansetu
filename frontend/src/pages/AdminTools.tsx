@@ -1,3 +1,6 @@
+import { GrowthChart } from './AdminOverview'
+import { Listen, spell } from '../components/Voice'
+import { useRef } from 'react'
 import { Playback } from '../components/FieldScene'
 import { nextStep } from '../lib/care'
 import { tr } from '../lib/language'
@@ -143,7 +146,7 @@ export function DataTrust({
                 <th>{tr('Plausibility')}</th>
                 <th>{tr('Heaping')}</th>
                 <th>{tr('Velocity')}</th>
-                <th>{tr('Benchmark')}</th>
+                <th>{tr(centres[0]?.dcs_status === 'illustrative' ? 'Consistency' : 'Benchmark')}</th>
                 <th>{tr('Timeliness')}</th>
                 <th>{tr('Status')}</th>
               </tr>
@@ -168,20 +171,24 @@ export function DataTrust({
                       </>
                     )}
                   </td>
-                  {['plausibility', 'digit_heaping', 'velocity', 'benchmark_fit', 'timeliness'].map(
-                    (k) => (
-                      <td key={k}>
-                        {c.components?.[k] === null || c.components?.[k] === undefined
-                          ? tr('Not available')
-                          : `${Math.round(c.components[k] * (c.dcs_status === 'illustrative' ? 1 : 100))}%`}
-                      </td>
-                    ),
-                  )}
+                  {[
+                    'plausibility',
+                    'digit_heaping',
+                    'velocity',
+                    c.dcs_status === 'illustrative' ? 'consistency' : 'benchmark_fit',
+                    'timeliness',
+                  ].map((k) => (
+                    <td key={k}>
+                      {c.components?.[k] === null || c.components?.[k] === undefined
+                        ? tr('Not available')
+                        : `${Math.round(c.components[k] * (c.dcs_status === 'illustrative' ? 1 : 100))}%`}
+                    </td>
+                  ))}
                   <td>
                     <span
                       className={`status-pill ${c.dcs_status === 'adequate' ? 'good' : c.dcs_status === 'watch' ? 'watch' : c.dcs_status === 'support_review' ? 'risk' : 'neutral'}`}
                     >
-                      {tr(c.dcs_status.replace('_', ' '))}
+                      {tr(c.dcs_status.replace(/_/g, ' '))}
                     </span>
                   </td>
                 </tr>
@@ -245,20 +252,24 @@ export function ChildDirectory({ children, onReload }: { children: Child[]; onRe
       children.filter(
         (c) =>
           c.pseudonymous_id.toLowerCase().includes(query.toLowerCase()) ||
-          c.centre_name.toLowerCase().includes(query.toLowerCase()),
+          tr(c.centre_name).toLowerCase().includes(query.toLowerCase()),
       ),
     [children, query],
   )
+  const request = useRef(0)
   async function getForecast(ch: Child) {
+    const ticket = ++request.current
+    window.scrollTo(0, 0)
     setSelected(ch)
     setForecast(null)
     setForecastLoading(true)
     try {
-      setForecast(await api<any>(`/worker/child/${ch.id}/forecast`))
+      const f = await api<any>(`/worker/child/${ch.id}/forecast`)
+      if (ticket === request.current) setForecast(f)
     } catch (e: any) {
-      setForecast({ error: e.message })
+      if (ticket === request.current) setForecast({ error: e.message })
     } finally {
-      setForecastLoading(false)
+      if (ticket === request.current) setForecastLoading(false)
     }
   }
   return (
@@ -266,9 +277,11 @@ export function ChildDirectory({ children, onReload }: { children: Child[]; onRe
       <div className="welcome-row">
         <div>
           <div className="eyebrow">{tr('CHILD RECORDS')}</div>
-          <h1>{tr('Growth register')}</h1>
+          <h1>{tr('Child health predictor')}</h1>
           <p className="muted">
-            {tr('Pseudonymous profiles and recorded measurements. No direct identifiers are displayed.')}
+            {tr(
+              '30-day weight estimates use eligible generated records up to age two. Review the recorded history first.',
+            )}
           </p>
         </div>
         <div className="search-box">
@@ -283,6 +296,58 @@ export function ChildDirectory({ children, onReload }: { children: Child[]; onRe
           />
         </div>
       </div>
+      {selected && (
+        <section className="panel detail-panel">
+          <div className="panel-head">
+            <div>
+              <h3>{selected.pseudonymous_id}</h3>
+              <p>
+                {tr(selected.centre_name)} · {selected.age_months} {tr('months')}
+              </p>
+            </div>
+            <button className="button button-secondary" onClick={() => setSelected(null)}>
+              {tr('Close')}
+            </button>
+          </div>
+          <GrowthChart
+            child={selected}
+            estimate={forecast?.predicted_weight_kg ? forecast : undefined}
+          />
+          <details>
+            <summary>{tr('Measurement history')}</summary>
+            <div className="timeline-measures">
+              {selected.measurements.map((m) => (
+                <div className="measure-point" key={m.date}>
+                  <span>{m.date}</span>
+                  <strong>
+                    {m.weight_kg.toFixed(2)} {tr('kg')}
+                  </strong>
+                </div>
+              ))}
+            </div>
+          </details>
+          <div className="forecast-box">
+            {forecastLoading ? (
+              <Spinner label={tr('Checking growth estimate')} />
+            ) : forecast?.error ? (
+              <>
+                <strong>{tr('Forecast not available')}</strong>
+                <p>{tr(forecast.error)}</p>
+              </>
+            ) : forecast ? (
+              <>
+                <strong>
+                  {tr('30-day estimated weight:')} {forecast.predicted_weight_kg} {tr('kg')} ·{' '}
+                  {forecast.forecast_date}
+                </strong>
+                <p>{tr('Experimental estimate · Not a clinical assessment.')}</p>
+              </>
+            ) : (
+              <span className="muted">{tr('Select a forecast to view the available result.')}</span>
+            )}
+          </div>
+        </section>
+      )}
       <section className="panel">
         <div className="panel-head">
           <div>
@@ -325,12 +390,12 @@ export function ChildDirectory({ children, onReload }: { children: Child[]; onRe
                       <td>{m?.date || '—'}</td>
                       <td>
                         <span className="source-label">
-                          {ch.provenance === 'synthetic_demo' ? tr('Demo') : tr('Imported')}
+                          {ch.provenance === 'synthetic_demo' ? tr('Generated') : tr('Imported')}
                         </span>
                       </td>
                       <td>
                         <button className="link-button" onClick={() => getForecast(ch)}>
-                          {tr('View')}
+                          {tr('Growth estimate')}
                           <ChevronDown size={14} />
                         </button>
                       </td>
@@ -364,51 +429,6 @@ export function ChildDirectory({ children, onReload }: { children: Child[]; onRe
           </div>
         )}
       </section>
-      {selected && (
-        <section className="panel detail-panel">
-          <div className="panel-head">
-            <div>
-              <h3>{selected.pseudonymous_id}</h3>
-              <p>
-                {tr(selected.centre_name)} · {selected.age_months} {tr('months')}
-              </p>
-            </div>
-            <button className="button button-secondary" onClick={() => setSelected(null)}>
-              {tr('Close')}
-            </button>
-          </div>
-          <div className="timeline-measures">
-            {selected.measurements.map((m) => (
-              <div className="measure-point" key={m.date}>
-                <span>{m.date}</span>
-                <strong>
-                  {m.weight_kg.toFixed(2)} {tr('kg')}
-                </strong>
-              </div>
-            ))}
-          </div>
-          <div className="forecast-box">
-            {forecastLoading ? (
-              <Spinner label={tr('Checking growth estimate')} />
-            ) : forecast?.error ? (
-              <>
-                <strong>{tr('Forecast not available')}</strong>
-                <p>{tr(forecast.error)}</p>
-              </>
-            ) : forecast ? (
-              <>
-                <strong>
-                  {tr('30-day estimated weight:')}
-                  {forecast.predicted_weight_kg} {tr('kg')}
-                </strong>
-                <p>{tr('Experimental estimate · Not a clinical assessment.')}</p>
-              </>
-            ) : (
-              <span className="muted">{tr('Select a forecast to view the available result.')}</span>
-            )}
-          </div>
-        </section>
-      )}
     </div>
   )
 }
@@ -614,6 +634,19 @@ export function ActionCentre({
   const [tab, setTab] = useState<'actions' | 'referrals'>('actions'),
     [busy, setBusy] = useState<number | null>(null)
   const { show } = useToast()
+  const [limit, setLimit] = useState(30)
+  const [state, setState] = useState('open')
+  const [q, setQuery] = useState('')
+  const match = (s: string) => s.toLowerCase().includes(q.trim().toLowerCase())
+  const tasks = actions.filter(
+    (a) =>
+      match(a.child_code + ' ' + tr(a.centre_name) + ' ' + tr(a.title)) &&
+      (state === 'all' ||
+        (state === 'open' ? ['open', 'in_progress'].includes(a.status) : a.status === state)),
+  )
+  const cases = referrals.filter((r) =>
+    match(r.child_code + ' ' + tr(r.centre_name) + ' ' + tr(r.facility_name)),
+  )
   async function changeAction(id: number, status: string) {
     setBusy(id)
     try {
@@ -652,16 +685,45 @@ export function ActionCentre({
           <span>{referrals.length}</span>
         </button>
       </div>
+      <div className="ps-row">
+        <input
+          type="search"
+          className="ps-filter"
+          aria-label={tr('Search')}
+          placeholder={tr('Search')}
+          value={q}
+          onChange={(e) => {
+            setQuery(e.target.value)
+            setLimit(30)
+          }}
+        />
+        {tab === 'actions' && (
+          <select
+            value={state}
+            aria-label={tr('Status')}
+            onChange={(e) => {
+              setState(e.target.value)
+              setLimit(30)
+            }}
+          >
+            <option value="open">{tr('Pending tasks')}</option>
+            <option value="completed">{tr('completed')}</option>
+            <option value="all">{tr('All records')}</option>
+          </select>
+        )}
+      </div>
       {tab === 'actions' ? (
         <section className="panel">
           <div className="panel-head">
             <div>
-              <h3>{tr('Open actions')}</h3>
+              <h3>
+                {tr('Automatic Task Assignment')} · {tasks.length}
+              </h3>
               <p>{tr('Update status after the activity is completed.')}</p>
             </div>
           </div>
-          {actions.length ? (
-            actions.map((a) => (
+          {tasks.length ? (
+            tasks.slice(0, limit).map((a) => (
               <div className="work-row" key={a.id}>
                 <span className={`severity-icon ${a.severity}`}>
                   <Activity size={17} />
@@ -685,7 +747,13 @@ export function ActionCentre({
                   <span className={`status-pill ${a.status === 'completed' ? 'good' : 'watch'}`}>
                     {tr(a.status)}
                   </span>
-                  {a.status !== 'completed' && (
+                  {['open', 'in_progress'].includes(a.status) && (
+                    <Listen
+                      parts={['child', ...spell(a.child_code), 'check']}
+                      spoken={a.child_code + '. ' + tr(a.title) + '. ' + tr(a.description)}
+                    />
+                  )}
+                  {['open', 'in_progress'].includes(a.status) && (
                     <Button
                       variant="secondary"
                       loading={busy === a.id}
@@ -709,7 +777,7 @@ export function ActionCentre({
               <p>{tr('See the latest status and outstanding follow-ups.')}</p>
             </div>
           </div>
-          {referrals.length ? (
+          {cases.length ? (
             <div className="table-wrap">
               <table>
                 <thead>
@@ -723,12 +791,16 @@ export function ActionCentre({
                   </tr>
                 </thead>
                 <tbody>
-                  {referrals.map((r) => (
+                  {cases.slice(0, limit).map((r) => (
                     <tr key={r.id}>
                       <td>{r.child_code}</td>
                       <td>{tr(r.centre_name)}</td>
                       <td>{tr(r.facility_name)}</td>
-                      <td>{new Date(r.referred_on).toLocaleDateString()}</td>
+                      <td>
+                        {new Date(r.referred_on).toLocaleDateString(
+                          document.documentElement.lang + '-IN',
+                        )}
+                      </td>
                       <td>
                         <select
                           className="small-select"
@@ -798,7 +870,13 @@ export function ActionCentre({
                           </option>
                         </select>
                       </td>
-                      <td>{r.followup_at ? new Date(r.followup_at).toLocaleDateString() : '—'}</td>
+                      <td>
+                        {r.followup_at
+                          ? new Date(r.followup_at).toLocaleDateString(
+                              document.documentElement.lang + '-IN',
+                            )
+                          : '—'}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -811,6 +889,11 @@ export function ActionCentre({
             />
           )}
         </section>
+      )}
+      {limit < (tab === 'actions' ? tasks.length : cases.length) && (
+        <Button variant="secondary" onClick={() => setLimit(limit + 30)}>
+          {tr('Show more')}
+        </Button>
       )}
     </div>
   )
@@ -853,7 +936,7 @@ export function ModelReadiness() {
               <p>
                 {tr(
                   status?.available
-                    ? 'Open a fictional child record to review an experimental estimate.'
+                    ? 'Open an eligible generated record to view a research estimate.'
                     : 'You can continue reviewing recorded measurements and follow-ups.',
                 )}
               </p>
@@ -914,7 +997,7 @@ export function TwinPage({ centres }: { centres: Centre[] }) {
               <span className="source-label">
                 {tr(
                   centre.provenance === 'synthetic_demo'
-                    ? 'Fictional demonstration data'
+                    ? 'Generated records'
                     : 'Imported centre information',
                 )}
               </span>
@@ -988,7 +1071,9 @@ function NandurbarEvidence() {
                       {tr(r.source)} · {r.report_month}
                     </small>
                   </div>
-                  <strong>{Number(r.value).toLocaleString('en-IN')}</strong>
+                  <strong>
+                    {Number(r.value).toLocaleString(document.documentElement.lang + '-IN')}
+                  </strong>
                 </div>
               ))}
           </div>
@@ -1045,7 +1130,7 @@ export function SimulationPage() {
     urgent_share: 0.25,
     sla_hours: 72,
     horizon_days: 30,
-    district: 'Nandurbar demonstration',
+    district: 'Nandurbar',
   })
   const [result, setResult] = useState<any>(null),
     [loading, setLoading] = useState(false),
@@ -1169,6 +1254,27 @@ export function SimulationPage() {
               {result.playback && (
                 <Playback trace={result.playback.find((t: any) => t.level === demand)} />
               )}
+              <div className="ps-bars ps-scenarios">
+                <h3>{tr('Visits within target')}</h3>
+                {result.scenarios
+                  .filter((s: any) => s.demand_level === demand)
+                  .map((s: any, i: number) => (
+                    <div key={s.scenario}>
+                      <span>
+                        {tr(s.scenario)}
+                        <b>{s.first_visit_sla_pct}%</b>
+                      </span>
+                      <div>
+                        <i
+                          style={{
+                            width: s.first_visit_sla_pct + '%',
+                            background: i === 0 ? '#5078ce' : '#088678',
+                          }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+              </div>
               <div className="scenario-table">
                 {result.scenarios
                   .filter((s: any) => s.demand_level === demand)
@@ -1469,13 +1575,13 @@ export function UserAccess({ centres }: { centres: Centre[] }) {
                         <strong>{tr(u.full_name)}</strong>
                       </td>
                       <td>{tr(roleLabel(u.role))}</td>
-                      <td>{u.email}</td>
+                      <td>{u.email?.endsWith('@poshansetu.demo') ? tr('Local account') : u.email}</td>
                       <td>
                         {['worker', 'asha', 'anm'].includes(u.role)
                           ? tr(centres.find((c) => c.id === u.centre_id)?.name || tr('Centre not found'))
                           : u.scope_block
-                            ? `${u.scope_block}, ${u.scope_district}`
-                            : u.scope_district || tr('District wide')}
+                            ? `${tr(u.scope_block)}, ${tr(u.scope_district)}`
+                            : tr(u.scope_district) || tr('District wide')}
                       </td>
                       <td>
                         <span className={`status-pill ${u.is_active ? 'good' : 'risk'}`}>

@@ -172,7 +172,12 @@ def care_register(
     return {
         "centre": c.name,
         "children": [
-            {"id": x.id, "pseudonymous_id": x.pseudonymous_id} for x in children
+            {
+                "id": x.id,
+                "pseudonymous_id": x.pseudonymous_id,
+                "provenance": x.provenance,
+            }
+            for x in children
         ],
         "records": [case_out(p) for p in cases],
         "referrals": [referral_out(r, db) for r in referrals],

@@ -9,6 +9,11 @@ self.addEventListener('install', (e) =>
       if (!res.ok) throw Error('Shell not available')
       const html = await res.clone().text()
       const assets = [...html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map((m) => m[1])
+      const css = assets.filter((a) => a.endsWith('.css'))
+      for (const file of css) {
+        const body = await (await fetch(file)).text()
+        assets.push(...Array.from(body.matchAll(/(\/assets\/[a-zA-Z0-9._-]+\.woff2)/g), (m) => m[1]))
+      }
       await cache.addAll([
         ...new Set([...assets, ...['en', 'hi', 'mr'].map((v) => '/audio/' + v + '.mp3')]),
       ])
@@ -37,7 +42,7 @@ self.addEventListener('fetch', (e) => {
   )
     return
   if (r.mode === 'navigate') {
-    e.respondWith(fetch(r).catch(() => caches.match('/', {ignoreVary:true})))
+    e.respondWith(fetch(r).catch(() => caches.match('/', { ignoreVary: true })))
     return
   }
   if (/^\/(assets|audio)\//.test(u.pathname))

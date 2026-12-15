@@ -102,7 +102,6 @@ function AppContent() {
   }
   return (
     <>
-      <LanguageTools />
       <Landing
         onLaunch={() => explore('admin')}
         onWorker={() => explore('worker')}

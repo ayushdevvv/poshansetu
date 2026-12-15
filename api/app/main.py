@@ -98,7 +98,7 @@ def seed_demo(db: Session):
     ]
     for i, name in enumerate(names):
         c = Centre(
-            code=f"DEMO-NDB-{i+1:03}",
+            code=f"AWC-NDB-{i+1:03}",
             name=name,
             district="Nandurbar (demonstration)",
             state="Maharashtra",
@@ -155,7 +155,7 @@ def seed_demo(db: Session):
             age_months = 3 + rng.randint(0, 48)
             birth = today - timedelta(days=age_months * 30)
             child = Child(
-                pseudonymous_id=f"DEMO-{ci+1:02}-{j+1:03}",
+                pseudonymous_id=f"CH-{ci+1:02}-{j+1:03}",
                 centre_id=c.id,
                 birth_date=birth,
                 sex=rng.choice(["F", "M"]),
@@ -571,16 +571,50 @@ def admin_overview(
         .order_by(Referral.referred_on.desc())
         .limit(10)
     ).all()
+    # Scope chart aggregates before grouping. Directory and task lists have independent page limits.
+    by_year = func.extract("year", Measurement.measurement_date)
+    by_month = func.extract("month", Measurement.measurement_date)
+    measures = db.execute(
+        select(
+            by_year,
+            by_month,
+            func.count(Measurement.id),
+            func.avg(Measurement.weight_kg),
+        )
+        .where(
+            Measurement.valid.is_(True),
+            Measurement.centre_id.in_(ids) if ids is not None else True,
+        )
+        .group_by(by_year, by_month)
+        .order_by(by_year.desc(), by_month.desc())
+        .limit(12)
+    ).all()
+    stages = db.execute(
+        select(Referral.status, func.count(Referral.id))
+        .where(referral_filter)
+        .group_by(Referral.status)
+    ).all()
     trend = db.execute(
         select(DCSMonthly.period, func.avg(DCSMonthly.score))
         .where(dcs_filter, DCSMonthly.score.is_not(None))
         .group_by(DCSMonthly.period)
-        .order_by(DCSMonthly.period.asc())
+        .order_by(DCSMonthly.period.desc())
         .limit(12)
     ).all()
     return {
         **summary,
-        "dcs_history": [{"period": p, "score": round(float(v), 1)} for p, v in trend],
+        "monthly_measurements": [
+            {
+                "period": f"{int(y):04}-{int(m):02}",
+                "n": int(n),
+                "value": round(float(w), 2),
+            }
+            for y, m, n, w in reversed(measures)
+        ],
+        "referral_stages": dict(stages),
+        "dcs_history": [
+            {"period": p, "score": round(float(v), 1)} for p, v in reversed(trend)
+        ],
         "centres": centres,
         "actions": [action_out(x, db) for x in actions],
         "referrals": [referral_out(x, db) for x in referrals],
@@ -950,9 +984,24 @@ def worker_overview(
         raise HTTPException(404, "Centre not found.")
     apply_due_escalations(db, user.id, [centre_id] if centre_id is not None else [])
     db.commit()
+    return _centre_report(db, centre_id, "worker")
+
+
+@app.get("/api/v1/worker/reports")
+def assigned_reports(
+    db: Session = Depends(get_db),
+    user: User = Depends(require_roles("asha", "anm")),
+):
+    # Derive scope only from the authenticated assignment, even for a supplied query string.
+    return _centre_report(db, user.centre_id, user.role)
+
+
+def _centre_report(db, centre_id, owner):
     if centre_id is None:
         raise HTTPException(409, "This account is not assigned to an Anganwadi Centre.")
     c = db.get(Centre, centre_id)
+    if c is None:
+        raise HTTPException(404, "Centre not found.")
     children = db.scalars(
         select(Child)
         .where(Child.centre_id == centre_id, Child.active == True)
@@ -962,7 +1011,7 @@ def worker_overview(
         select(Action)
         .where(
             Action.centre_id == centre_id,
-            Action.owner_role == "worker",
+            Action.owner_role == owner,
             Action.status.in_(["open", "in_progress"]),
         )
         .order_by(Action.due_at.asc())
@@ -1108,7 +1157,13 @@ def worker_child_forecast(
     try:
         return growth_model.predict(rows, ch)
     except Exception as exc:
-        raise HTTPException(503, str(exc))
+        from .growth_model import ModelUnavailable
+
+        if isinstance(exc, ModelUnavailable) and growth_model.model is not None:
+            raise HTTPException(422, str(exc)) from exc
+        raise HTTPException(
+            503, "Growth estimate unavailable. Please try again later."
+        ) from exc
 
 
 PUBLIC_SIM_ATTEMPTS = defaultdict(deque)
@@ -1210,13 +1265,19 @@ def demo_updated_forecast(child_id: int, payload: dict):
     from datetime import date, timedelta
 
     centre, index = divmod(child_id, 100)
-    if not 1 <= centre <= 6 or not 0 <= index < 4:
+    if not 1 <= centre <= 500 or not 0 <= index < 20:
         raise HTTPException(404, "Sample record not found.")
-    today = date.today()
+    from .care import today as india_day
+
+    today = india_day()
+    months = payload.get("age_months", 15 + index)
+    # Earlier browser snapshots used a different generated age band.
+    if months not in (15 + index, 24 + index):
+        raise HTTPException(422, "Check the measurement history.")
     child = SimpleNamespace(
         id=child_id,
-        pseudonymous_id=f"SAMPLE-{centre}-{index+1}",
-        birth_date=today - timedelta(days=(12 + index * 3) * 30),
+        pseudonymous_id=f"CH-{centre:03}-{index+1:02}",
+        birth_date=today - timedelta(days=months * 30),
         sex="F" if index % 2 else "M",
         provenance="synthetic_demo",
     )
@@ -1245,6 +1306,10 @@ def demo_updated_forecast(child_id: int, payload: dict):
             raise ValueError()
     except (ValueError, TypeError, KeyError):
         raise HTTPException(422, "Check the sample measurement history.")
+    if (rows[-1].measurement_date - child.birth_date).days > 730:
+        raise HTTPException(
+            422, "This research estimate is limited to children up to two years old."
+        )
     try:
         return growth_model.predict(rows, child)
     except Exception:

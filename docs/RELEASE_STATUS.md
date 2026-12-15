@@ -1,4 +1,4 @@
-# Field care release
+# District and worker release
 
 ## How records move
 
@@ -10,7 +10,7 @@
 | District administrator | Account provisioning, all centres, service entries and handoff overrides |
 | Supervisor, CDPO, district officer | Review maternal records under the existing area rules. CDPO is restricted to a block and district, district officers to their district. The existing supervisor role has district-wide visibility. |
 
-The API verifies centre scope, matching child links, assignment and allowed services. An assignment is to a team role at a centre. Child referrals follow referral, acknowledgement, follow-up and verified closure in sequence. Anganwadi and management accounts retain their existing referral responsibilities. The maternal service record is an append-only history with revisions. The expected delivery date, follow-up dates and service details come from users. The app does not calculate clinical eligibility or immunisation schedules.
+ASHA and ANM can read child reports for their own centre using GET /api/v1/worker/reports. The server derives the centre from the signed-in user. The API verifies centre scope, matching child links, assignment and allowed services. An assignment is to a team role at a centre. Child referrals follow referral, acknowledgement, follow-up and verified closure in sequence. Anganwadi and management accounts retain their existing referral responsibilities. The maternal service record is an append-only history with revisions. The expected delivery date, follow-up dates and service details come from users. The app does not calculate clinical eligibility or immunisation schedules.
 
 ## Storage and connectivity
 
@@ -18,8 +18,12 @@ The API verifies centre scope, matching child links, assignment and allowed serv
 - Authenticated field edits enter IndexedDB before going to POST /api/v1/sync. A per-user request ID and payload digest are committed with the change. Lost responses can be retried. Revisions, action timestamps, referral states and child/date uniqueness detect conflicts. Permanent rejections need review. Subsequent changes to the same record wait behind a conflict.
 - The service worker caches public assets and audio only. IndexedDB stores previously visited field views and selected district views under the signed-in account and its assignment. Use a production build over localhost or HTTPS. First login, loading new views, CSV imports, managing users, estimates and full scenario comparison require connectivity.
 - Automatic retry runs on reconnection, reopening, focus and every 30 seconds while the app is open. After token expiry, sign in to the same account. Sign-out removes cached account views and leaves pending drafts for that account. Do not clear site storage before synchronising. Browser storage is not independently encrypted. Use trusted, access-controlled devices. A shared browser profile is inappropriate for sensitive data.
-- English, Hindi and Marathi are selectable. IDs, original user notes, imported text and technical CSV fields retain their original content. Browser-native date pickers follow device settings. Spoken guidance uses an installed local voice when available and bundled eSpeak NG audio otherwise. Larger fallback counts are read digit by digit. Microphone access is unnecessary.
+- English, Hindi and Marathi are selectable. IDs, original user notes, imported text and technical CSV fields retain their original content. Browser-native date pickers follow device settings. Spoken guidance uses an installed local voice when available and bundled eSpeak NG audio otherwise. Larger fallback counts are read digit by digit. Playback needs no microphone. Optional voice commands and dictation use browser speech recognition after a permission notice. Recognition support, language coverage, connectivity requirements and processing location depend on the browser. References and original case notes remain in their recorded form.
 - Field movement is generated from the SimPy resource allocation log. The detailed simulation uses schematic sites. A local discrete-event queue runs if the trace API is unreachable, clearly labelled on screen. Without WebGL2 the same timeline is drawn as a flat plan. Historical research tables remain separate.
+
+## Data boundaries
+
+Monthly trends and referral stage counts are aggregated over the account scope. Individual directory, flag and work lists on signed-in district accounts use up to 500 records of each type per request. Signed-in child histories show the most recent six entries. The forecast API uses the valid series. Guest profiles have up to twelve initial observations each. This release uses a generated age range of 15 to 34 months for new guest registers, retains previously saved ages and updates generated display codes. Guest referrals include different workflow stages to exercise role transitions. Imported identities and clinical data are never seeded by the guest workspace.
 
 ## Verification
 
@@ -37,4 +41,4 @@ python -m playwright install chromium
 python qa/check_browser.py
 ```
 
-The script creates a temporary installation, starts the local launcher, verifies authenticated offline saves and replay, checks a competing edit, and opens the guest event scene and all three languages offline. Its browser data and local test database are separate from your normal profile.
+The script creates a temporary installation, starts the local launcher, verifies authenticated offline saves and replay, checks a competing edit, and opens the guest event scene and all three languages offline. It also checks a three-role care handoff, growth prediction, both workspace layouts and mobile overflow. Scripted recognition events exercise commands and numeric dictation without recording audio. Physical microphone quality is outside these tests. Its browser data and local test database are separate from your normal profile.

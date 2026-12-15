@@ -6,14 +6,17 @@ const dict: Record<string, string[]> = catalog
 export function tr(s: string): string {
   if (!s || typeof s !== 'string') return s
   const key = s.trim()
-  if (dict[key]) return dict[key][lang === 'hi' ? 1 : lang === 'mr' ? 2 : 0]
+  if (Object.hasOwnProperty.call(dict, key)) return dict[key][lang === 'hi' ? 1 : lang === 'mr' ? 2 : 0]
   if (lang !== 'en' && key.includes(': ')) {
     const [prefix, ...rest] = key.split(': ')
-    if (dict[prefix]) return tr(prefix) + ' · ' + rest.join(': ')
+    if (Object.hasOwnProperty.call(dict, prefix)) return tr(prefix) + ' · ' + rest.join(': ')
   }
   if (key.includes('; ')) return key.split('; ').map(tr).join(' · ')
   if (lang !== 'en')
-    return s.replace(/^(Sample centre|Block) (\d+)$/, (_, prefix, n) => tr(prefix) + ' ' + n)
+    return s.replace(
+      /^(Sample centre|Anganwadi centre|Block) (\d+)$/,
+      (_, prefix, n) => tr(prefix) + ' ' + n,
+    )
   return s
 }
 export function LanguageTools() {
@@ -23,6 +26,7 @@ export function LanguageTools() {
         aria-label={tr('Language')}
         value={lang}
         onChange={(e) => {
+          window.dispatchEvent(new Event('before-language'))
           localStorage.setItem('poshan_language', e.target.value)
           location.reload()
         }}

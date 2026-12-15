@@ -150,9 +150,9 @@
   "वाढीच्या नोंदी तपासा"
  ],
  "Explore fictional child records": [
-  "Explore fictional child records",
-  "काल्पनिक बाल रिकॉर्ड देखें",
-  "बालकांच्या काल्पनिक नोंदी पाहा"
+  "Generated records",
+  "कृत्रिम डेटा",
+  "कृत्रिम नोंदी"
  ],
  "Growth records": [
   "Growth records",
@@ -290,9 +290,9 @@
   "उत्तम माहिती. उत्तम काळजी."
  ],
  "Explore all four workspaces with fictional records. No account is needed.": [
-  "Explore all four workspaces with fictional records. No account is needed.",
-  "बिना खाते के काल्पनिक रिकॉर्ड से चारों कार्यक्षेत्र देखें।",
-  "खात्याशिवाय काल्पनिक नोंदींसह चारही कार्यक्षेत्रे पाहा."
+  "Generated records",
+  "कृत्रिम डेटा",
+  "कृत्रिम नोंदी"
  ],
  "Decision support, not diagnosis.": [
   "Decision support, not diagnosis.",
@@ -490,9 +490,9 @@
   "मुक्तपणे पाहा"
  ],
  "Fictional records stay on this device.": [
-  "Fictional records stay on this device.",
-  "काल्पनिक रिकॉर्ड इसी उपकरण पर रहते हैं।",
-  "काल्पनिक नोंदी याच उपकरणावर राहतात."
+  "Generated records",
+  "कृत्रिम डेटा",
+  "कृत्रिम नोंदी"
  ],
  "Switch view": [
   "Switch view",
@@ -515,9 +515,9 @@
   "पोषणसेतू · निर्णयास सहाय्य, वैद्यकीय निदान नाही"
  ],
  "Demo and imported records are labelled by source": [
-  "Demo and imported records are labelled by source",
-  "नमूना और आयातित रिकॉर्ड का स्रोत दिखाया गया है",
-  "नमुना आणि आयात नोंदींचे स्रोत दर्शवले आहेत"
+  "Generated records",
+  "कृत्रिम डेटा",
+  "कृत्रिम नोंदी"
  ],
  "Close menu": [
   "Close menu",
@@ -550,9 +550,9 @@
   "गणना झालेली नाही"
  ],
  "Schematic demonstration view. Marker positions are illustrative, not geographic coordinates.": [
-  "Schematic demonstration view. Marker positions are illustrative, not geographic coordinates.",
-  "सांकेतिक दृश्य। चिह्न वास्तविक भौगोलिक स्थान नहीं हैं।",
-  "सांकेतिक दृश्य. चिन्हे खरी भौगोलिक स्थाने दाखवत नाहीत."
+  "Marker positions are schematic. They do not indicate addresses.",
+  "चिह्न केवल नक्शे की रूपरेखा दिखाते हैं। ये पते नहीं हैं।",
+  "खुणा फक्त आराखड्यासाठी आहेत. त्या पत्ते दर्शवत नाहीत."
  ],
  "Please wait": [
   "Please wait",
@@ -860,9 +860,9 @@
   "स्रोत"
  ],
  "Demo": [
-  "Demo",
-  "प्रदर्शन",
-  "नमुना"
+  "Generated",
+  "कृत्रिम",
+  "कृत्रिम"
  ],
  "Imported": [
   "Imported",
@@ -1422,7 +1422,7 @@
  "Schematic locations": [
   "Schematic locations",
   "सांकेतिक स्थान",
-  "सांकेतिक स्थाने"
+  "आराखड्यातील ठिकाणे"
  ],
  "SELECTED CENTRE": [
   "SELECTED CENTRE",
@@ -2045,9 +2045,9 @@
   "केंद्र उघडले नाही"
  ],
  "FICTIONAL DEMONSTRATION": [
-  "FICTIONAL DEMONSTRATION",
-  "काल्पनिक प्रदर्शन",
-  "काल्पनिक प्रात्यक्षिक"
+  "Generated records",
+  "कृत्रिम डेटा",
+  "कृत्रिम नोंदी"
  ],
  "ASSIGNED RECORDS": [
   "ASSIGNED RECORDS",
@@ -2130,9 +2130,9 @@
   "तुमचा पासवर्ड"
  ],
  "Accounts are assigned by your administrator. Fictional guest records are not transferred into official records.": [
-  "Accounts are assigned by your administrator. Fictional guest records are not transferred into official records.",
-  "प्रशासक खाते देता है। काल्पनिक अतिथि रिकॉर्ड आधिकारिक रिकॉर्ड में नहीं जाते।",
-  "प्रशासक खाते देतो. काल्पनिक अतिथी नोंदी अधिकृत नोंदींमध्ये जात नाहीत."
+  "Your administrator assigns accounts. Guest records stay separate.",
+  "खाते आपके प्रशासक देते हैं। अतिथि रिकॉर्ड अलग रहते हैं।",
+  "खाती प्रशासक देतात. पाहुण्यांच्या नोंदी स्वतंत्र राहतात."
  ],
  "Your workspace is ready.": [
   "Your workspace is ready.",
@@ -2195,9 +2195,9 @@
   "तुमची दैनंदिन कामे"
  ],
  "Demo workspace": [
-  "Demo workspace",
-  "प्रदर्शन कार्यक्षेत्र",
-  "नमुना कार्यक्षेत्र"
+  "Generated records",
+  "कृत्रिम डेटा",
+  "कृत्रिम नोंदी"
  ],
  "New referral": [
   "New referral",
@@ -2295,9 +2295,9 @@
   "दिनांक"
  ],
  "Experimental estimate for demonstration. Not a diagnosis.": [
-  "Experimental estimate for demonstration. Not a diagnosis.",
-  "प्रदर्शन के लिए प्रायोगिक अनुमान। यह निदान नहीं है।",
-  "प्रात्यक्षिकासाठी प्रायोगिक अंदाज. हे निदान नाही."
+  "Generated records",
+  "कृत्रिम डेटा",
+  "कृत्रिम नोंदी"
  ],
  "Referral follow-up": [
   "Referral follow-up",
@@ -2495,9 +2495,9 @@
   "अतिथी"
  ],
  "Sample centre": [
-  "Sample centre",
-  "नमूना केंद्र",
-  "नमुना केंद्र"
+  "Anganwadi centre",
+  "आंगनवाड़ी केंद्र",
+  "अंगणवाडी केंद्र"
  ],
  "Illustrative district": [
   "Illustrative district",
@@ -2505,24 +2505,24 @@
   "काल्पनिक जिल्हा"
  ],
  "Nandurbar (fictional study)": [
-  "Nandurbar (fictional study)",
-  "नंदुरबार (काल्पनिक अध्ययन)",
-  "नंदुरबार (काल्पनिक अभ्यास)"
+  "Nandurbar",
+  "नंदुरबार",
+  "नंदुरबार"
  ],
  "Nandurbar (demonstration)": [
-  "Nandurbar (demonstration)",
-  "नंदुरबार (उदाहरण)",
-  "नंदुरबार (प्रात्यक्षिक)"
+  "Nandurbar",
+  "नंदुरबार",
+  "नंदुरबार"
  ],
  "Sample health centre": [
-  "Sample health centre",
-  "नमूना स्वास्थ्य केंद्र",
-  "नमुना आरोग्य केंद्र"
+  "Primary Health Centre",
+  "प्राथमिक स्वास्थ्य केंद्र",
+  "प्राथमिक आरोग्य केंद्र"
  ],
  "Fictional follow-up": [
-  "Fictional follow-up",
-  "काल्पनिक अनुवर्ती कार्य",
-  "काल्पनिक पाठपुरावा"
+  "Follow-up",
+  "फॉलो अप",
+  "पाठपुरावा"
  ],
  "Joint AWW / ASHA verification visit": [
   "Joint AWW / ASHA verification visit",
@@ -2540,29 +2540,29 @@
   "मोजमाप गुणवत्ता तपासणी"
  ],
  "Demonstration follow-up. Verify the latest measurements and arrange a qualified review if needed.": [
-  "Demonstration follow-up. Verify the latest measurements and arrange a qualified review if needed.",
-  "नमूना अनुवर्ती कार्य। ताज़ा माप जाँचें और ज़रूरत पर विशेषज्ञ समीक्षा कराएँ।",
-  "नमुना पाठपुरावा. ताजी मोजमापे तपासा व आवश्यक असल्यास तज्ज्ञांचा आढावा घ्या."
+  "Verify the latest measurements and arrange a qualified review if needed.",
+  "हाल के माप जाँचें और ज़रूरत पड़ने पर विशेषज्ञ से समीक्षा करवाएँ।",
+  "अलीकडील मोजमाप तपासा व आवश्यक असल्यास तज्ज्ञांकडून तपासणी करून घ्या."
  ],
  "Demonstration task to verify the weighing process and device condition.": [
-  "Demonstration task to verify the weighing process and device condition.",
-  "वजन प्रक्रिया और उपकरण जाँचने का नमूना कार्य।",
-  "वजन प्रक्रिया आणि उपकरण तपासण्याचे नमुना काम."
+  "Check the weighing process and device condition.",
+  "तौलने की प्रक्रिया और उपकरण की स्थिति जाँचें।",
+  "वजन करण्याची पद्धत आणि उपकरणाची स्थिती तपासा."
  ],
  "Fictional referral record for workflow demonstration": [
-  "Fictional referral record for workflow demonstration",
-  "कार्यप्रवाह के लिए काल्पनिक रेफरल",
-  "कार्यपद्धतीसाठी काल्पनिक संदर्भ"
+  "Follow-up",
+  "फॉलो अप",
+  "पाठपुरावा"
  ],
  "Demonstration Primary Health Centre": [
-  "Demonstration Primary Health Centre",
-  "नमूना प्राथमिक स्वास्थ्य केंद्र",
-  "नमुना प्राथमिक आरोग्य केंद्र"
+  "Primary Health Centre",
+  "प्राथमिक स्वास्थ्य केंद्र",
+  "प्राथमिक आरोग्य केंद्र"
  ],
  "Demonstration Community Health Centre": [
-  "Demonstration Community Health Centre",
-  "नमूना सामुदायिक स्वास्थ्य केंद्र",
-  "नमुना सामुदायिक आरोग्य केंद्र"
+  "Community Health Centre",
+  "सामुदायिक स्वास्थ्य केंद्र",
+  "सामुदायिक आरोग्य केंद्र"
  ],
  "No increase is recorded across the latest two measurements. Verify measurement quality and arrange qualified review. This is not a diagnosis.": [
   "No increase is recorded across the latest two measurements. Verify measurement quality and arrange qualified review. This is not a diagnosis.",
@@ -2915,9 +2915,9 @@
   "समारोपाच्या प्रतीक्षेत"
  ],
  "Demonstration data": [
-  "Demonstration data",
-  "नमूना डेटा",
-  "नमुना माहिती"
+  "Generated records",
+  "कृत्रिम डेटा",
+  "कृत्रिम नोंदी"
  ],
  "Imported data": [
   "Imported data",
@@ -3015,9 +3015,9 @@
   "अपुरा डेटा"
  ],
  "Fictional demonstration data": [
-  "Fictional demonstration data",
-  "काल्पनिक नमूना डेटा",
-  "काल्पनिक नमुना माहिती"
+  "Generated records",
+  "कृत्रिम डेटा",
+  "कृत्रिम नोंदी"
  ],
  "Imported centre information": [
   "Imported centre information",
@@ -3035,9 +3035,9 @@
   "वाढीचा अंदाज अद्याप उपलब्ध नाही"
  ],
  "Open a fictional child record to review an experimental estimate.": [
-  "Open a fictional child record to review an experimental estimate.",
-  "प्रयोगात्मक अनुमान के लिए काल्पनिक बाल रिकॉर्ड खोलें।",
-  "प्रायोगिक अंदाजासाठी काल्पनिक बाल नोंद उघडा."
+  "Open an eligible generated record to view a research estimate.",
+  "शोध अनुमान के लिए पात्र कृत्रिम रिकॉर्ड खोलें।",
+  "संशोधनातील अंदाजासाठी पात्र कृत्रिम नोंद उघडा."
  ],
  "You can continue reviewing recorded measurements and follow-ups.": [
   "You can continue reviewing recorded measurements and follow-ups.",
@@ -3265,14 +3265,14 @@
   "जुना सार्वजनिक अहवाल (पथकाने दिलेला)"
  ],
  "operational_awc_demo": [
-  "operational_awc_demo",
-  "कार्यरत केंद्र (नमूना)",
-  "कार्यरत केंद्रे (नमुना)"
+  "Operational centres",
+  "कार्यरत केंद्र",
+  "कार्यरत केंद्रे"
  ],
  "synthetic_demo": [
-  "synthetic_demo",
-  "काल्पनिक नमूना",
-  "काल्पनिक नमुना"
+  "Generated records",
+  "कृत्रिम डेटा",
+  "कृत्रिम नोंदी"
  ],
  "public_aggregate": [
   "public_aggregate",
@@ -3280,9 +3280,9 @@
   "सार्वजनिक एकत्रित माहिती"
  ],
  "PoshanSetu synthetic demo": [
-  "PoshanSetu synthetic demo",
-  "पोषणसेतु काल्पनिक प्रदर्शन",
-  "पोषणसेतू काल्पनिक नमुना"
+  "Generated records",
+  "कृत्रिम डेटा",
+  "कृत्रिम नोंदी"
  ],
  "This record has changed. Review the latest version.": [
   "This record has changed. Review the latest version.",
@@ -3460,9 +3460,9 @@
   "सीएसव्ही फाइल अपलोड करा."
  ],
  "Sample record not found.": [
-  "Sample record not found.",
-  "नमूना रिकॉर्ड नहीं मिला।",
-  "नमुना नोंद सापडली नाही."
+  "Record not found.",
+  "रिकॉर्ड नहीं मिला।",
+  "नोंद सापडली नाही."
  ],
  "A growth estimate is not available for this measurement history.": [
   "A growth estimate is not available for this measurement history.",
@@ -3470,9 +3470,9 @@
   "या मोजमापांवरून अंदाज उपलब्ध नाही."
  ],
  "Check the sample measurement history.": [
-  "Check the sample measurement history.",
-  "नमूना माप इतिहास जाँचें।",
-  "नमुना मोजमाप इतिहास तपासा."
+  "Check the measurement history.",
+  "पिछले माप जाँचें।",
+  "मागील मोजमाप तपासा."
  ],
  "File exceeds the 10 MB upload limit.": [
   "File exceeds the 10 MB upload limit.",
@@ -3585,13 +3585,13 @@
   "स्रोत http:// किंवा https:// ने सुरू व्हावा"
  ],
  "M": [
-  "M",
-  "पुरुष",
+  "Boy",
+  "बालक",
   "मुलगा"
  ],
  "F": [
-  "F",
-  "महिला",
+  "Girl",
+  "बालिका",
   "मुलगी"
  ],
  "U": [
@@ -3676,23 +3676,23 @@
  ],
  "At least three valid measurements are required before forecasting.": [
   "At least three valid measurements are required before forecasting.",
-  "अनुमान के लिए तीन मान्य माप आवश्यक हैं।",
-  "अंदाजासाठी तीन वैध मोजमापे आवश्यक आहेत."
+  "अनुमान के लिए कम से कम तीन मान्य माप चाहिए।",
+  "अंदाजासाठी किमान तीन वैध मोजमापे आवश्यक आहेत."
  ],
  "The latest measurements are too close together for this forecast.": [
   "The latest measurements are too close together for this forecast.",
-  "हाल के मापों में समय का अंतर कम है।",
-  "मागील मोजमापांतील कालावधी खूप कमी आहे."
+  "अंतिम दो मापों के बीच पर्याप्त समय नहीं है।",
+  "शेवटच्या दोन मोजमापांमध्ये पुरेसा कालावधी नाही."
  ],
  "At least 30 days of measurement history are required.": [
   "At least 30 days of measurement history are required.",
-  "कम से कम 30 दिन का माप इतिहास चाहिए।",
-  "किमान ३० दिवसांचा मोजमाप इतिहास आवश्यक आहे."
+  "कम से कम 30 दिन के मापों की जानकारी आवश्यक है।",
+  "किमान 30 दिवसांच्या मोजमापांची नोंद आवश्यक आहे."
  ],
  "Estimates are currently limited to fictional demonstration records.": [
-  "Estimates are currently limited to fictional demonstration records.",
-  "अनुमान अभी केवल काल्पनिक रिकॉर्ड के लिए हैं।",
-  "अंदाज सध्या फक्त काल्पनिक नोंदींसाठी आहेत."
+  "Estimates are limited to generated records.",
+  "अनुमान केवल कृत्रिम रिकॉर्ड पर उपलब्ध हैं।",
+  "अंदाज फक्त कृत्रिम नोंदींसाठी उपलब्ध आहेत."
  ],
  "This research estimate is limited to children up to two years old.": [
   "This research estimate is limited to children up to two years old.",
@@ -3855,9 +3855,9 @@
   "अंदाज अवैध आहे. तज्ज्ञांकडून तपासणी करून घ्या."
  ],
  "Growth estimates are not available in the sample workspace.": [
-  "Growth estimates are not available in the sample workspace.",
-  "नमूना कार्यक्षेत्र में अनुमान उपलब्ध नहीं हैं।",
-  "नमुना कार्यक्षेत्रात अंदाज उपलब्ध नाहीत."
+  "Generated records",
+  "कृत्रिम डेटा",
+  "कृत्रिम नोंदी"
  ],
  "Loading your workspace": [
   "Loading your workspace",
@@ -3978,5 +3978,330 @@
   "In progress",
   "जारी",
   "प्रगतीपथावर"
+ ],
+ "Choose your workspace": [
+  "Choose your workspace",
+  "अपना कार्यक्षेत्र चुनें",
+  "तुमचे कार्यक्षेत्र निवडा"
+ ],
+ "Nutrition and care for mothers and children": [
+  "Nutrition and care for mothers and children",
+  "माताओं और बच्चों का पोषण और देखभाल",
+  "माता आणि बालकांचे पोषण व काळजी"
+ ],
+ "Child health predictor": [
+  "Child health predictor",
+  "बाल स्वास्थ्य पूर्वानुमान",
+  "बाल आरोग्याचा अंदाज"
+ ],
+ "About data": [
+  "About data",
+  "डेटा की जानकारी",
+  "माहितीचे तपशील"
+ ],
+ "Daily tasks": [
+  "Daily tasks",
+  "आज के काम",
+  "आजची कामे"
+ ],
+ "Child reports": [
+  "Child reports",
+  "बच्चों की रिपोर्ट",
+  "बालकांचे अहवाल"
+ ],
+ "Child report": [
+  "Child report",
+  "बच्चे की रिपोर्ट",
+  "बालकाचा अहवाल"
+ ],
+ "Voice input": [
+  "Voice input",
+  "बोलकर भरें",
+  "बोलून भरा"
+ ],
+ "Guest access uses generated records on this device. Sign in for assigned records.": [
+  "Guest access uses generated records on this device. Sign in for assigned records.",
+  "अतिथि के लिए इस उपकरण पर बनाई गई प्रविष्टियाँ उपलब्ध हैं। अपने केंद्र के रिकॉर्ड के लिए साइन इन करें।",
+  "पाहुण्यांसाठी या उपकरणावर तयार केलेल्या नोंदी आहेत. नेमून दिलेल्या नोंदींसाठी साइन इन करा."
+ ],
+ "Open menu": [
+  "Open menu",
+  "मेन्यू खोलें",
+  "मेनू उघडा"
+ ],
+ "Generated records": [
+  "Generated records",
+  "कृत्रिम डेटा",
+  "कृत्रिम नोंदी"
+ ],
+ "Your browser may send speech to its voice service. Use only reference codes and avoid personal details. Continue?": [
+  "Your browser may send speech to its voice service. Use only reference codes and avoid personal details. Continue?",
+  "आपका ब्राउज़र आपकी आवाज़ अपनी वॉइस सेवा को भेज सकता है। केवल कोड बोलें और निजी जानकारी न दें। आगे बढ़ें?",
+  "तुमचा ब्राउझर तुमचा आवाज त्याच्या सेवेकडे पाठवू शकतो. फक्त नोंद क्रमांक वापरा आणि वैयक्तिक माहिती देऊ नका. पुढे जायचे का?"
+ ],
+ "30-day weight estimates use eligible generated records up to age two. Review the recorded history first.": [
+  "30-day weight estimates use eligible generated records up to age two. Review the recorded history first.",
+  "30 दिन के वज़न का अनुमान दो साल तक के बच्चों के पात्र कृत्रिम रिकॉर्ड पर उपलब्ध है। पहले पिछले माप देखें।",
+  "30 दिवसांच्या वजनाचा अंदाज दोन वर्षांपर्यंतच्या बालकांच्या पात्र कृत्रिम नोंदींसाठी उपलब्ध आहे. आधी मागील मोजमाप तपासा."
+ ],
+ "Measurement history": [
+  "Measurement history",
+  "पिछले माप",
+  "मागील मोजमाप"
+ ],
+ "Search": [
+  "Search",
+  "खोजें",
+  "शोधा"
+ ],
+ "Show more": [
+  "Show more",
+  "और दिखाएँ",
+  "आणखी दाखवा"
+ ],
+ "Visits within target": [
+  "Visits within target",
+  "तय समय में हुई भेंटें",
+  "ठरलेल्या वेळेत झालेल्या भेटी"
+ ],
+ "Block comparison": [
+  "Block comparison",
+  "खंडों की तुलना",
+  "तालुक्यांची तुलना"
+ ],
+ "District overview": [
+  "District overview",
+  "जिले का अवलोकन",
+  "जिल्ह्याचा आढावा"
+ ],
+ "Review flags": [
+  "Review flags",
+  "चिह्नित रिकॉर्ड देखें",
+  "चिन्हांकित नोंदी तपासा"
+ ],
+ "Monthly trends": [
+  "Monthly trends",
+  "मासिक रुझान",
+  "मासिक कल"
+ ],
+ "Mean weight (kg)": [
+  "Mean weight (kg)",
+  "औसत वज़न (किग्रा)",
+  "सरासरी वजन (किलो)"
+ ],
+ "Measurements": [
+  "Measurements",
+  "मापों की संख्या",
+  "मोजमापांची संख्या"
+ ],
+ "Referral stages": [
+  "Referral stages",
+  "रेफरल के चरण",
+  "संदर्भाचे टप्पे"
+ ],
+ "Say report, location or history.": [
+  "Say report, location or history.",
+  "रिपोर्ट, स्थान या इतिहास बोलें।",
+  "अहवाल, ठिकाण किंवा इतिहास बोला."
+ ],
+ "Height": [
+  "Height",
+  "लंबाई",
+  "उंची"
+ ],
+ "Care & referrals": [
+  "Care & referrals",
+  "देखभाल और रेफरल",
+  "काळजी व संदर्भ"
+ ],
+ "Model details": [
+  "Model details",
+  "मॉडल की जानकारी",
+  "मॉडेलचे तपशील"
+ ],
+ "Anganwadi centre": [
+  "Anganwadi centre",
+  "आंगनवाड़ी केंद्र",
+  "अंगणवाडी केंद्र"
+ ],
+ "Maharashtra": [
+  "Maharashtra",
+  "महाराष्ट्र",
+  "महाराष्ट्र"
+ ],
+ "Hear location": [
+  "Hear location",
+  "स्थान सुनें",
+  "ठिकाण ऐका"
+ ],
+ "Hear report": [
+  "Hear report",
+  "रिपोर्ट सुनें",
+  "अहवाल ऐका"
+ ],
+ "Ask by voice": [
+  "Ask by voice",
+  "बोलकर पूछें",
+  "बोलून विचारा"
+ ],
+ "Speak child code": [
+  "Speak child code",
+  "बच्चे का कोड बोलें",
+  "बालकाचा क्रमांक बोला"
+ ],
+ "Speak weight": [
+  "Speak weight",
+  "वज़न बोलें",
+  "वजन बोला"
+ ],
+ "Speak height": [
+  "Speak height",
+  "लंबाई बोलें",
+  "उंची बोला"
+ ],
+ "Speak facility": [
+  "Speak facility",
+  "स्वास्थ्य केंद्र का नाम बोलें",
+  "आरोग्य केंद्राचे नाव बोला"
+ ],
+ "Speak reason": [
+  "Speak reason",
+  "कारण बोलें",
+  "कारण सांगा"
+ ],
+ "Speak notes": [
+  "Speak notes",
+  "बोलकर विवरण भरें",
+  "बोलून तपशील भरा"
+ ],
+ "Listening · Stop": [
+  "Listening · Stop",
+  "सुन रहे हैं · रोकें",
+  "ऐकत आहे · थांबा"
+ ],
+ "Check the value before saving": [
+  "Check the value before saving",
+  "सहेजने से पहले मान जाँचें",
+  "जतन करण्यापूर्वी मूल्य तपासा"
+ ],
+ "Voice input unavailable": [
+  "Voice input unavailable",
+  "आवाज़ से इनपुट उपलब्ध नहीं है",
+  "आवाजाद्वारे माहिती भरणे उपलब्ध नाही"
+ ],
+ "Use the keyboard or a supported browser over HTTPS.": [
+  "Use the keyboard or a supported browser over HTTPS.",
+  "कीबोर्ड या HTTPS पर समर्थित ब्राउज़र का उपयोग करें।",
+  "कीबोर्ड किंवा HTTPS वर समर्थित ब्राउझर वापरा."
+ ],
+ "Microphone access denied": [
+  "Microphone access denied",
+  "माइक्रोफ़ोन की अनुमति नहीं मिली",
+  "मायक्रोफोनची परवानगी मिळाली नाही"
+ ],
+ "You can also type.": [
+  "You can also type.",
+  "आप टाइप भी कर सकते हैं।",
+  "तुम्ही टाइपही करू शकता."
+ ],
+ "Try speaking again": [
+  "Try speaking again",
+  "फिर से बोलें",
+  "पुन्हा बोला"
+ ],
+ "Follow-up recorded": [
+  "Follow-up recorded",
+  "फॉलो अप दर्ज किया",
+  "पाठपुरावा नोंदवला"
+ ],
+ "Follow-up": [
+  "Follow-up",
+  "फॉलो अप",
+  "पाठपुरावा"
+ ],
+ "Primary Health Centre": [
+  "Primary Health Centre",
+  "प्राथमिक स्वास्थ्य केंद्र",
+  "प्राथमिक आरोग्य केंद्र"
+ ],
+ "Community Health Centre": [
+  "Community Health Centre",
+  "सामुदायिक स्वास्थ्य केंद्र",
+  "सामुदायिक आरोग्य केंद्र"
+ ],
+ "Verify the latest measurements and arrange a qualified review if needed.": [
+  "Verify the latest measurements and arrange a qualified review if needed.",
+  "हाल के माप जाँचें और ज़रूरत पड़ने पर विशेषज्ञ से समीक्षा करवाएँ।",
+  "अलीकडील मोजमाप तपासा व आवश्यक असल्यास तज्ज्ञांकडून तपासणी करून घ्या."
+ ],
+ "Check the weighing process and device condition.": [
+  "Check the weighing process and device condition.",
+  "तौलने की प्रक्रिया और उपकरण की स्थिति जाँचें।",
+  "वजन करण्याची पद्धत आणि उपकरणाची स्थिती तपासा."
+ ],
+ "Marker positions are schematic. They do not indicate addresses.": [
+  "Marker positions are schematic. They do not indicate addresses.",
+  "चिह्न केवल नक्शे की रूपरेखा दिखाते हैं। ये पते नहीं हैं।",
+  "खुणा फक्त आराखड्यासाठी आहेत. त्या पत्ते दर्शवत नाहीत."
+ ],
+ "Your administrator assigns accounts. Guest records stay separate.": [
+  "Your administrator assigns accounts. Guest records stay separate.",
+  "खाते आपके प्रशासक देते हैं। अतिथि रिकॉर्ड अलग रहते हैं।",
+  "खाती प्रशासक देतात. पाहुण्यांच्या नोंदी स्वतंत्र राहतात."
+ ],
+ "Open an eligible generated record to view a research estimate.": [
+  "Open an eligible generated record to view a research estimate.",
+  "शोध अनुमान के लिए पात्र कृत्रिम रिकॉर्ड खोलें।",
+  "संशोधनातील अंदाजासाठी पात्र कृत्रिम नोंद उघडा."
+ ],
+ "Estimates are limited to generated records.": [
+  "Estimates are limited to generated records.",
+  "अनुमान केवल कृत्रिम रिकॉर्ड पर उपलब्ध हैं।",
+  "अंदाज फक्त कृत्रिम नोंदींसाठी उपलब्ध आहेत."
+ ],
+ "Check the measurement history.": [
+  "Check the measurement history.",
+  "पिछले माप जाँचें।",
+  "मागील मोजमाप तपासा."
+ ],
+ "Operational centres": [
+  "Operational centres",
+  "कार्यरत केंद्र",
+  "कार्यरत केंद्रे"
+ ],
+ "Generated": [
+  "Generated",
+  "कृत्रिम",
+  "कृत्रिम"
+ ],
+ "Centre reports": [
+  "Centre reports",
+  "केंद्र की रिपोर्ट",
+  "केंद्राचे अहवाल"
+ ],
+ "not stated in guide": [
+  "not stated in guide",
+  "गाइड में उल्लेख नहीं है",
+  "मार्गदर्शिकेत नमूद नाही"
+ ],
+ "Consistency": [
+  "Consistency",
+  "एकरूपता",
+  "सुसंगतता"
+ ],
+ "Local account": [
+  "Local account",
+  "स्थानीय खाता",
+  "स्थानिक खाते"
+ ],
+ "Upcoming follow-ups": [
+  "Upcoming follow-ups",
+  "आगामी फॉलो अप",
+  "आगामी पाठपुरावा"
+ ],
+ "Say briefing, child reports, maternal care or referrals.": [
+  "Say briefing, child reports, maternal care or referrals.",
+  "सारांश, बच्चों की रिपोर्ट, मातृ देखभाल या रेफरल बोलें।",
+  "आढावा, बालकांचे अहवाल, माता सेवा किंवा संदर्भ बोला."
  ]
 }

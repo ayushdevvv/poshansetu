@@ -80,9 +80,7 @@ export default function Login({
           />
           <div className="account-security-note">
             <LockKeyhole size={14} />{' '}
-            {tr(
-              'Accounts are assigned by your administrator. Fictional guest records are not transferred into official records.',
-            )}
+            {tr('Your administrator assigns accounts. Guest records stay separate.')}
           </div>
           <div className="account-actions">
             <Button variant="secondary" onClick={onBack} disabled={loading}>
