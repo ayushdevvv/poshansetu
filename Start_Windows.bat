@@ -34,7 +34,7 @@ if not exist ".venv\poshan-ready-v3" (
   echo ok > ".venv\poshan-ready-v3"
 )
 where tesseract >nul 2>nul
-if errorlevel 1 echo Tesseract OCR is not on PATH. MCP cards can still be entered manually; install Tesseract 5 with eng, hin and mar packs for image extraction.
+if errorlevel 1 echo Tesseract OCR is not on PATH. MCP cards can still be entered manually; install Tesseract 5 with the required traineddata packs listed in apt.txt for multilingual image extraction.
 echo Once the server starts, open http://127.0.0.1:8000
 ".venv\Scripts\python.exe" start_demo.py
 if errorlevel 1 goto python_failure

@@ -6,8 +6,8 @@ Start with [the district and worker walkthrough](START_HERE.md) for the ready-to
 
 ## Two sections
 
-- **District** has dedicated sidebar sections for overview, what-if simulation, child health, data quality, Digital MCP Card, Maternal & Child Care and centre management. Actions and Referrals are in-page tabs within Maternal & Child Care rather than separate district navigation pages. Guest users can run MCP OCR and print a session preview without login; official records require worker verification.
-- **Worker** has four sidebar sections for daily tasks, child reports, Maternal & Child Care and Digital MCP Card. The MCP card workspace captures an existing physical card, offers assisted OCR suggestions, requires field-by-field worker confirmation for official saving, links maternal records to the pregnancy register and prints the digital record. Guest OCR, editing and print preview work without login; guest cards remain clearly marked and are retained only in the current browser tab session. District Authority has its own MCP view. Anganwadi, ASHA and ANM have different assignments and write permissions. Reports support natural read-aloud, multilingual microphone input and a keyboard fallback. Server-backed speech uses Sarvam Bulbul for 11 read-aloud languages and Saaras for 22 Indian languages plus English input; configure `SARVAM_API_KEY` on the API service to enable it.
+- **District** has dedicated sidebar sections for overview, what-if simulation, child health, Data Trust Lab (with separate lab and data-quality checker views), Digital MCP Card, Maternal & Child Care, Actions, Referrals and centre management. Actions and Referrals are independent navigation pages, not tabs inside Maternal & Child Care.
+- **Worker** has separate sidebar pages for daily tasks, Actions, Referrals, child reports, Maternal & Child Care and Digital MCP Card. The MCP card workspace captures an existing physical card, offers assisted OCR suggestions in 23 Indian-language choices, requires field-by-field worker confirmation for official saving, links maternal records to the pregnancy register and prints the digital record. Guest OCR, editing and print preview work without login; guest cards remain clearly marked and are retained only in the current browser tab session. District Authority has its own MCP view. Anganwadi, ASHA and ANM have different assignments and write permissions. Reports support natural read-aloud, multilingual microphone input and a keyboard fallback. Server-backed speech uses Sarvam Bulbul for 11 read-aloud languages and Saaras for 22 Indian languages plus English input; configure `SARVAM_API_KEY` on the API service to enable it.
 
 ## Run locally
 
@@ -66,7 +66,7 @@ The supplied combined-cohort Random Forest is enabled for fictional records only
 
 Render uses Python 3.12.10 directly. Keep the Render root directory at the repository root so the model artifacts remain accessible.
 
-Build command: `pip install -r api/requirements.txt` (the repository-root `apt.txt` installs Tesseract OCR with English, Hindi and Marathi packs for MCP card extraction).
+Build command: `pip install -r api/requirements.txt` (the repository-root `apt.txt` installs Tesseract OCR with the recommended dedicated Indian-language packs for MCP card extraction).
 
 Start command: `cd api && alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers`
 

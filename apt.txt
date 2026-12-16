@@ -2,3 +2,15 @@ tesseract-ocr
 tesseract-ocr-eng
 tesseract-ocr-hin
 tesseract-ocr-mar
+tesseract-ocr-asm
+tesseract-ocr-ben
+tesseract-ocr-guj
+tesseract-ocr-kan
+tesseract-ocr-mal
+tesseract-ocr-nep
+tesseract-ocr-ori
+tesseract-ocr-pan
+tesseract-ocr-san
+tesseract-ocr-tam
+tesseract-ocr-tel
+tesseract-ocr-urd
