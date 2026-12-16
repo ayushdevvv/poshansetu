@@ -182,3 +182,44 @@ def test_guest_can_run_transient_ocr_without_login_or_centre(world, monkeypatch)
     assert payload["requires_worker_review"] is True
     assert payload["image_retained"] is False
     assert payload["persistent"] is False
+    assert payload["language_mode"] == "dedicated_pack"
+
+
+def test_mcp_ocr_catalog_covers_all_23_app_language_options():
+    from app.mcp_cards import OCR_LANGUAGE_MAP, OCR_SCRIPT_FALLBACK_LANGUAGES
+
+    language_codes = set(OCR_LANGUAGE_MAP) - {"auto"}
+    assert len(language_codes) == 23
+    assert OCR_SCRIPT_FALLBACK_LANGUAGES <= language_codes
+    assert OCR_LANGUAGE_MAP["ben"] == ("ben",)
+    assert OCR_LANGUAGE_MAP["kok"] == ("hin", "eng")
+    assert OCR_LANGUAGE_MAP["mni"] == ("ben", "hin")
+
+
+def test_script_fallback_ocr_returns_explicit_review_mode(world, monkeypatch):
+    from io import BytesIO
+    from PIL import Image
+    import pytesseract
+    from app.mcp_cards import OCR_ATTEMPTS
+
+    OCR_ATTEMPTS.clear()
+    monkeypatch.setattr(pytesseract, "get_languages", lambda config="": ["eng", "hin"])
+    monkeypatch.setattr(pytesseract, "image_to_string", lambda picture, lang, config: "मां का नाम: सावित्री")
+    image = Image.new("RGB", (120, 80), "white")
+    buffer = BytesIO()
+    image.save(buffer, format="PNG")
+    buffer.seek(0)
+
+    call, _ = world
+    response = call(
+        "anonymous",
+        "POST",
+        "/public/mcp-cards/extract",
+        files={"image": ("card.png", buffer.getvalue(), "image/png")},
+        data={"record_type": "maternal", "language": "kok"},
+    )
+    assert response.status_code == 200, response.text
+    payload = response.json()
+    assert payload["language_packs"] == ["hin", "eng"]
+    assert payload["language_mode"] == "script_fallback"
+    assert payload["image_retained"] is False

@@ -89,9 +89,9 @@ export function DataTrust({
     <div className="page-stack">
       <div className="welcome-row">
         <div>
-          <div className="eyebrow">{tr('DATA QUALITY')}</div>
-          <h1>{tr('Data Quality Checker')}</h1>
-          <p className="muted">{tr('Review measurement quality and centre-level reporting signals.')}</p>
+          <div className="eyebrow">{tr('DATA TRUST')}</div>
+          <h1>{tr('Data Trust Lab')}</h1>
+          <p className="muted">{tr('Review data confidence, quality signals and monthly evidence.')}</p>
         </div>
         {canRecalculate && (
           <div className="inline-control">
@@ -640,13 +640,15 @@ export function ActionCentre({
   actions,
   referrals,
   onReload,
+  view = 'actions',
 }: {
   actions: Action[]
   referrals: Referral[]
   onReload: () => Promise<void>
+  view?: 'actions' | 'referrals'
 }) {
-  const [tab, setTab] = useState<'actions' | 'referrals'>('actions'),
-    [busy, setBusy] = useState<number | null>(null)
+  const [busy, setBusy] = useState<number | null>(null)
+  const tab = view
   const { show } = useToast()
   const [limit, setLimit] = useState(30)
   const [state, setState] = useState('open')
@@ -685,19 +687,13 @@ export function ActionCentre({
       <div className="welcome-row">
         <div>
           <div className="eyebrow">{tr('FIELD FOLLOW UP')}</div>
-          <h1>{tr('Action & referral centre')}</h1>
-          <p className="muted">{tr('Review assigned work and unresolved referral journeys.')}</p>
+          <h1>{tr(tab === 'actions' ? 'Actions' : 'Referrals')}</h1>
+          <p className="muted">{tr(tab === 'actions' ? 'Review assigned work and follow-up tasks.' : 'Track referral journeys and verified outcomes.')}</p>
         </div>
       </div>
-      <div className="segmented">
-        <button className={tab === 'actions' ? 'active' : ''} onClick={() => setTab('actions')}>
-          {tr('Actions')}
-          <span>{actions.length}</span>
-        </button>
-        <button className={tab === 'referrals' ? 'active' : ''} onClick={() => setTab('referrals')}>
-          {tr('Referrals')}
-          <span>{referrals.length}</span>
-        </button>
+      <div className="outcome-grid two action-referral-summary">
+        {tab === 'actions' ? <div><small>{tr('Assigned tasks')}</small><b>{actions.length}</b><span>{tr('Actions')}</span></div> : <div><small>{tr('Referral journeys')}</small><b>{referrals.length}</b><span>{tr('Referrals')}</span></div>}
+        <div><small>{tr('Current view')}</small><b>{tr(tab === 'actions' ? 'Actions' : 'Referrals')}</b><span>{tr('Separate workspace page')}</span></div>
       </div>
       <div className="ps-row">
         <input

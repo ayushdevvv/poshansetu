@@ -28,6 +28,32 @@ import './mcp-card.css'
 
 type RecordType = 'maternal' | 'child'
 const GUEST_CARDS_KEY = 'ps-guest-mcp-previews'
+const OCR_LANGUAGE_OPTIONS = [
+  { value: 'auto', label: 'Auto · English, Hindi and Marathi' },
+  { value: 'eng', label: 'English' },
+  { value: 'hin', label: 'हिन्दी' },
+  { value: 'ben', label: 'বাংলা' },
+  { value: 'guj', label: 'ગુજરાતી' },
+  { value: 'kan', label: 'ಕನ್ನಡ' },
+  { value: 'mal', label: 'മലയാളം' },
+  { value: 'mar', label: 'मराठी' },
+  { value: 'ori', label: 'ଓଡ଼ିଆ' },
+  { value: 'pan', label: 'ਪੰਜਾਬੀ' },
+  { value: 'tam', label: 'தமிழ்' },
+  { value: 'tel', label: 'తెలుగు' },
+  { value: 'asm', label: 'অসমীয়া' },
+  { value: 'urd', label: 'اردو' },
+  { value: 'nep', label: 'नेपाली' },
+  { value: 'kok', label: 'कोंकणी · script fallback' },
+  { value: 'ks', label: 'کٲشُر · script fallback' },
+  { value: 'sd', label: 'سنڌي · script fallback' },
+  { value: 'san', label: 'संस्कृतम्' },
+  { value: 'sat', label: 'ᱥᱟᱱᱛᱟᱲᱤ · script fallback' },
+  { value: 'mni', label: 'মৈতৈলোন্ · script fallback' },
+  { value: 'brx', label: 'बड़ो · script fallback' },
+  { value: 'mai', label: 'मैथिली · script fallback' },
+  { value: 'doi', label: 'डोगरी · script fallback' },
+] as const
 type CardData = Record<string, string>
 type MCPRecord = {
   id: string
@@ -132,7 +158,7 @@ export default function DigitalMCPCard({
   const [photo, setPhoto] = useState<File | null>(null)
   const [photoUrl, setPhotoUrl] = useState('')
   const [ocrText, setOcrText] = useState('')
-  const [ocrLanguage, setOcrLanguage] = useState<'auto' | 'eng' | 'hin' | 'mar'>('auto')
+  const [ocrLanguage, setOcrLanguage] = useState<string>('auto')
   const [pregnancies, setPregnancies] = useState<PregnancyOption[]>([])
   const cameraRef = useRef<HTMLInputElement>(null)
   const uploadRef = useRef<HTMLInputElement>(null)
@@ -292,7 +318,7 @@ export default function DigitalMCPCard({
     body.append('image', photo)
     setExtracting(true)
     try {
-      const result = await api<{ suggestions: CardData; ocr_text: string; language_packs: string[]; image_retained: boolean; persistent?: boolean }>('/public/mcp-cards/extract', { method: 'POST', body })
+      const result = await api<{ suggestions: CardData; ocr_text: string; language_packs: string[]; language_mode?: 'dedicated_pack' | 'script_fallback'; image_retained: boolean; persistent?: boolean }>('/public/mcp-cards/extract', { method: 'POST', body })
       const suggested = result.suggestions || {}
       setDraft((current) => current ? {
         ...current,
@@ -302,7 +328,14 @@ export default function DigitalMCPCard({
       setOcrText(result.ocr_text || '')
       setWorkerConfirmed(false)
       const count = Object.keys(suggested).length
-      show(count ? 'Card text extracted for review' : 'Text captured for review', count ? `${count} field suggestions need your confirmation.` : 'No labelled fields were identified. Use the scan text to enter details manually.', count ? 'success' : 'info')
+      const fallbackNote = result.language_mode === 'script_fallback'
+        ? 'This language uses a related-script OCR model. Compare every character with the physical card before confirming.'
+        : ''
+      show(
+        count ? 'Card text extracted for review' : 'Text captured for review',
+        [count ? `${count} field suggestions need your confirmation.` : 'No labelled fields were identified. Use the scan text to enter details manually.', fallbackNote].filter(Boolean).join(' '),
+        count ? 'success' : 'info',
+      )
     } catch (error: any) {
       show('Could not extract card text', error.message, 'error')
     } finally {
@@ -504,7 +537,8 @@ export default function DigitalMCPCard({
               )}
               <input ref={cameraRef} className="mcp-hidden-file" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" onChange={(event) => selectPhoto(event.target.files?.[0])} />
               <input ref={uploadRef} className="mcp-hidden-file" type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => selectPhoto(event.target.files?.[0])} />
-              <label className="mcp-ocr-language"><span>{tr('Card language')}</span><select value={ocrLanguage} onChange={(event) => setOcrLanguage(event.target.value as 'auto' | 'eng' | 'hin' | 'mar')}><option value="auto">{tr('Auto · English, Hindi and Marathi')}</option><option value="eng">English</option><option value="hin">हिन्दी</option><option value="mar">मराठी</option></select></label>
+              <label className="mcp-ocr-language"><span>{tr('Card language')}</span><select value={ocrLanguage} onChange={(event) => setOcrLanguage(event.target.value)}>{OCR_LANGUAGE_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.value === 'auto' ? tr(option.label) : option.label}</option>)}</select></label>
+              <small className="mcp-language-help">{tr('Dedicated OCR packs are used where available. Script-based options need closer manual checking, and the worker must confirm every populated field.')}</small>
               <button className="mcp-extract-btn" disabled={!photo || extracting || readOnly || (!guest && !centreId)} onClick={() => void runExtraction()}>{extracting ? <><Spinner /> {tr('Reading card image')}</> : <><ScanLine size={17} /> {tr('Extract text for review')}</>}</button>
               <div className="mcp-privacy-note"><LockKeyhole size={15} /><span>{tr('The uploaded image is processed in memory for OCR and is not retained. Extracted fields are suggestions and must be reviewed.')}</span></div>
               {!centreId && !guest && <p className="mcp-setup-warning">{tr('This field-worker account has no centre assigned. Ask the district administrator to assign a centre before saving an official record. Guest and image preview remain available.')}</p>}

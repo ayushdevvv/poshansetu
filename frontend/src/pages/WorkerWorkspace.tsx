@@ -259,24 +259,17 @@ export default function WorkerWorkspace({
             </section>
           )}
           <div className="care-line">
-            <Button onClick={() => go('reports')}>
-              <Ruler size={17} />
-              {tr('Child reports')} · {data.children.length}
+            <Button onClick={() => go('actions')}>
+              <ClipboardList size={17} />
+              {tr('Actions')} · {data.actions.length}
             </Button>
             <Button variant="secondary" onClick={() => go('referrals')}>
               <HeartHandshake size={17} />
-              {tr('Open referrals')} · {data.referrals.length}
+              {tr('Referrals')} · {data.referrals.length}
             </Button>
-            <Button
-              variant="secondary"
-              onClick={() => {
-                setReferralChild('')
-                setShowReferral(true)
-              }}
-              disabled={!data.children.length}
-            >
-              <Plus size={15} />
-              {tr('New referral')}
+            <Button variant="secondary" onClick={() => go('reports')}>
+              <Ruler size={17} />
+              {tr('Child reports')} · {data.children.length}
             </Button>
           </div>
           <section className="panel">
@@ -287,57 +280,46 @@ export default function WorkerWorkspace({
               </div>
               <CalendarCheck size={18} />
             </div>
-            {data.actions.length ? (
-              data.actions.map((a) => (
-                <div className="work-row" key={a.id}>
-                  <span className={`severity-icon ${a.severity}`}>
-                    <ClipboardList size={17} />
-                  </span>
-                  <div className="work-copy">
-                    <strong>{tr(a.title)}</strong>
-                    <span>
-                      {a.child_code} {tr('· Due')}{' '}
-                      {a.due_at
-                        ? new Date(a.due_at).toLocaleDateString(document.documentElement.lang + '-IN')
-                        : tr('not set')}
-                    </span>
-                    <small>{tr(a.description)}</small>
-                  </div>
-                  <div className="work-actions">
-                    <span className={`status-pill ${a.status === 'completed' ? 'good' : 'watch'}`}>
-                      {tr(a.status)}
-                    </span>
-                    {a.status !== 'completed' && (
-                      <>
-                        <Listen
-                          parts={['child', ...spell(a.child_code), 'check']}
-                          spoken={a.child_code + '. ' + tr(a.title) + '. ' + tr(a.description)}
-                        />
-                        <button
-                          className="listen"
-                          onClick={() => {
-                            sessionStorage.setItem('ps-report', String(a.child_id))
-                            go('reports')
-                          }}
-                        >
-                          {tr('Child report')}
-                        </button>
-                      </>
-                    )}{' '}
-                    {a.status !== 'completed' && (
-                      <Button variant="secondary" onClick={() => updateAction(a, 'completed')}>
-                        <CheckCircle2 size={14} /> {tr('Complete')}
-                      </Button>
-                    )}
-                  </div>
+            <div className="care-line spread">
+              <strong>{data.actions.filter((a) => a.status !== 'completed' && a.status !== 'closed').length} {tr('open actions')}</strong>
+              <Button variant="secondary" onClick={() => go('actions')}>{tr('View actions')}</Button>
+            </div>
+            {!data.actions.length && <Empty title={tr('No pending tasks')} body={tr('Any new follow-up assigned to your centre will appear here.')} />}
+          </section>
+        </>
+      )}
+      {page === 'actions' && (
+        <>
+          <div className="welcome-row">
+            <div>
+              <div className="eyebrow">{tr('FIELD FOLLOW UP')}</div>
+              <h1>{tr('Actions')}</h1>
+              <p className="muted">{tr('Work that has been assigned to your centre')}</p>
+            </div>
+          </div>
+          <section className="panel">
+            <div className="panel-head">
+              <div><h3>{tr('Automatic Task Assignment')} · {data.actions.length}</h3><p>{tr('Update status after the activity is completed.')}</p></div>
+              <ClipboardList size={18} />
+            </div>
+            {data.actions.length ? data.actions.map((a) => (
+              <div className="work-row" key={a.id}>
+                <span className={`severity-icon ${a.severity}`}><ClipboardList size={17} /></span>
+                <div className="work-copy">
+                  <strong>{tr(a.title)}</strong>
+                  <span>{a.child_code} {tr('· Due')} {a.due_at ? new Date(a.due_at).toLocaleDateString(document.documentElement.lang + '-IN') : tr('not set')}</span>
+                  <small>{tr(a.description)}</small>
                 </div>
-              ))
-            ) : (
-              <Empty
-                title={tr('No pending tasks')}
-                body={tr('Any new follow-up assigned to your centre will appear here.')}
-              />
-            )}
+                <div className="work-actions">
+                  <span className={`status-pill ${a.status === 'completed' ? 'good' : 'watch'}`}>{tr(a.status)}</span>
+                  {a.status !== 'completed' && <>
+                    <Listen parts={['child', ...spell(a.child_code), 'check']} spoken={a.child_code + '. ' + tr(a.title) + '. ' + tr(a.description)} />
+                    <button className="listen" onClick={() => { sessionStorage.setItem('ps-report', String(a.child_id)); go('reports') }}>{tr('Child report')}</button>
+                    {!readOnly && <Button variant="secondary" onClick={() => updateAction(a, 'completed')}><CheckCircle2 size={14} /> {tr('Complete')}</Button>}
+                  </>}
+                </div>
+              </div>
+            )) : <Empty title={tr('No pending tasks')} body={tr('Any new follow-up assigned to your centre will appear here.')} />}
           </section>
         </>
       )}

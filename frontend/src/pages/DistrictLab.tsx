@@ -170,7 +170,7 @@ export function DistrictLab({
   return (
     <div className="page-stack">
       <div className="ps-row">
-        <h2>{tr(page === 'timeline' ? 'Mother & Child Timeline' : 'Evidence requiring review')}</h2>
+        <h2>{tr(page === 'timeline' ? 'Mother & Child Timeline' : 'Data Quality Checker')}</h2>
         {filter}
       </div>
       {page !== 'timeline' && stats([['Loaded children',children.length],['Growth concerns',children.filter(c=>review(c).warning).length],['Records requiring verification',children.filter(c=>review(c).flags.length>0).length]])}

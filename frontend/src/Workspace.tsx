@@ -140,16 +140,19 @@ export default function Workspace({
       ],
     },
     {
-      label: 'About data',
+      label: 'Data Trust Lab',
       icon: DatabaseZap,
       panels: [
+        ['trust-lab', 'Data Trust Lab'],
+        ['trust-checker', 'Data Quality Checker'],
         ['district-data', 'District data'],
-        ['trust', 'Data Quality Checker'],
         ...(admin ? [['import', 'Data imports']] : []),
       ],
     },
     { label: 'Digital MCP Card', icon: ScanHeart, panels: [['mcp-card', 'Digital MCP Card']] },
     { label: 'Maternal & Child Care', icon: BookHeart, panels: [['care', 'Maternal & Child Care']] },
+    { label: 'Actions', icon: ClipboardCheck, panels: [['actions', 'Actions']] },
+    { label: 'Referrals', icon: HeartHandshake, panels: [['referrals', 'Referrals']] },
     {
       label: 'Centres',
       icon: MapPinned,
@@ -162,6 +165,8 @@ export default function Workspace({
   ]
   const worker: Group[] = [
     { label: 'Daily tasks', icon: CalendarCheck, panels: [['daily', 'Daily tasks']] },
+    { label: 'Actions', icon: ClipboardCheck, panels: [['actions', 'Actions']] },
+    { label: 'Referrals', icon: HeartHandshake, panels: [['referrals', 'Referrals']] },
     { label: 'Child reports', icon: Baby, panels: [['reports', 'Child reports']] },
     { label: 'Maternal & Child Care', icon: BookHeart, panels: [['care', 'Maternal & Child Care']] },
     { label: 'Digital MCP Card', icon: ScanHeart, panels: [['mcp-card', 'Digital MCP Card']] },
@@ -227,7 +232,8 @@ export default function Workspace({
     if (/report|child|बच्च|रिपोर्ट|अहवाल|बालक|मुला/i.test(raw)) go('reports')
     else if (/mcp|digital card|मातृ|माता|mother child protection/i.test(raw)) go('mcp-card')
     else if (/maternal|pregnan|गर्भ|मातृ|माता/i.test(raw)) go('care')
-    else if (/refer|रेफ|संदर्भ/i.test(raw)) go(isWorker ? 'daily' : 'care')
+    else if (/refer|रेफ|संदर्भ/i.test(raw)) go('referrals')
+    else if (/action|task|कार्य|काम/i.test(raw)) go('actions')
     else show('Try speaking again', 'Say briefing, child reports, maternal care or referrals in Daily tasks.', 'info')
   }
   if (busy) return <PageLoading label={tr('Preparing your workspace')} />
@@ -273,7 +279,7 @@ export default function Workspace({
     />
   )
   const content = isWorker ? (
-    panel === 'mcp-card' ? mcpCard : panel === 'care' || (special && panel !== 'reports') ? (
+    panel === 'mcp-card' ? mcpCard : panel === 'care' ? (
       care
     ) : (
       <WorkerWorkspace
@@ -295,21 +301,22 @@ export default function Workspace({
       referrals={referrals}
       onNavigate={go}
     />
-  ) : panel === 'trust' ? (
-    <div className="page-stack trust-combined"><DataTrust
+  ) : panel === 'trust-lab' ? (
+    <DataTrust
       centres={centres}
       onRefresh={refresh}
       canRecalculate={['admin', 'supervisor'].includes(user.role)}
-    /><DistrictLab page="quality" children={children} actions={actions} referrals={referrals} centres={centres} /></div>
+    />
+  ) : panel === 'trust-checker' ? (
+    <DistrictLab page="quality" children={children} actions={actions} referrals={referrals} centres={centres} />
   ) : panel === 'children' ? (
     <ChildDirectory children={children} onReload={refresh} />
   ) : panel === 'actions' ? (
-    <ActionCentre actions={actions} referrals={referrals} onReload={refresh} />
+    <ActionCentre actions={actions} referrals={referrals} onReload={refresh} view="actions" />
+  ) : panel === 'referrals' ? (
+    <ActionCentre actions={actions} referrals={referrals} onReload={refresh} view="referrals" />
   ) : panel === 'care' ? (
-    <div className="page-stack care-management-screen">
-      {care}
-      <ActionCentre actions={actions} referrals={referrals} onReload={refresh} />
-    </div>
+    care
   ) : panel === 'twin' ? (
     <TwinPage centres={centres} />
   ) : panel === 'simulation' ? (

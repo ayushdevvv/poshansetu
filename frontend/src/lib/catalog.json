@@ -5348,5 +5348,60 @@
     "Say briefing, child reports, maternal care or referrals in Daily tasks.",
     "डेली टास्क में सारांश, बच्चों की रिपोर्ट, मातृ देखभाल या रेफरल बोलें।",
     "दैनंदिन कामांमध्ये आढावा, बालकांचे अहवाल, माता सेवा किंवा संदर्भ बोला."
+  ],
+  "DATA TRUST": [
+    "DATA TRUST",
+    "डेटा विश्वास",
+    "डेटा विश्वास"
+  ],
+  "Review data confidence, quality signals and monthly evidence.": [
+    "Review data confidence, quality signals and monthly evidence.",
+    "डेटा भरोसे, गुणवत्ता संकेतों और मासिक साक्ष्यों की समीक्षा करें।",
+    "डेटा विश्वास, गुणवत्ता संकेतक आणि मासिक पुराव्यांचे पुनरावलोकन करा."
+  ],
+  "Review assigned work and follow-up tasks.": [
+    "Review assigned work and follow-up tasks.",
+    "सौंपे गए कार्यों और अनुवर्ती कामों की समीक्षा करें।",
+    "सोपवलेली कामे आणि पुढील कार्यवाही तपासा."
+  ],
+  "Track referral journeys and verified outcomes.": [
+    "Track referral journeys and verified outcomes.",
+    "रेफरल की प्रगति और सत्यापित परिणामों को ट्रैक करें।",
+    "संदर्भ प्रक्रियेची प्रगती आणि सत्यापित निष्कर्षांचा मागोवा घ्या."
+  ],
+  "Assigned tasks": [
+    "Assigned tasks",
+    "सौंपे गए कार्य",
+    "सोपवलेली कामे"
+  ],
+  "Referral journeys": [
+    "Referral journeys",
+    "रेफरल प्रक्रियाएँ",
+    "संदर्भ प्रक्रिया"
+  ],
+  "Current view": [
+    "Current view",
+    "वर्तमान दृश्य",
+    "सध्याचे दृश्य"
+  ],
+  "Separate workspace page": [
+    "Separate workspace page",
+    "अलग कार्यक्षेत्र पृष्ठ",
+    "स्वतंत्र कार्यक्षेत्र पृष्ठ"
+  ],
+  "open actions": [
+    "open actions",
+    "खुले कार्य",
+    "प्रलंबित कामे"
+  ],
+  "View actions": [
+    "View actions",
+    "कार्य देखें",
+    "कामे पहा"
+  ],
+  "Dedicated OCR packs are used where available. Script-based options need closer manual checking, and the worker must confirm every populated field.": [
+    "Dedicated OCR packs are used where available. Script-based options need closer manual checking, and the worker must confirm every populated field.",
+    "जहाँ उपलब्ध हों वहाँ समर्पित OCR भाषा मॉडल उपयोग किए जाते हैं। लिपि-आधारित विकल्पों की अधिक सावधानी से जाँच करें और हर भरे हुए फ़ील्ड की पुष्टि फील्ड वर्कर द्वारा की जानी चाहिए।",
+    "जिथे उपलब्ध आहेत तिथे स्वतंत्र OCR भाषा मॉडेल वापरले जातात. लिपी-आधारित पर्याय अधिक काळजीपूर्वक तपासा आणि प्रत्येक भरलेल्या फील्डची पुष्टी क्षेत्रीय कर्मचाऱ्याने करणे आवश्यक आहे."
   ]
 }

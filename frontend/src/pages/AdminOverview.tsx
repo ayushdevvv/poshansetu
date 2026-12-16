@@ -181,7 +181,7 @@ export default function AdminOverview({
     { label: 'Children', amount: data.child_count, icon: Baby, tab: 'children' },
     { label: 'Centres', amount: data.centre_count, icon: Building2, tab: 'twin' },
     { label: 'Pending tasks', amount: data.open_actions, icon: CalendarCheck, tab: 'actions' },
-    { label: 'Open referrals', amount: data.open_referrals, icon: Route, tab: 'recovery' },
+    { label: 'Open referrals', amount: data.open_referrals, icon: Route, tab: 'referrals' },
   ]
   const months = useMemo(() => {
     if (data.monthly_measurements)
@@ -325,7 +325,7 @@ export default function AdminOverview({
             <button
               className="ps-short"
               aria-label={tr('Referral & Recovery')}
-              onClick={() => onNavigate('recovery')}
+              onClick={() => onNavigate('referrals')}
             >
               <ArrowUpRight />
             </button>
@@ -442,7 +442,7 @@ export default function AdminOverview({
             {tr('Centres')} · {fmt(data.centres.filter((c) => c.dcs != null).length)} /{' '}
             {fmt(data.centre_count)}
           </p>
-          <button className="ps-next" onClick={() => onNavigate('trust')}>
+          <button className="ps-next" onClick={() => onNavigate('trust-lab')}>
             {tr('Data Trust Lab')}
             <ArrowRight />
           </button>

@@ -34,6 +34,38 @@ OCR_WINDOW_SECONDS = 600
 OCR_REQUEST_LIMIT = 12
 MAX_IMAGE_BYTES = 8 * 1024 * 1024
 
+# The same 23 Indian language choices exposed by the app's speech input menu.
+# A language with an available Tesseract traineddata file uses its own model.
+# The listed script fallbacks are explicitly disclosed to users and require
+# closer human comparison; unsupported scripts cannot be reliably OCRed.
+OCR_LANGUAGE_MAP = {
+    "auto": ("eng", "hin", "mar"),
+    "eng": ("eng",),
+    "hin": ("hin",),
+    "ben": ("ben",),
+    "guj": ("guj",),
+    "kan": ("kan",),
+    "mal": ("mal",),
+    "mar": ("mar",),
+    "ori": ("ori",),
+    "pan": ("pan",),
+    "tam": ("tam",),
+    "tel": ("tel",),
+    "asm": ("asm",),
+    "urd": ("urd",),
+    "nep": ("nep",),
+    "san": ("san",),
+    "kok": ("hin", "eng"),       # Devanagari / Roman script
+    "ks": ("urd", "hin"),        # Perso-Arabic / Devanagari script
+    "sd": ("urd", "hin"),        # Perso-Arabic / Devanagari script
+    "sat": ("ben", "ori"),       # Bengali / Odia script; Ol Chiki is not bundled
+    "mni": ("ben", "hin"),       # Bengali script; Meitei Mayek is not bundled
+    "brx": ("hin",),             # Devanagari script
+    "mai": ("hin",),             # Devanagari script
+    "doi": ("hin",),             # Devanagari script
+}
+OCR_SCRIPT_FALLBACK_LANGUAGES = {"kok", "ks", "sd", "sat", "mni", "brx", "mai", "doi"}
+
 
 def _scope(db: Session, user: User, centre_id: int) -> Centre:
     if user.role not in FIELD_ROLES | MANAGER_ROLES:
@@ -236,14 +268,8 @@ async def extract_mcp_card(
     """Run transient OCR for guests and signed-in users; never save the image or OCR result."""
     if record_type not in {"maternal", "child"}:
         raise HTTPException(422, "Choose a maternal or child card.")
-    language_map = {
-        "auto": ("eng", "hin", "mar"),
-        "eng": ("eng",),
-        "hin": ("hin",),
-        "mar": ("mar",),
-    }
-    if language not in language_map:
-        raise HTTPException(422, "Choose English, Hindi, Marathi or automatic language selection.")
+    if language not in OCR_LANGUAGE_MAP:
+        raise HTTPException(422, "Choose one of the supported Indian card languages or automatic selection.")
 
     # Public OCR is intentionally separate from record access. A short per-client
     # limit protects CPU while allowing a guest demonstrator to scan without login.
@@ -281,10 +307,15 @@ async def extract_mcp_card(
     attempts.append(now)
     try:
         available = set(pytesseract.get_languages(config=""))
-        preferred = [code for code in language_map[language] if code in available]
+        preferred = [code for code in OCR_LANGUAGE_MAP[language] if code in available]
         if not preferred:
-            names = {"eng": "English", "hin": "Hindi", "mar": "Marathi"}
-            requested = ", ".join(names[c] for c in language_map[language])
+            names = {
+                "eng": "English", "hin": "Hindi", "ben": "Bengali", "guj": "Gujarati",
+                "kan": "Kannada", "mal": "Malayalam", "mar": "Marathi", "ori": "Odia",
+                "pan": "Punjabi", "tam": "Tamil", "tel": "Telugu", "asm": "Assamese",
+                "urd": "Urdu", "nep": "Nepali", "san": "Sanskrit",
+            }
+            requested = ", ".join(names[c] for c in OCR_LANGUAGE_MAP[language])
             raise HTTPException(503, f"The requested OCR language pack is not installed: {requested}.")
         text = pytesseract.image_to_string(picture, lang="+".join(preferred), config="--psm 6")
     except HTTPException:
@@ -296,6 +327,7 @@ async def extract_mcp_card(
         "suggestions": _parse_suggestions(text),
         "ocr_text": text[:12000],
         "language_packs": preferred,
+        "language_mode": "script_fallback" if language in OCR_SCRIPT_FALLBACK_LANGUAGES else "dedicated_pack",
         "requires_worker_review": True,
         "image_retained": False,
         "persistent": False,
