@@ -26,3 +26,8 @@
 .dit-pin{background:#fff;color:#14263a;border:1px solid #dbe2e0}.dit-pin i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px}
 .dit-badge{background:#08775a;color:#fff}
 .dit .meter{height:8px;border-radius:4px;background:#08775a}.dit .scroll{max-height:380px;overflow:auto}
+.dit .dit-map{height:clamp(480px,72vh,820px)}
+.dit .grid{grid-template-columns:210px minmax(0,1fr) 230px}.dit .grid.wide{grid-template-columns:210px minmax(0,1fr)}
+.dit:fullscreen{overflow:auto}
+@media(max-width:1300px){.dit .grid,.dit .grid.wide{grid-template-columns:200px minmax(0,1fr)}.dit .grid>aside:nth-of-type(2){grid-column:1/-1}}
+@media(max-width:1000px){.dit .grid,.dit .grid.wide{grid-template-columns:1fr}.dit .dit-map{height:420px}}

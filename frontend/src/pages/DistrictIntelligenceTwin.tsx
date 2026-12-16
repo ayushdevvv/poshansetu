@@ -44,6 +44,8 @@ function at(r: Run, t: number) {
 
 export default function DistrictIntelligenceTwin() {
   const [cfg, setCfg] = useState(INIT), [step, setStep] = useState(0), [t, setT] = useState(0), [on, setOn] = useState(false), [speed, setSpeed] = useState(1)
+  const [both, setBoth] = useState(false)
+  const compare = step === 2 || (step === 1 && both)
   const [zoom, setZoom] = useState(1), [flat, setFlat] = useState(false), [routes, setRoutes] = useState(false), [heat, setHeat] = useState(false), [side, setSide] = useState(true), [tab, setTab] = useState('Executive Summary')
   const a = useMemo(() => run(cfg, false), [cfg]), b = useMemo(() => run(cfg, true), [cfg])
   useEffect(() => {
@@ -92,11 +94,12 @@ export default function DistrictIntelligenceTwin() {
         <div className="box"><span className="chip g">After</span><b>Combined Operations</b>{b.workers} workers · {b.slots} slots/day</div>
         <p className="chip">Shared seed {SEED}. At 1×, the run replays in about 54 seconds.</p></>}</aside>
       <main>
+        {step === 1 && <div className="tabs"><button className={both ? '' : 'on'} onClick={() => setBoth(false)}>Simulation View</button><button className={both ? 'on' : ''} onClick={() => setBoth(true)}>Comparison View</button></div>}
         {step > 0 && <div className="card"><div className="bar"><b>Day {day} of {cfg.days} · {String(Math.floor(hr)).padStart(2, '0')}:{String(Math.floor((hr % 1) * 60)).padStart(2, '0')} IST</b><span className="chip g">{on ? 'Running' : 'Paused'} · {Math.round((t / cfg.days) * 100)}%</span></div>
           <div className="bar"><button className="go" onClick={() => setOn(!on)}>{on ? '❚❚ Pause' : '▷ Resume'} Simulation</button><button aria-label="Restart" onClick={reset}>↺</button><button aria-label="Stop" onClick={() => { reset(); setStep(0) }}>□</button><select value={speed} onChange={e => setSpeed(+e.target.value)}>{[1, 2, 4].map(x => <option key={x} value={x}>{x}×</option>)}</select><button onClick={() => { setOn(false); setT(cfg.days); setStep(3) }}>Skip to Results</button></div>
           <input type="range" aria-label="Timeline" min="0" max={cfg.days} step="0.05" value={t} onChange={e => setT(+e.target.value)} /></div>}
         <div className="card"><div className="bar"><b>District operations map</b><button className={heat ? 'on' : ''} onClick={() => setHeat(!heat)}>Heatmap</button><button className={routes ? 'on' : ''} onClick={() => setRoutes(!routes)}>Routes</button></div>
-          <div className={step === 2 ? 'split' : ''}>{step === 2 && <figure><figcaption><span className="chip">Before</span> Baseline Operations</figcaption>{map(A)}<p>{A.open} open · {A.queue} referrals queued</p></figure>}<figure>{step > 0 && <figcaption><span className="chip g">After</span> Combined Operations</figcaption>}{map(s)}{s && <p>{s.active}/{b.workers} active · {s.open} open · {s.queue} referrals queued</p>}</figure></div>
+          <div className={compare ? 'split' : ''}>{compare && <figure><figcaption><span className="chip">Before</span> Baseline Operations</figcaption>{map(A)}<p>{A.open} open · {A.queue} referrals queued</p></figure>}<figure>{step > 0 && <figcaption><span className="chip g">After</span> Combined Operations</figcaption>}{map(s)}{s && <p>{s.active}/{b.workers} active · {s.open} open · {s.queue} referrals queued</p>}</figure></div>
           <div className="bar"><button onClick={() => setZoom(z => Math.min(1.8, z + 0.15))}>＋</button><button onClick={() => setZoom(z => Math.max(0.7, z - 0.15))}>－</button><button onClick={() => setZoom(1)}>◎</button><button onClick={() => setFlat(!flat)}>{flat ? '3D' : '2D'}</button><button onClick={() => setSide(!side)}>{side ? 'Hide' : 'Show'} analytics</button></div></div>
         {step === 2 && <div className="card">{table}</div>}
       </main>
