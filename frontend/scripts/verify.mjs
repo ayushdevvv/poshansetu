@@ -26,7 +26,7 @@ assert(read('src/lib/language.tsx').includes("code: 'bn-IN'"), 'Missing Bengali 
 assert(read('src/lib/language.tsx').includes("code: 'te-IN'"), 'Missing Telugu speech option')
 const languageSource = read('src/lib/language.tsx')
 assert((languageSource.match(/code: '[a-z]{2,3}-IN'/g) || []).length === 23, 'Expected 23 dictation language options')
-const mcpSource = read('src/pages/DigitalMCPCard.tsx')
+const mcpSource = read('src/pages/ocrOptions.ts')
 const mcpOcrLanguages = [...mcpSource.matchAll(/\{ value: '([a-z]+)', label:/g)].map((m) => m[1]).filter((code) => code !== 'auto')
 assert(new Set(mcpOcrLanguages).size === 23, 'Expected 23 MCP card language options')
 assert(!JSON.stringify(catalog).toLowerCase().includes('illustrative'), 'Avoid user-facing illustrative labels')

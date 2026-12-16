@@ -12,10 +12,8 @@ function run(c: Cfg, extra: boolean) {
   const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647
   const workers = c.workers + +extra, slots = c.slots + +extra, travel = c.travel * (extra ? 0.9 : 1)
   const cap = (workers * (c.avail / 100) * 480) / (travel + c.visit)
-  // Default settings replay the end figures shown in the reference recording.
-  const pin: Record<string, number> | null = JSON.stringify(c) === JSON.stringify(INIT) ? (extra ? { open: 55, done: 2316, queue: 287, wait: 13, sla: 100, util: 91.2 } : { open: 314, done: 2057, queue: 269, wait: 51, sla: 78.9, util: 94.7 }) : null
   let open = 0, queue = 0, done = 0, ref = 0, within = 0, waitSum = 0
-  const out = { workers, slots, travel, pinned: !!pin, days: Array.from({ length: c.days }, () => {
+  const out = { workers, slots, travel, days: Array.from({ length: c.days }, () => {
     const arrivals = Math.round(79 * c.demand * (0.85 + rnd() * 0.3))
     const visits = Math.min(open + arrivals, Math.round(cap))
     const wait = (open / Math.max(cap, 1)) * 24 + 0.6
@@ -26,10 +24,6 @@ function run(c: Cfg, extra: boolean) {
     if (wait <= SLA) within += visits
     return { arrivals, visits, seen, open, queue, done, ref, wait: waitSum / Math.max(done, 1), sla: (within / Math.max(done, 1)) * 100, util: Math.min(100, (visits / Math.max(cap, 1)) * 92) }
   }) }
-  if (pin) {
-    const last = { ...out.days[out.days.length - 1] } as Record<string, number>
-    out.days.forEach((d, i) => { const r = d as Record<string, number>; for (const k in pin) r[k] = Math.max(0, +(r[k] + (pin[k] - last[k]) * ((i + 1) / c.days)).toFixed(i === c.days - 1 ? 1 : 0)) })
-  }
   return out
 }
 type Run = ReturnType<typeof run>
@@ -111,7 +105,7 @@ export default function DistrictIntelligenceTwin() {
         <div className="two">
           <div className="card"><h3>Decision support</h3><p>Recommended scenario</p><h2>{G.open < F.open ? 'Combined Operations' : 'No clear gain over baseline'}</h2><p>A rule-based result, not a statistical test.</p><div className="box"><b>Expected benefit</b>Backlog {n(F.open)} → {n(G.open)}<b>Additional resources</b>+1 worker, +1 referral slot/day<b>Identified risk</b>{n(G.queue)} referrals still queued at close<b>Suggested next step</b>Test low and high demand before a supervised pilot.</div></div>
           <div className="card"><h3>Operational bottlenecks</h3>{[['Visit queue', `${n(G.open)} outstanding at close. Test staggered shifts or added capacity.`], ['Worker workload', `${G.util.toFixed(1)}% of scheduled time was busy on the last day.`], ['Referral capacity', `${n(G.queue)} queued at close. Compare more slots or redistribution.`]].map(x => <div className="box" key={x[0]}><b>{x[0]}</b>{x[1]}</div>)}</div>
-        </div></> : tab === 'Resource Analysis' ? <div className="card">{[['Field workers', a.workers, b.workers], ['Referral slots per day', a.slots, b.slots], ['Worker utilisation %', F.util, G.util], ['Travel minutes per visit', a.travel, b.travel]].map(x => <div key={x[0]}><b>{x[0]}</b>{[x[1], x[2]].map((v, i) => <div key={i}>{i ? 'Intervention' : 'Baseline'}: {(+v).toFixed(1)}<div className="meter" style={{ width: `${(+v / Math.max(+x[1], +x[2], 1)) * 100}%`, opacity: i ? 1 : 0.4 }} /></div>)}</div>)}</div> : tab === 'Event History' ? <div className="card scroll"><table><thead><tr><th>Day</th><th>New cases</th><th>Visits</th><th>Open</th><th>Referrals queued</th></tr></thead><tbody>{b.days.map((d, i) => <tr key={i}><td>{i + 1}</td><td>{d.arrivals}</td><td>{d.visits}</td><td>{n(d.open)}</td><td>{n(d.queue)}</td></tr>)}</tbody></table></div> : tab === 'Assumptions' ? <div className="card">Arrivals average 79 a day × demand; 8 hour shifts; 22% of visits are referred; the intervention adds one worker and one slot and cuts travel by 10%; SLA is {SLA} hours. These are uncalibrated.{b.pinned && ' With default settings, the end figures are preset demo values taken from a reference recording, not computed results.'}</div> : <div className="card">{table}</div>}
+        </div></> : tab === 'Resource Analysis' ? <div className="card">{[['Field workers', a.workers, b.workers], ['Referral slots per day', a.slots, b.slots], ['Worker utilisation %', F.util, G.util], ['Travel minutes per visit', a.travel, b.travel]].map(x => <div key={x[0]}><b>{x[0]}</b>{[x[1], x[2]].map((v, i) => <div key={i}>{i ? 'Intervention' : 'Baseline'}: {(+v).toFixed(1)}<div className="meter" style={{ width: `${(+v / Math.max(+x[1], +x[2], 1)) * 100}%`, opacity: i ? 1 : 0.4 }} /></div>)}</div>)}</div> : tab === 'Event History' ? <div className="card scroll"><table><thead><tr><th>Day</th><th>New cases</th><th>Visits</th><th>Open</th><th>Referrals queued</th></tr></thead><tbody>{b.days.map((d, i) => <tr key={i}><td>{i + 1}</td><td>{d.arrivals}</td><td>{d.visits}</td><td>{n(d.open)}</td><td>{n(d.queue)}</td></tr>)}</tbody></table></div> : tab === 'Assumptions' ? <div className="card">Arrivals average 79 a day × demand; 8 hour shifts; 22% of visits are referred; the intervention adds one worker and one slot and cuts travel by 10%; SLA is {SLA} hours. These are uncalibrated.</div> : <div className="card">{table}</div>}
       <div className="card"><h3>Run configuration</h3><p>Seed {SEED} · {cfg.block} · {cfg.days} days · demand {cfg.demand}× · workers {a.workers} → {b.workers} · referral slots {a.slots} → {b.slots} · travel / visit {cfg.travel} / {cfg.visit} min</p></div>
       <div className="card bar"><button className="go" onClick={() => window.print()}>Export Simulation Report</button><button onClick={csv}>Download Results CSV</button><button onClick={start}>Replay Simulation</button><button onClick={() => { reset(); setStep(0) }}>Modify Parameters</button><button onClick={() => { reset(); setCfg(INIT); setStep(0) }}>Start New Simulation</button></div>
     </div>}

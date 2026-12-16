@@ -23,13 +23,9 @@ from .services import audit
 router = APIRouter(prefix="/api/v1")
 FIELD_ROLES = {"worker", "asha", "anm"}
 MANAGER_ROLES = {"admin", "cdpo", "supervisor", "district_officer"}
-ALLOWED_FIELDS = {
-    "card_number", "mother_name", "mother_date_of_birth", "mother_age",
-    "blood_group", "gravida", "para", "lmp", "edd", "haemoglobin",
-    "blood_pressure", "anc_visit_history", "child_name", "child_date_of_birth",
-    "child_sex", "birth_weight", "birth_details", "breastfeeding_guidance",
-    "immunisation_history", "nutrition_services", "follow_up_records",
-}
+from .mcp_reader import FIELDS, LANGUAGES, parse, read_image
+
+ALLOWED_FIELDS = set(FIELDS)
 OCR_ATTEMPTS: dict[str, deque] = defaultdict(deque)
 OCR_WINDOW_SECONDS = 600
 OCR_REQUEST_LIMIT = 12
@@ -41,32 +37,7 @@ OCR_TIMEOUT_SECONDS = 170
 # A language with an available Tesseract traineddata file uses its own model.
 # The listed script fallbacks are explicitly disclosed to users and require
 # closer human comparison; unsupported scripts cannot be reliably OCRed.
-OCR_LANGUAGE_MAP = {
-    "auto": ("eng", "hin", "mar"),
-    "eng": ("eng",),
-    "hin": ("hin",),
-    "ben": ("ben",),
-    "guj": ("guj",),
-    "kan": ("kan",),
-    "mal": ("mal",),
-    "mar": ("mar",),
-    "ori": ("ori",),
-    "pan": ("pan",),
-    "tam": ("tam",),
-    "tel": ("tel",),
-    "asm": ("asm",),
-    "urd": ("urd",),
-    "nep": ("nep",),
-    "san": ("san",),
-    "kok": ("hin", "eng"),       # Devanagari / Roman script
-    "ks": ("urd", "hin"),        # Perso-Arabic / Devanagari script
-    "sd": ("urd", "hin"),        # Perso-Arabic / Devanagari script
-    "sat": ("ben", "ori"),       # Bengali / Odia script; Ol Chiki is not bundled
-    "mni": ("ben", "hin"),       # Bengali script; Meitei Mayek is not bundled
-    "brx": ("hin",),             # Devanagari script
-    "mai": ("hin",),             # Devanagari script
-    "doi": ("hin",),             # Devanagari script
-}
+OCR_LANGUAGE_MAP = LANGUAGES
 OCR_SCRIPT_FALLBACK_LANGUAGES = {"kok", "ks", "sd", "sat", "mni", "brx", "mai", "doi"}
 
 
@@ -104,9 +75,13 @@ def _card_out(card: DigitalMCPCard, db: Session) -> dict:
     }
 
 
-def _validated_payload(payload: MCPCardIn, db: Session, user: User) -> tuple[dict, list[str]]:
+def _validated_payload(
+    payload: MCPCardIn, db: Session, user: User
+) -> tuple[dict, list[str]]:
     if user.role not in FIELD_ROLES:
-        raise HTTPException(403, "A field-worker account must verify and save this card.")
+        raise HTTPException(
+            403, "A field-worker account must verify and save this card."
+        )
     _scope(db, user, payload.centre_id)
     if user.centre_id and user.centre_id != payload.centre_id:
         raise HTTPException(403, "This centre is outside your assignment.")
@@ -127,6 +102,12 @@ def _validated_payload(payload: MCPCardIn, db: Session, user: User) -> tuple[dic
             cleaned[key] = value
     if not cleaned:
         raise HTTPException(422, "Enter at least one card detail before saving.")
+    if len(cleaned.get("card_number", "")) > 80:
+        raise HTTPException(422, "Card number must fit in 80 characters.")
+    if not any(
+        cleaned.get(k) for k in ("mother_name", "child_name", "card_number", "rch_id")
+    ):
+        raise HTTPException(422, "Enter a name, card number or RCH ID.")
     verified = sorted(set(payload.verified_fields))
     if any(key not in ALLOWED_FIELDS for key in verified):
         raise HTTPException(422, "The verification list contains an unsupported field.")
@@ -140,39 +121,14 @@ def _validated_payload(payload: MCPCardIn, db: Session, user: User) -> tuple[dic
             },
         )
     if not payload.worker_confirmed:
-        raise HTTPException(422, "Confirm the worker verification statement before saving.")
-    return cleaned, verified
+        raise HTTPException(
+            422, "Confirm the worker verification statement before saving."
+        )
+    return cleaned, sorted(cleaned)
 
 
 def _parse_suggestions(text: str) -> dict[str, str]:
-    """Only copy values appearing beside explicit labels; never infer clinical values."""
-    lines = [line.strip() for line in text.splitlines() if line.strip()]
-    patterns = {
-        "card_number": [r"(?:mcp\s*(?:card)?\s*(?:no\.?|number|id)|card\s*(?:no\.?|number))\s*[:#\-]?\s*([A-Z0-9][A-Z0-9\-/]{2,39})"],
-        "mother_name": [r"(?:mother(?:'s)?\s*name|name\s*of\s*mother|माता\s*का\s*नाम|आईचे\s*नाव)\s*[:\-]?\s*(.{2,70})"],
-        "child_name": [r"(?:child(?:'s)?\s*name|baby\s*name|बालक\s*का\s*नाम|बाळाचे\s*नाव)\s*[:\-]?\s*(.{2,70})"],
-        "mother_date_of_birth": [r"(?:mother\s*(?:dob|date\s*of\s*birth)|माता\s*जन्म\s*तिथि)\s*[:\-]?\s*([0-3]?\d[./-][01]?\d[./-](?:\d{4}|\d{2}))"],
-        "child_date_of_birth": [r"(?:child\s*(?:dob|date\s*of\s*birth)|date\s*of\s*birth|जन्म\s*तिथि|जन्म\s*दिनांक)\s*[:\-]?\s*([0-3]?\d[./-][01]?\d[./-](?:\d{4}|\d{2}))"],
-        "lmp": [r"(?:lmp|last\s*menstrual\s*period)\s*[:\-]?\s*([0-3]?\d[./-][01]?\d[./-](?:\d{4}|\d{2}))"],
-        "edd": [r"(?:edd|expected\s*(?:date|date\s*of)?\s*delivery)\s*[:\-]?\s*([0-3]?\d[./-][01]?\d[./-](?:\d{4}|\d{2}))"],
-        "haemoglobin": [r"(?:hb|haemoglobin|hemoglobin)\s*[:\-]?\s*(\d{1,2}(?:\.\d{1,2})?)"],
-        "blood_pressure": [r"(?:bp|blood\s*pressure)\s*[:\-]?\s*(\d{2,3}\s*/\s*\d{2,3})"],
-        "birth_weight": [r"(?:birth\s*weight|जन्म\s*वजन)\s*[:\-]?\s*(\d(?:\.\d{1,2})?)\s*(?:kg|kgs)?"],
-        "blood_group": [r"(?:blood\s*group|blood\s*grp)\s*[:\-]?\s*(A\s*\+|A\s*-|B\s*\+|B\s*-|AB\s*\+|AB\s*-|O\s*\+|O\s*-)"]
-    }
-    result: dict[str, str] = {}
-    for key, expressions in patterns.items():
-        for line in lines:
-            for expression in expressions:
-                match = re.search(expression, line, flags=re.IGNORECASE)
-                if match:
-                    value = re.sub(r"\s{2,}", " ", match.group(1)).strip(" .,:;-\t")
-                    if value:
-                        result[key] = value[:200]
-                        break
-            if key in result:
-                break
-    return result
+    return parse(text)["suggestions"]
 
 
 @router.get("/mcp-cards")
@@ -200,6 +156,29 @@ def list_mcp_cards(
     return [_card_out(card, db) for card in db.scalars(query.limit(500)).all()]
 
 
+def _avoid_duplicate(db, payload, data, exclude=None):
+    if not data.get("card_number"):
+        return
+    from sqlalchemy import func
+
+    # Serialize same-centre writes on PostgreSQL. No destructive migration of earlier cards.
+    db.execute(
+        select(Centre.id).where(Centre.id == payload.centre_id).with_for_update()
+    )
+    existing = db.scalar(
+        select(DigitalMCPCard.id).where(
+            DigitalMCPCard.centre_id == payload.centre_id,
+            DigitalMCPCard.record_type == payload.record_type,
+            DigitalMCPCard.id != exclude,
+            func.lower(DigitalMCPCard.card_number) == data["card_number"].lower(),
+        )
+    )
+    if existing:
+        raise HTTPException(
+            409, "This card number already exists. Open the saved card to edit it."
+        )
+
+
 @router.post("/mcp-cards")
 def create_mcp_card(
     payload: MCPCardIn,
@@ -207,6 +186,7 @@ def create_mcp_card(
     user: User = Depends(current_user),
 ):
     cleaned, verified = _validated_payload(payload, db, user)
+    _avoid_duplicate(db, payload, cleaned)
     now = utcnow()
     card = DigitalMCPCard(
         id=str(uuid4()),
@@ -224,8 +204,14 @@ def create_mcp_card(
         provenance="field_entry",
     )
     db.add(card)
-    audit(db, user.id, "digital_mcp_card_created", "digital_mcp_card", card.id,
-          {"record_type": card.record_type, "centre_id": card.centre_id})
+    audit(
+        db,
+        user.id,
+        "digital_mcp_card_created",
+        "digital_mcp_card",
+        card.id,
+        {"record_type": card.record_type, "centre_id": card.centre_id},
+    )
     db.commit()
     db.refresh(card)
     return _card_out(card, db)
@@ -239,12 +225,20 @@ def update_mcp_card(
     user: User = Depends(current_user),
 ):
     cleaned, verified = _validated_payload(payload, db, user)
-    card = db.get(DigitalMCPCard, card_id)
+    card = db.get(DigitalMCPCard, card_id, with_for_update=True)
     if not card:
         raise HTTPException(404, "MCP card not found.")
     _scope(db, user, card.centre_id)
     if card.centre_id != payload.centre_id:
         raise HTTPException(403, "A card cannot be moved to another centre.")
+    if (
+        payload.expected_updated_at
+        and card.updated_at.isoformat() != payload.expected_updated_at
+    ):
+        raise HTTPException(
+            409, "A newer version exists. Reopen the saved card before editing."
+        )
+    _avoid_duplicate(db, payload, cleaned, card_id)
     card.record_type = payload.record_type
     card.card_number = cleaned.get("card_number")
     card.linked_pregnancy_id = payload.linked_pregnancy_id
@@ -253,8 +247,14 @@ def update_mcp_card(
     card.verified_by = user.id
     card.verified_at = utcnow()
     card.updated_at = utcnow()
-    audit(db, user.id, "digital_mcp_card_updated", "digital_mcp_card", card.id,
-          {"record_type": card.record_type, "centre_id": card.centre_id})
+    audit(
+        db,
+        user.id,
+        "digital_mcp_card_updated",
+        "digital_mcp_card",
+        card.id,
+        {"record_type": card.record_type, "centre_id": card.centre_id},
+    )
     db.commit()
     db.refresh(card)
     return _card_out(card, db)
@@ -272,7 +272,10 @@ async def extract_mcp_card(
     if record_type not in {"maternal", "child"}:
         raise HTTPException(422, "Choose a maternal or child card.")
     if language not in OCR_LANGUAGE_MAP:
-        raise HTTPException(422, "Choose one of the supported Indian card languages or automatic selection.")
+        raise HTTPException(
+            422,
+            "Choose one of the supported Indian card languages or automatic selection.",
+        )
 
     # Public OCR is intentionally separate from record access. A short per-client
     # limit protects CPU while allowing a guest demonstrator to scan without login.
@@ -291,57 +294,35 @@ async def extract_mcp_card(
     if not raw or len(raw) > MAX_IMAGE_BYTES:
         raise HTTPException(413, "The image must be smaller than 8 MB.")
 
+    attempts.append(now)
+    preferred = OCR_LANGUAGE_MAP[language]
     try:
-        from PIL import Image, ImageOps
-        import pytesseract
-        picture = Image.open(BytesIO(raw))
-        picture.verify()
-        picture = Image.open(BytesIO(raw))
-        picture = ImageOps.exif_transpose(picture).convert("RGB")
-        if picture.width > 7000 or picture.height > 7000 or picture.width * picture.height > 30_000_000:
-            raise ValueError("Image dimensions are too large.")
-    except ImportError:
-        raise HTTPException(503, "Card extraction is not configured on this server. Use manual entry or contact the administrator.")
+        text = await run_in_threadpool(
+            read_image, raw, preferred, OCR_TIMEOUT_SECONDS, OCR_MAX_SIDE
+        )
+    except BlockingIOError:
+        raise HTTPException(
+            429, "Reader busy. Use on-device scanning or retry shortly."
+        )
+    except TimeoutError:
+        raise HTTPException(
+            504, "Reading timed out. Crop the page or scan on this device."
+        )
+    except RuntimeError:
+        raise HTTPException(503, "Server reader unavailable. Use on-device scanning.")
     except Exception:
         raise HTTPException(422, "The uploaded file is not a readable image.")
-
-    # Count only an image that passed validation. OCR itself is performed in
-    # memory and the original bytes are discarded when the request completes.
-    attempts.append(now)
-    try:
-        available = set(pytesseract.get_languages(config=""))
-        preferred = [code for code in OCR_LANGUAGE_MAP[language] if code in available]
-        if not preferred:
-            names = {
-                "eng": "English", "hin": "Hindi", "ben": "Bengali", "guj": "Gujarati",
-                "kan": "Kannada", "mal": "Malayalam", "mar": "Marathi", "ori": "Odia",
-                "pan": "Punjabi", "tam": "Tamil", "tel": "Telugu", "asm": "Assamese",
-                "urd": "Urdu", "nep": "Nepali", "san": "Sanskrit",
-            }
-            requested = ", ".join(names[c] for c in OCR_LANGUAGE_MAP[language])
-            raise HTTPException(503, f"The requested OCR language pack is not installed: {requested}.")
-        # Phone photos are often 12 MP or more; OCR accuracy does not improve past this size and it is much slower.
-        if max(picture.size) > OCR_MAX_SIDE:
-            picture.thumbnail((OCR_MAX_SIDE, OCR_MAX_SIDE))
-        # Tesseract is CPU-bound: run it in a worker thread so the API keeps answering other requests,
-        # and stop it just before the 3 minute client limit.
-        text = await run_in_threadpool(
-            pytesseract.image_to_string, picture, lang="+".join(preferred), config="--psm 6", timeout=OCR_TIMEOUT_SECONDS
-        )
-    except HTTPException:
-        raise
-    except RuntimeError as error:
-        if "timeout" in str(error).lower():
-            raise HTTPException(504, "Reading the card took too long. Try a clearer, smaller photo or enter the details manually.")
-        raise HTTPException(503, "Card extraction is temporarily unavailable. You can still enter the details manually.")
-    except Exception:
-        raise HTTPException(503, "Card extraction is temporarily unavailable. You can still enter the details manually.")
+    text = text[:40000]
     return {
         "record_type": record_type,
-        "suggestions": _parse_suggestions(text),
-        "ocr_text": text[:12000],
-        "language_packs": preferred,
-        "language_mode": "script_fallback" if language in OCR_SCRIPT_FALLBACK_LANGUAGES else "dedicated_pack",
+        **parse(text, record_type),
+        "ocr_text": text,
+        "language_packs": list(preferred),
+        "language_mode": (
+            "script_fallback"
+            if language in OCR_SCRIPT_FALLBACK_LANGUAGES
+            else "dedicated_pack"
+        ),
         "requires_worker_review": True,
         "image_retained": False,
         "persistent": False,

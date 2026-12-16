@@ -16,7 +16,7 @@ Current score components are provisional. Benchmark-fit and device-aware digit-h
 
 ## Growth model
 
-The prediction interface remains unavailable until the teammate's model and metadata are added. The current integration contract returns a 30-day estimate only, with no automatic malnutrition diagnosis or alert. The available non-Indian development cohorts do not establish performance for Indian children.
+The bundled prediction model is restricted to eligible generated records. The current integration contract returns a 30-day estimate only, with no automatic malnutrition diagnosis or alert. The available non-Indian development cohorts do not establish performance for Indian children.
 
 ## Operations scenarios
 

@@ -30,6 +30,8 @@ def main():
     from fastapi.staticfiles import StaticFiles
     from app.main import app
 
+    if not (web / "ocr/data").is_dir():
+        app.mount("/ocr/data", StaticFiles(directory=ROOT / "frontend/public/ocr/data"), name="ocr_data")
     app.mount("/", StaticFiles(directory=web, html=True), name="web")
     print("PoshanSetu demo at http://127.0.0.1:8000", flush=True)
     uvicorn.run(app, host="127.0.0.1", port=8000)

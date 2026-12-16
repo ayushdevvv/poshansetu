@@ -12,7 +12,9 @@
     "build": "tsc -b && vite build && node scripts/verify.mjs --release",
     "preview": "vite preview --host 0.0.0.0",
     "typecheck": "tsc -b --pretty false",
-    "verify": "node scripts/verify.mjs"
+    "verify": "node scripts/verify.mjs",
+    "prebuild": "node scripts/reader.mjs",
+    "predev": "node scripts/reader.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",
@@ -20,10 +22,14 @@
     "@fontsource-variable/noto-sans-devanagari": "^5.3.2",
     "@react-three/drei": "10.0.7",
     "@react-three/fiber": "9.1.2",
+    "jspdf": "^4.2.1",
     "lucide-react": "0.468.0",
+    "pdfjs-dist": "^5.4.624",
     "react": "19.0.0",
     "react-dom": "19.0.0",
     "recharts": "2.15.3",
+    "tesseract.js": "^6.0.1",
+    "tesseract.js-core": "6.1.2",
     "three": "0.175.0"
   },
   "devDependencies": {

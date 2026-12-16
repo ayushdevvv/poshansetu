@@ -43,7 +43,7 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(fetch(r).catch(() => caches.match('/', { ignoreVary: true })))
     return
   }
-  if (/^\/assets\//.test(u.pathname))
+  if (/^\/(assets|ocr)\//.test(u.pathname))
     e.respondWith(
       (async () => {
         // The API host varies CORS headers by Origin. Asset bytes are public and
@@ -51,7 +51,13 @@ self.addEventListener('fetch', (e) => {
         const cached = await caches.match(r, { ignoreVary: true })
         if (cached) return cached
         const res = await fetch(r)
-        if (res.ok && res.status === 200) await (await caches.open(cacheName)).put(r, res.clone())
+        if (res.ok && res.status === 200 && !res.headers.get('content-type')?.includes('text/html')) {
+          try {
+            await (await caches.open(cacheName)).put(r, res.clone())
+          } catch {
+            /* Serve even on low storage. */
+          }
+        }
         return res
       })(),
     )

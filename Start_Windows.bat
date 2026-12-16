@@ -28,13 +28,12 @@ if not exist ".venv\Scripts\python.exe" (
   py -3.12 -m venv .venv
   if errorlevel 1 goto python_failure
 )
-if not exist ".venv\poshan-ready-v3" (
+if not exist ".venv\poshan-ready-v4" (
   ".venv\Scripts\python.exe" -m pip install -r api\requirements.txt
   if errorlevel 1 goto python_failure
-  echo ok > ".venv\poshan-ready-v3"
+  echo ok > ".venv\poshan-ready-v4"
 )
-where tesseract >nul 2>nul
-if errorlevel 1 echo Tesseract OCR is not on PATH. MCP cards can still be entered manually; install Tesseract 5 with the required traineddata packs listed in apt.txt for multilingual image extraction.
+echo Automatic MCP scanning runs in the browser.
 echo Once the server starts, open http://127.0.0.1:8000
 ".venv\Scripts\python.exe" start_demo.py
 if errorlevel 1 goto python_failure

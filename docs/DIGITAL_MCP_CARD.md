@@ -1,66 +1,56 @@
 # Digital MCP Card
 
-The Digital MCP Card area is available as its own sidebar section in both District Authority and Worker workspaces.
+A person can review a Mother and Child Protection card from a phone photo, an image or a PDF. Automatic recognition runs inside the browser. The extraction endpoint is optional. A failure of that endpoint does not block the upload workflow.
 
-## Supported workflow
+## From paper to a downloadable card
 
-1. A guest or field worker starts a maternal or child record. Guests can complete a temporary preview without an account; field workers can create an official centre record.
-2. The worker captures a physical card with a mobile camera or uploads a JPG, PNG, WEBP or TIFF image up to 8 MB.
-3. The API runs transient Tesseract OCR with a 23-language card-language selector aligned to the app's Indian-language input list. Dedicated traineddata packs are used for English, Assamese, Bengali, Gujarati, Hindi, Kannada, Malayalam, Marathi, Nepali, Odia, Punjabi, Sanskrit, Tamil, Telugu and Urdu. Konkani, Kashmiri, Sindhi, Santali, Manipuri, Bodo, Maithili and Dogri use clearly identified related-script fallback models; these require especially careful manual comparison, and scripts without a compatible traineddata model may need manual entry. The response includes OCR text and only field suggestions that match an explicitly labelled value. OCR output is a suggestion, not a verified clinical fact.
-4. The user reviews the original MCP card, corrects the suggested fields and confirms each populated field. This capture, OCR, editing and print-preview flow is available in guest mode without login.
-5. Guest users may save a session-only preview in the current browser tab session. The preview is held in session storage so it remains available while navigating between app sections or refreshing the tab, and it is cleared when the guest exits the workspace or switches to a signed-in session. It is clearly marked as a preview, is not sent to the database and is not represented as a worker-verified health record.
-6. To save an official centre record, an authenticated field worker must check the final verification statement and save. The API rejects the save if any populated field is unconfirmed or the final worker confirmation is missing.
-7. The verified digital card can be edited by an assigned field-worker account and printed from its detail view.
+1. Open **Digital MCP Card** in either guest workspace, or sign into a centre as an Anganwadi worker, ASHA or ANM. Choose **Create maternal card** for a combined pregnancy and child record with 40 fields. **Create child card** has 26 fields.
+2. Choose the card language. Automatic mode loads English, Hindi and Marathi. Photograph one page at a time, drag files onto the panel or choose **Upload card**. Use JPG, PNG, WebP or unlocked PDF, up to 16 MB per file and eight pages per card. Use **Add pages** for the reverse and the service history.
+3. Review **Recorded fields**, **To confirm** and **Not recorded**. Each count opens the matching list. **Check closely** collects uncertain values, formatting issues and conflicting readings. Use the page number and source text to check what the reader saw. If two pages disagree on a single value, choose one, enter the correction or deliberately leave the field blank.
+4. Enlarge a page to compare the photo. For better recognition use a straight, sharp, well-lit image. Rotate it or crop around one section. Applying a crop replaces that page. To keep both views, add the original again. **Read again** uses the selected language. **Stop** cancels the active scan.
+5. Open **View captured text** on each page. Select an unmatched line to copy it to **Additional details**. Check names, units, dates, blood group signs and vaccine entries carefully. Blank fields may be inapplicable or absent from the uploaded pages. Never infer a treatment or a missing measurement.
+6. Use **Preview card** or **Download draft PDF** after entering any value. For a reviewed save, supply a name, MCP card number or RCH ID, confirm every populated field against the original and tick the final statement. A maternal record can link to an existing pregnancy at the same centre. A correction removes that field's confirmation.
+7. Search the library by name, card number or RCH ID. Filter by maternal or child. Open a record to download an A4 PDF, print or edit where authorised. PDF pages include the review status, recorded values and fields with no recorded value. No photograph is embedded in the export.
 
-Maternal cards support mother details, pregnancy history, LMP and EDD, ANC visit history, haemoglobin, blood pressure, linked pregnancy register records, birth details, breastfeeding guidance, immunisation, nutrition services and follow-ups. Child cards support child and caregiver details, birth information, breastfeeding guidance, immunisation, nutrition services and follow-ups.
+## Privacy and persistence
 
-## Permissions
+Use fictional records in guest workspaces. Guest copies stay in this browser tab for the session. Remove a copy in the card library or end the session. Downloads remain on the device. Use a private device, store exports securely and follow the applicable local data policy.
 
-- Field accounts (`worker`, `asha`, `anm`) can create and edit records assigned to their centre and verify them before saving.
-- District and block management accounts can view and print cards within their visibility scope. They cannot submit a card as worker-verified.
-- The API checks centre scope on MCP record reads, creates and updates. Each official saved change creates an audit event.
-- OCR is exposed through a separate public, rate-limited endpoint. It validates image type and size, processes bytes in memory and does not write images or OCR suggestions to the database.
-- Guest users can capture, extract, edit and print a session-only preview without login. Official database records and worker verification still require an authenticated field-worker account.
+Signed-in field staff save reviewed fields to their assigned centre. District users can view and download records in scope. The server checks the assignment, verification list and linked pregnancy. The app guards against duplicate card numbers within the same centre and record type. If an edit is stale, download the draft, reopen the latest record and compare before reapplying changes. Saving an official card requires a connection. A draft PDF is available separately. An unsubmitted editor is temporary and should be saved or downloaded before switching pages or languages.
 
-## OCR setup
+Automatic reading uses locally served Tesseract.js models. No uploaded page goes to a remote OCR service during this step. **Try server reader** requests permission to send the selected page to the configured PoshanSetu API. The application does not retain uploaded files or the OCR transcript as a record. Only the reviewed fields are submitted when the worker saves. The service worker caches public code and recognition models, never MCP responses. The operating system and browsers can manage temporary files independently.
 
-### Render
+## What the reader can recognise
 
-The repository root contains `apt.txt` with Tesseract and 15 dedicated Indian-language OCR packs. `api/requirements.txt` includes Pillow and pytesseract. Render installs the system packages during its native-runtime build and the Python packages through the existing build command. The current Render start command runs `alembic upgrade head`, which applies migration `0004_digital_mcp_cards`.
+The selector includes 23 language choices plus automatic mode. Fifteen packs are bundled. Eight choices use a related writing system and show a warning. Label matching covers English, Hindi and Marathi variants. Other languages can require manual mapping from the transcript. Scans can miss handwriting, filled boxes, stamps, tables and faint text. A source line is evidence for the operator to inspect, never a guarantee of correctness. The application does not make clinical decisions from OCR.
 
-### Windows local setup
+## Update Render and Vercel
 
-Install Tesseract OCR 5 and the language data you intend to use (the recommended set is listed in the repository-root `apt.txt`), then make sure `tesseract.exe` is on `PATH`. Confirm with:
+1. Back up the database. Keep the Render root at the repository root so the API can open frontend/public/ocr/data and the model artifacts. Keep Python 3.12 on Linux x86_64. Build with **pip install -r api/requirements.txt**. The bundled Linux reader uses the tesserocr wheel when system Tesseract or its language files are absent. No OCR provider key is required.
+2. Start the service with the command from render.yaml. It applies the database migrations, including the existing digital card table. Use the existing production database, secret key, origins and account settings.
+3. Rebuild Vercel from **frontend** with Node 22.12 or later. Set VITE_API_URL to the actual Render API address ending in /api/v1. The build runs npm ci followed by npm run build. The prebuild script copies the worker and WebAssembly runtime. Keep all fifteen traineddata.gz files under frontend/public/ocr/data in source control. Put the Vercel HTTPS origin in ALLOWED_ORIGINS on Render.
+4. Reload the deployed app. Check /ocr/engine/worker.min.js and /ocr/data/eng.traineddata.gz on the frontend. Both should return the requested asset. An HTML fallback indicates a broken deployment. Open a new card with a fictional printed page. The initial scan should make no POST to /public/mcp-cards/extract. Check PDF download, then a signed-in save, reopen and edit. Clear the old site's cache only after saving any pending work.
 
-```powershell
-tesseract --list-langs
-```
+## When something fails
 
-The list should include the language packs you want to use (the recommended deployment set is listed in `apt.txt`). Restart the terminal after changing `PATH`. The application still allows manual data entry when OCR is unavailable; the extraction button will report that the OCR service is not configured.
+| Symptom | Recovery |
+| --- | --- |
+| The page opens but text is blank | Try a close-up of just the filled section, select the language, rotate if needed and retry. Enter any unreadable values manually after checking the original. |
+| The browser cannot load the reader | Reconnect for the first load, check static asset paths, use a current browser and retry. The optional server reader can process one prepared page at a time. |
+| Server responds with 503, 504 or 429 | Use **Read again** locally. Check the Python wheel and language files for 503, shorten the page for 504, or allow queued reads to finish for 429. |
+| The record will not save | Check the assigned centre, identifier, pending confirmations and unresolved conflicts. Reconnect, then retry. Search for an existing record before recreating it. |
+| PDF cannot open or a file is rejected | Use an unlocked PDF or a clear image within the size limits. If download fails, use **Print digital card** from a saved record. |
 
-## Data handling and clinical safety
+## Verification
 
-- Source image bytes are processed in memory by the extraction endpoint and are not written to disk or retained in the MCP database.
-- OCR text and suggestions are returned to the requesting browser, including guest sessions. The user must compare each populated value with the physical source card. No extracted medical field is automatically marked verified.
-- Only the reviewed field values, verification field list, worker ID and timestamps are stored in `digital_mcp_cards`. The source image is not stored.
-- The API rejects saves unless all non-empty fields are present in `verified_fields` and `worker_confirmed` is true. Editing an existing value clears its field confirmation in the browser until the worker reviews it again.
-- Use HTTPS for deployed access, restrict accounts to assigned centres, protect database backups and follow the deployment authority's approved retention and consent policies. Do not use real beneficiary data in the guest preview.
-- The digital copy supports continuity of record keeping. It is not a clinical diagnosis, does not replace the original MCP card and must be checked by qualified health personnel when clinical decisions are made.
-
-## Database
-
-The new table is `digital_mcp_cards`. Apply migrations from the `api` directory:
+Use a clean local copy and fictional data only. Run the following commands from the project root with Python 3.12 and an activated virtual environment. The browser test starts an isolated local API on port 8000. Stop any other local launcher first.
 
 ```sh
-alembic upgrade head
+python -m pip install -r api/requirements.txt pytest playwright reportlab pymupdf
+python -m playwright install chromium
+python qa/check_mcp.py
+cd api
+python -m pytest -q
 ```
 
-Local development uses the existing `Base.metadata.create_all` initialisation path. Existing production databases receive the new table through Alembic migration `0004_digital_mcp_cards`.
-
-## Where to find capture and upload actions
-
-- In either the **District Authority** or **Worker** guest workspace, open **Digital MCP Card** in the sidebar. Guest mode also shows **Create maternal card** and **Create child card**; no login is required for capture, OCR, editing or print preview.
-- After selecting a card type, use **Take photo** to open the phone camera, or **Upload image** to choose a saved JPG, PNG or WEBP file. The selected image is previewed in the Source Document panel before extraction.
-- Choose one of the 23 card-language options, then **Extract text for review**. Dedicated language packs are available for 15 languages; eight use related-script models and need closer comparison with the physical card. Correct and confirm each populated field. Guest users can save a session-only preview, which is not an official record.
-- For an official centre record, sign in as a field worker, verify every populated field and confirm the worker statement before saving. District accounts can still view and print centre records but cannot submit them as worker-verified.
-- Maternal & Child Care is a separate sidebar section with the Maternal Register and Care Timeline reference layout. **Actions** and **Referrals** are independent sidebar pages in both district and worker workspaces. **Data Trust Lab** is a parent section with separate Data Trust Lab and Data Quality Checker views. The Child Growth Predictor and child reports remain separate.
+The browser and API share a field schema. Update both copies together. The automated checks cover printed input, conflicts, dates, negative blood groups, damaged files, a 503 response, edit verification, permissions, regional interfaces and downloaded files. The checks do not establish accuracy for handwritten cards.

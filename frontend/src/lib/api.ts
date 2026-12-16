@@ -129,7 +129,8 @@ async function network<T>(path: string, options: RequestInit = {}): Promise<T> {
   const data = await response.json().catch(() => ({}))
   if (!response.ok) {
     const message =
-      (response.status >= 500
+      (response.status >= 500 &&
+      !(path.includes('mcp-cards/extract') && [503, 504].includes(response.status))
         ? 'This feature is temporarily unavailable. Please try again.'
         : data?.detail?.message || data?.detail || data?.message) ||
       (response.status === 401 ? 'Please sign in again.' : 'Something went wrong. Please try again.')

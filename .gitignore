@@ -18,3 +18,4 @@ dist/
 !models/child_growth/artifacts/model_metadata.json
 
 !models/research/child_growth/random_forest_30d.joblib
+frontend/public/ocr/engine/

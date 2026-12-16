@@ -656,7 +656,7 @@
   ],
   "Storage unavailable": [
     "Storage unavailable",
-    "भंडारण उपलब्ध नहीं",
+    "संग्रहण उपलब्ध नहीं है",
     "साठवण उपलब्ध नाही"
   ],
   "Could not sync": [
@@ -2622,7 +2622,7 @@
   "Registration date": [
     "Registration date",
     "पंजीकरण की तारीख",
-    "नोंदणीची तारीख"
+    "नोंदणी दिनांक"
   ],
   "Service date": [
     "Service date",
@@ -2667,7 +2667,7 @@
   "Stop": [
     "Stop",
     "रोकें",
-    "थांबा"
+    "थांबवा"
   ],
   "Replay": [
     "Replay",
@@ -4186,7 +4186,7 @@
   ],
   "Follow-up": [
     "Follow-up",
-    "अनुवर्ती कार्रवाई",
+    "अनुवर्ती देखभाल",
     "पाठपुरावा"
   ],
   "Primary Health Centre": [
@@ -4831,27 +4831,27 @@
   ],
   "Mother details": [
     "Mother details",
-    "माता का विवरण",
+    "माता की जानकारी",
     "आईची माहिती"
   ],
   "Pregnancy history": [
     "Pregnancy history",
-    "गर्भावस्था इतिहास",
-    "गर्भधारणा इतिहास"
+    "गर्भावस्था का इतिहास",
+    "गर्भधारणेचा इतिहास"
   ],
   "ANC observations": [
     "ANC observations",
-    "ANC जाँच विवरण",
-    "ANC निरीक्षणे"
+    "प्रसव पूर्व जाँच",
+    "प्रसूतीपूर्व तपासणी"
   ],
   "Birth and child details": [
     "Birth and child details",
-    "जन्म और बाल विवरण",
-    "जन्म आणि बाल तपशील"
+    "जन्म और शिशु विवरण",
+    "जन्म व बालकाचे तपशील"
   ],
   "Child services": [
     "Child services",
-    "बाल सेवाएँ",
+    "शिशु सेवाएँ",
     "बाल सेवा"
   ],
   "Child details": [
@@ -4871,8 +4871,8 @@
   ],
   "MCP card number": [
     "MCP card number",
-    "MCP कार्ड नंबर",
-    "MCP कार्ड क्रमांक"
+    "एमसीपी कार्ड नंबर",
+    "एमसीपी कार्ड क्रमांक"
   ],
   "Mother name": [
     "Mother name",
@@ -4886,7 +4886,7 @@
   ],
   "Mother age": [
     "Mother age",
-    "माता की आयु",
+    "माता की उम्र",
     "आईचे वय"
   ],
   "Blood group": [
@@ -4896,28 +4896,28 @@
   ],
   "Gravida": [
     "Gravida",
-    "गर्भधारणाओं की संख्या",
+    "गर्भधारण की संख्या",
     "गर्भधारणांची संख्या"
   ],
   "Para": [
     "Para",
-    "पिछले प्रसवों की संख्या",
-    "पूर्व प्रसूतींची संख्या"
+    "प्रसव की संख्या",
+    "प्रसूतींची संख्या"
   ],
   "Last menstrual period (LMP)": [
     "Last menstrual period (LMP)",
-    "अंतिम मासिक धर्म तिथि (LMP)",
-    "शेवटची मासिक पाळी (LMP)"
+    "अंतिम माहवारी की तारीख",
+    "शेवटच्या पाळीची तारीख"
   ],
   "Expected date of delivery (EDD)": [
     "Expected date of delivery (EDD)",
-    "प्रसव की अपेक्षित तिथि (EDD)",
-    "प्रसूतीची अपेक्षित तारीख (EDD)"
+    "प्रसव की संभावित तारीख",
+    "प्रसूतीची अपेक्षित तारीख"
   ],
   "Haemoglobin (Hb)": [
     "Haemoglobin (Hb)",
-    "हीमोग्लोबिन (Hb)",
-    "हिमोग्लोबिन (Hb)"
+    "हीमोग्लोबिन",
+    "हिमोग्लोबिन"
   ],
   "Blood pressure": [
     "Blood pressure",
@@ -4926,18 +4926,18 @@
   ],
   "ANC visit history": [
     "ANC visit history",
-    "ANC विज़िट इतिहास",
-    "ANC भेटींचा इतिहास"
+    "प्रसव पूर्व जाँच का इतिहास",
+    "प्रसूतीपूर्व भेटींची नोंद"
   ],
   "Child name": [
     "Child name",
     "बच्चे का नाम",
-    "बालकाचे नाव"
+    "बाळाचे नाव"
   ],
   "Child date of birth": [
     "Child date of birth",
-    "बच्चे की जन्म तिथि",
-    "बालकाची जन्मतारीख"
+    "शिशु की जन्म तिथि",
+    "बाळाची जन्मतारीख"
   ],
   "Child sex": [
     "Child sex",
@@ -4947,17 +4947,17 @@
   "Birth weight": [
     "Birth weight",
     "जन्म के समय वजन",
-    "जन्मावेळचे वजन"
+    "जन्माचे वजन"
   ],
   "Breastfeeding guidance": [
     "Breastfeeding guidance",
-    "स्तनपान संबंधी मार्गदर्शन",
+    "स्तनपान परामर्श",
     "स्तनपान मार्गदर्शन"
   ],
   "Immunisation history": [
     "Immunisation history",
-    "टीकाकरण इतिहास",
-    "लसीकरण इतिहास"
+    "टीकाकरण का विवरण",
+    "लसीकरणाची नोंद"
   ],
   "Nutrition services": [
     "Nutrition services",
@@ -4966,8 +4966,8 @@
   ],
   "Follow-up records": [
     "Follow-up records",
-    "अनुवर्ती रिकॉर्ड",
-    "पाठपुरावा नोंदी"
+    "अनुवर्ती भेंटों का विवरण",
+    "पुढील भेटींची नोंद"
   ],
   "DD/MM/YYYY": [
     "DD/MM/YYYY",
@@ -5216,7 +5216,7 @@
   ],
   "Not recorded": [
     "Not recorded",
-    "दर्ज नहीं है",
+    "दर्ज नहीं",
     "नोंद नाही"
   ],
   "Pregnancy registration": [
@@ -5633,5 +5633,510 @@
     "Guest previews are temporary and are not official records.",
     "अतिथि पूर्वावलोकन अस्थायी हैं और आधिकारिक रिकॉर्ड नहीं हैं।",
     "अतिथी पूर्वावलोकन तात्पुरते आहेत आणि अधिकृत नोंदी नाहीत."
+  ],
+  "Identification": [
+    "Identification",
+    "पहचान",
+    "ओळख"
+  ],
+  "RCH ID": [
+    "RCH ID",
+    "आरसीएच आईडी",
+    "आरसीएच क्रमांक"
+  ],
+  "Father or partner name": [
+    "Father or partner name",
+    "पिता या पति का नाम",
+    "वडील किंवा पतीचे नाव"
+  ],
+  "Contact number": [
+    "Contact number",
+    "संपर्क नंबर",
+    "संपर्क क्रमांक"
+  ],
+  "Address": [
+    "Address",
+    "पता",
+    "पत्ता"
+  ],
+  "Village or ward": [
+    "Village or ward",
+    "गाँव या वार्ड",
+    "गाव किंवा प्रभाग"
+  ],
+  "Centre and care team": [
+    "Centre and care team",
+    "केंद्र और देखभाल टीम",
+    "केंद्र व सेवा पथक"
+  ],
+  "ASHA name": [
+    "ASHA name",
+    "आशा का नाम",
+    "आशाचे नाव"
+  ],
+  "ANM name": [
+    "ANM name",
+    "एएनएम का नाम",
+    "एएनएमचे नाव"
+  ],
+  "Mother weight": [
+    "Mother weight",
+    "माता का वजन",
+    "आईचे वजन"
+  ],
+  "Mother height": [
+    "Mother height",
+    "माता की लंबाई",
+    "आईची उंची"
+  ],
+  "Tests and results": [
+    "Tests and results",
+    "जाँच और परिणाम",
+    "चाचण्या व निष्कर्ष"
+  ],
+  "Supplements recorded": [
+    "Supplements recorded",
+    "दर्ज पूरक आहार और दवाएँ",
+    "नोंदवलेली पूरक औषधे"
+  ],
+  "Place of birth": [
+    "Place of birth",
+    "जन्म स्थान",
+    "जन्मस्थळ"
+  ],
+  "Growth measurements": [
+    "Growth measurements",
+    "विकास के माप",
+    "वाढीची मोजमापे"
+  ],
+  "Referral details": [
+    "Referral details",
+    "रेफरल विवरण",
+    "संदर्भ तपशील"
+  ],
+  "Additional details": [
+    "Additional details",
+    "अन्य जानकारी",
+    "इतर माहिती"
+  ],
+  "Page": [
+    "Page",
+    "पृष्ठ",
+    "पान"
+  ],
+  "Crop": [
+    "Crop",
+    "काटें",
+    "कापा"
+  ],
+  "Enlarge": [
+    "Enlarge",
+    "बड़ा करें",
+    "मोठे करा"
+  ],
+  "Rotate": [
+    "Rotate",
+    "घुमाएँ",
+    "फिरवा"
+  ],
+  "Remove": [
+    "Remove",
+    "हटाएँ",
+    "काढा"
+  ],
+  "Check the date": [
+    "Check the date",
+    "तारीख जाँचें",
+    "तारीख तपासा"
+  ],
+  "Check the format": [
+    "Check the format",
+    "प्रारूप जाँचें",
+    "स्वरूप तपासा"
+  ],
+  "Entry too long": [
+    "Entry too long",
+    "जानकारी बहुत लंबी है",
+    "नोंद खूप मोठी आहे"
+  ],
+  "Mother and Child Protection Card": [
+    "Mother and Child Protection Card",
+    "मातृ एवं शिशु सुरक्षा कार्ड",
+    "माता व बाल संरक्षण कार्ड"
+  ],
+  "Session copy": [
+    "Session copy",
+    "इस सत्र की प्रति",
+    "या सत्राची प्रत"
+  ],
+  "Guest copy. No official verification.": [
+    "Guest copy. No official verification.",
+    "अतिथि प्रति। आधिकारिक पुष्टि नहीं हुई है।",
+    "अतिथी प्रत. अधिकृत पडताळणी झालेली नाही."
+  ],
+  "Checked against the physical card by a field worker.": [
+    "Checked against the physical card by a field worker.",
+    "कार्यकर्ता ने मूल कार्ड से मिलान किया है।",
+    "कार्यकर्त्याने मूळ कार्डाशी पडताळणी केली आहे."
+  ],
+  "Keep this private. Refer to the original card for clinical review.": [
+    "Keep this private. Refer to the original card for clinical review.",
+    "इसे निजी रखें। चिकित्सा समीक्षा के लिए मूल कार्ड देखें।",
+    "ही प्रत खाजगी ठेवा. वैद्यकीय तपासणीसाठी मूळ कार्ड पाहा."
+  ],
+  "Recorded fields": [
+    "Recorded fields",
+    "दर्ज विवरण",
+    "नोंदवलेले तपशील"
+  ],
+  "Unverified draft": [
+    "Unverified draft",
+    "अपुष्ट मसौदा",
+    "अप्रमाणित मसुदा"
+  ],
+  "Choose a non-empty file up to 16 MB.": [
+    "Choose a non-empty file up to 16 MB.",
+    "16 MB तक की ऐसी फ़ाइल चुनें जो खाली न हो।",
+    "16 MB पर्यंतची रिकामी नसलेली फाइल निवडा."
+  ],
+  "Image dimensions are too large.": [
+    "Image dimensions are too large.",
+    "चित्र का आकार बहुत बड़ा है।",
+    "चित्राचा आकार खूप मोठा आहे."
+  ],
+  "Reading timed out. Crop the page or scan on this device.": [
+    "Reading timed out. Crop the page or scan on this device.",
+    "समय समाप्त हुआ। पृष्ठ काटें या इस डिवाइस पर स्कैन करें।",
+    "वेळ संपली. पान कापा किंवा या उपकरणावर स्कॅन करा."
+  ],
+  "Use up to eight pages per card.": [
+    "Use up to eight pages per card.",
+    "एक कार्ड में अधिकतम आठ पृष्ठ जोड़ें।",
+    "एका कार्डसाठी आठपर्यंत पाने जोडा."
+  ],
+  "Add pages": [
+    "Add pages",
+    "पृष्ठ जोड़ें",
+    "पाने जोडा"
+  ],
+  "Add the front and back": [
+    "Add the front and back",
+    "कार्ड के दोनों ओर की तस्वीरें जोड़ें",
+    "कार्डच्या दोन्ही बाजूंची छायाचित्रे जोडा"
+  ],
+  "Apply crop": [
+    "Apply crop",
+    "काटा हुआ भाग रखें",
+    "निवडलेला भाग ठेवा"
+  ],
+  "Automatic scans run on this device. Only the optional server reader sends a page for extraction.": [
+    "Automatic scans run on this device. Only the optional server reader sends a page for extraction.",
+    "स्वचालित स्कैन इसी डिवाइस पर होता है। केवल सर्वर का विकल्प चुनने पर पृष्ठ भेजा जाता है।",
+    "स्वयंचलित स्कॅन याच उपकरणावर होतो. सर्व्हरचा पर्याय निवडल्यावरच पान पाठवले जाते."
+  ],
+  "Cannot open this file. Try another photo or an unlocked PDF.": [
+    "Cannot open this file. Try another photo or an unlocked PDF.",
+    "फ़ाइल नहीं खुली। दूसरी फ़ोटो या बिना पासवर्ड की PDF आज़माएँ।",
+    "फाइल उघडली नाही. दुसरा फोटो किंवा संकेतशब्द नसलेली PDF वापरा."
+  ],
+  "Choose any line to copy it into Additional details for review.": [
+    "Choose any line to copy it into Additional details for review.",
+    "किसी पंक्ति को समीक्षा के लिए अतिरिक्त विवरण में जोड़ने हेतु चुनें।",
+    "पडताळणीसाठी अतिरिक्त तपशिलात जोडायची ओळ निवडा."
+  ],
+  "Drag a box around the writing. Applying it replaces this page.": [
+    "Drag a box around the writing. Applying it replaces this page.",
+    "लिखावट के चारों ओर चौखटा खींचें। चुना हुआ भाग इस पृष्ठ की जगह लेगा।",
+    "मजकुराभोवती चौकट ओढा. निवडलेला भाग या पानाची जागा घेईल."
+  ],
+  "JPG, PNG, WebP or PDF · 16 MB per file · 8 pages": [
+    "JPG, PNG, WebP or PDF · 16 MB per file · 8 pages",
+    "JPG, PNG, WebP या PDF · प्रति फ़ाइल 16 MB · 8 पृष्ठ",
+    "JPG, PNG, WebP किंवा PDF · प्रत्येक फाइल 16 MB · 8 पाने"
+  ],
+  "No clear labelled values. Crop or rotate, try another language, or enter the details below.": [
+    "No clear labelled values. Crop or rotate, try another language, or enter the details below.",
+    "स्पष्ट विवरण नहीं मिला। चित्र काटें या घुमाएँ, भाषा बदलें या नीचे विवरण भरें।",
+    "स्पष्ट तपशील सापडले नाहीत. चित्र कापा किंवा फिरवा, भाषा बदला किंवा खाली माहिती भरा."
+  ],
+  "Preparing pages": [
+    "Preparing pages",
+    "पृष्ठ तैयार हो रहे हैं",
+    "पाने तयार होत आहेत"
+  ],
+  "Read again": [
+    "Read again",
+    "फिर से पढ़ें",
+    "पुन्हा वाचा"
+  ],
+  "Reading stopped. Retry this page when ready.": [
+    "Reading stopped. Retry this page when ready.",
+    "पढ़ना रोक दिया है। तैयार होने पर पृष्ठ फिर से पढ़ें।",
+    "वाचन थांबवले. तयार झाल्यावर पान पुन्हा वाचा."
+  ],
+  "Reader busy. Use on-device scanning or retry shortly.": [
+    "Reader busy. Use on-device scanning or retry shortly.",
+    "रीडर व्यस्त है। इस डिवाइस पर स्कैन करें या बाद में प्रयास करें।",
+    "वाचक व्यस्त आहे. या उपकरणावर स्कॅन करा किंवा नंतर प्रयत्न करा."
+  ],
+  "Reader unavailable. Reconnect and retry or enter details manually.": [
+    "Reader unavailable. Reconnect and retry or enter details manually.",
+    "रीडर उपलब्ध नहीं है। फिर से कनेक्ट करें या खुद विवरण भरें।",
+    "वाचक उपलब्ध नाही. पुन्हा जोडा किंवा स्वतः माहिती भरा."
+  ],
+  "Related script model. Check every character.": [
+    "Related script model. Check every character.",
+    "मिलती-जुलती लिपि का उपयोग हो रहा है। हर अक्षर जाँचें।",
+    "समान लिपी वापरली आहे. प्रत्येक अक्षर तपासा."
+  ],
+  "Remove this page and its unconfirmed suggestions?": [
+    "Remove this page and its unconfirmed suggestions?",
+    "यह पृष्ठ और इसके अपुष्ट सुझाव हटाएँ?",
+    "हे पान व त्याच्या अप्रमाणित सूचना काढायच्या का?"
+  ],
+  "Send this page to your configured PoshanSetu server for text recognition?": [
+    "Send this page to your configured PoshanSetu server for text recognition?",
+    "पाठ पढ़ने के लिए यह पृष्ठ अपने पोषणसेतु सर्वर पर भेजें?",
+    "मजकूर वाचण्यासाठी हे पान तुमच्या पोषणसेतू सर्व्हरवर पाठवायचे का?"
+  ],
+  "Server reader unavailable. Use on-device scanning.": [
+    "Server reader unavailable. Use on-device scanning.",
+    "सर्वर रीडर उपलब्ध नहीं है। इसी डिवाइस पर स्कैन करें।",
+    "सर्व्हर वाचक उपलब्ध नाही. याच उपकरणावर स्कॅन करा."
+  ],
+  "Try server reader": [
+    "Try server reader",
+    "सर्वर से पढ़ें",
+    "सर्व्हरवर वाचा"
+  ],
+  "Unmatched lines": [
+    "Unmatched lines",
+    "बिना मिलान की पंक्तियाँ",
+    "जुळत नसलेल्या ओळी"
+  ],
+  "Upload card": [
+    "Upload card",
+    "कार्ड अपलोड करें",
+    "कार्ड अपलोड करा"
+  ],
+  "Use a JPG, PNG, WebP or PDF file.": [
+    "Use a JPG, PNG, WebP or PDF file.",
+    "JPG, PNG, WebP या PDF फ़ाइल चुनें।",
+    "JPG, PNG, WebP किंवा PDF फाइल वापरा."
+  ],
+  "Added to details": [
+    "Added to details",
+    "विवरण में जोड़ा गया",
+    "तपशिलात जोडले"
+  ],
+  "All fields": [
+    "All fields",
+    "सभी विवरण",
+    "सर्व तपशील"
+  ],
+  "Check closely": [
+    "Check closely",
+    "ध्यान से जाँचें",
+    "बारकाईने तपासा"
+  ],
+  "Child health record": [
+    "Child health record",
+    "बाल स्वास्थ्य रिकॉर्ड",
+    "बाल आरोग्य नोंद"
+  ],
+  "Compare each value with the physical card. Leave unknown or inapplicable fields blank.": [
+    "Compare each value with the physical card. Leave unknown or inapplicable fields blank.",
+    "हर विवरण को मूल कार्ड से मिलाएँ। अज्ञात या लागू न होने वाले विवरण खाली रखें।",
+    "प्रत्येक तपशील मूळ कार्डाशी तपासा. माहीत नसलेले किंवा लागू नसलेले रकाने रिकामे ठेवा."
+  ],
+  "Conflicting values found. Choose a value or leave it blank.": [
+    "Conflicting values found. Choose a value or leave it blank.",
+    "अलग-अलग मान मिले हैं। एक चुनें या खाली छोड़ें।",
+    "वेगवेगळ्या नोंदी सापडल्या. एक निवडा किंवा रिकामे ठेवा."
+  ],
+  "Continue review": [
+    "Continue review",
+    "जाँच जारी रखें",
+    "पडताळणी सुरू ठेवा"
+  ],
+  "Could not load MCP cards": [
+    "Could not load MCP cards",
+    "एमसीपी कार्ड लोड नहीं हुए",
+    "एमसीपी कार्ड उघडता आली नाहीत"
+  ],
+  "Download PDF": [
+    "Download PDF",
+    "PDF डाउनलोड करें",
+    "PDF डाउनलोड करा"
+  ],
+  "Download draft PDF": [
+    "Download draft PDF",
+    "मसौदे की PDF डाउनलोड करें",
+    "मसुद्याची PDF डाउनलोड करा"
+  ],
+  "Download unavailable": [
+    "Download unavailable",
+    "डाउनलोड उपलब्ध नहीं है",
+    "डाउनलोड उपलब्ध नाही"
+  ],
+  "Download your copy before leaving this page.": [
+    "Download your copy before leaving this page.",
+    "पृष्ठ छोड़ने से पहले अपनी प्रति डाउनलोड करें।",
+    "पान सोडण्यापूर्वी तुमची प्रत डाउनलोड करा."
+  ],
+  "Enter a name, card number or RCH ID.": [
+    "Enter a name, card number or RCH ID.",
+    "नाम, कार्ड नंबर या आरसीएच आईडी दर्ज करें।",
+    "नाव, कार्ड क्रमांक किंवा आरसीएच आयडी भरा."
+  ],
+  "Guest cards stay in this tab. Sign in for centre records.": [
+    "Guest cards stay in this tab. Sign in for centre records.",
+    "अतिथि कार्ड केवल इस टैब में रहते हैं। केंद्र के रिकॉर्ड के लिए साइन इन करें।",
+    "अतिथी कार्ड फक्त या टॅबमध्ये राहतात. केंद्राच्या नोंदींसाठी साइन इन करा."
+  ],
+  "Leave blank": [
+    "Leave blank",
+    "खाली छोड़ें",
+    "रिकामे ठेवा"
+  ],
+  "No fields in this filter.": [
+    "No fields in this filter.",
+    "इस फ़िल्टर में कोई विवरण नहीं है।",
+    "या गाळणीत तपशील नाहीत."
+  ],
+  "Open the captured text on each page for anything the reader missed.": [
+    "Open the captured text on each page for anything the reader missed.",
+    "छूटी हुई जानकारी के लिए हर पृष्ठ का पढ़ा हुआ पाठ देखें।",
+    "सुटलेल्या माहितीसाठी प्रत्येक पानावरील वाचलेला मजकूर पाहा."
+  ],
+  "Preparing PDF": [
+    "Preparing PDF",
+    "PDF तैयार हो रही है",
+    "PDF तयार होत आहे"
+  ],
+  "Preview card": [
+    "Preview card",
+    "कार्ड देखें",
+    "कार्ड पाहा"
+  ],
+  "Remove this guest card from the session?": [
+    "Remove this guest card from the session?",
+    "इस अतिथि कार्ड को सत्र से हटाएँ?",
+    "या सत्रातून हे अतिथी कार्ड काढायचे का?"
+  ],
+  "Save guest card": [
+    "Save guest card",
+    "अतिथि कार्ड सहेजें",
+    "अतिथी कार्ड जतन करा"
+  ],
+  "Select an assigned centre": [
+    "Select an assigned centre",
+    "आवंटित केंद्र चुनें",
+    "नेमून दिलेले केंद्र निवडा"
+  ],
+  "This card number already exists. Open the saved card to edit it.": [
+    "This card number already exists. Open the saved card to edit it.",
+    "कार्ड नंबर पहले से दर्ज है। बदलाव के लिए सहेजा गया कार्ड खोलें।",
+    "हा कार्ड क्रमांक आधीच आहे. बदल करण्यासाठी जतन केलेले कार्ड उघडा."
+  ],
+  "To confirm": [
+    "To confirm",
+    "पुष्टि बाकी",
+    "पडताळणी बाकी"
+  ],
+  "Try printing the saved card.": [
+    "Try printing the saved card.",
+    "सहेजा गया कार्ड प्रिंट करें।",
+    "जतन केलेले कार्ड छापा."
+  ],
+  "Use value": [
+    "Use value",
+    "यह मान चुनें",
+    "ही नोंद वापरा"
+  ],
+  "Verify every populated field. Missing details stay visible in the downloaded card.": [
+    "Verify every populated field. Missing details stay visible in the downloaded card.",
+    "हर भरे हुए विवरण की पुष्टि करें। छूटे हुए विवरण डाउनलोड किए कार्ड पर दिखेंगे।",
+    "प्रत्येक भरलेला तपशील तपासा. राहिलेले तपशील डाउनलोड केलेल्या कार्डावर दिसतील."
+  ],
+  "fields matched": [
+    "fields matched",
+    "विवरण मिले",
+    "तपशील जुळले"
+  ],
+  "unmatched lines": [
+    "unmatched lines",
+    "बिना मिलान की पंक्तियाँ",
+    "न जुळलेल्या ओळी"
+  ],
+  "A newer version exists. Reopen the saved card before editing.": [
+    "A newer version exists. Reopen the saved card before editing.",
+    "नया संस्करण उपलब्ध है। संपादन से पहले कार्ड फिर खोलें।",
+    "नवीन आवृत्ती आहे. बदल करण्यापूर्वी कार्ड पुन्हा उघडा."
+  ],
+  "Confirm preview review": [
+    "Confirm preview review",
+    "पूर्वावलोकन की पुष्टि करें",
+    "पूर्वावलोकन तपासल्याची पुष्टी करा"
+  ],
+  "Confirm worker verification": [
+    "Confirm worker verification",
+    "कार्यकर्ता की पुष्टि आवश्यक है",
+    "कार्यकर्त्याच्या पडताळणीची पुष्टी करा"
+  ],
+  "Confirm that you reviewed every populated field for this session preview.": [
+    "Confirm that you reviewed every populated field for this session preview.",
+    "पुष्टि करें कि आपने इस सत्र के सभी भरे हुए विवरण जाँच लिए हैं।",
+    "या सत्रातील सर्व भरलेले तपशील तपासल्याची पुष्टी करा."
+  ],
+  "Confirm that you compared the record with the physical card and checked each field.": [
+    "Confirm that you compared the record with the physical card and checked each field.",
+    "पुष्टि करें कि आपने हर विवरण मूल कार्ड से मिलाया है।",
+    "प्रत्येक नोंद मूळ कार्डाशी पडताळल्याची पुष्टी करा."
+  ],
+  "Guest preview saved": [
+    "Guest preview saved",
+    "अतिथि प्रति सहेजी गई",
+    "अतिथी प्रत जतन केली"
+  ],
+  "This card is available in this browser session only. It is not an official worker-verified record.": [
+    "This card is available in this browser session only. It is not an official worker-verified record.",
+    "यह प्रति केवल इस ब्राउज़र सत्र में उपलब्ध है। इसे कार्यकर्ता ने आधिकारिक रूप से सत्यापित नहीं किया है।",
+    "ही प्रत फक्त या ब्राउझर सत्रात उपलब्ध आहे. कार्यकर्त्याने अधिकृत पडताळणी केलेली नाही."
+  ],
+  "Digital MCP card saved": [
+    "Digital MCP card saved",
+    "डिजिटल एमसीपी कार्ड सहेजा गया",
+    "डिजिटल एमसीपी कार्ड जतन केले"
+  ],
+  "Worker verification and the update have been recorded.": [
+    "Worker verification and the update have been recorded.",
+    "कार्यकर्ता की पुष्टि और बदलाव दर्ज किए गए।",
+    "कार्यकर्त्याची पडताळणी आणि बदल नोंदवले."
+  ],
+  "Could not save digital card": [
+    "Could not save digital card",
+    "डिजिटल कार्ड सहेजा नहीं जा सका",
+    "डिजिटल कार्ड जतन करता आले नाही"
+  ],
+  "Maternal health record": [
+    "Maternal health record",
+    "मातृ स्वास्थ्य रिकॉर्ड",
+    "मातृ आरोग्य नोंद"
+  ],
+  "Check the original before selecting a value.": [
+    "Check the original before selecting a value.",
+    "मान चुनने से पहले मूल कार्ड देखें।",
+    "नोंद निवडण्यापूर्वी मूळ कार्ड तपासा."
+  ],
+  "Some fields remain blank. Complete only what applies.": [
+    "Some fields remain blank. Complete only what applies.",
+    "कुछ विवरण खाली हैं। केवल लागू विवरण भरें।",
+    "काही तपशील रिकामे आहेत. लागू असलेली माहितीच भरा."
+  ],
+  "What-if simulation": [
+    "What-if simulation",
+    "परिदृश्य सिमुलेशन",
+    "पर्यायांचे सिम्युलेशन"
   ]
 }

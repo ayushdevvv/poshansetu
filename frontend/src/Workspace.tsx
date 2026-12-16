@@ -60,6 +60,7 @@ import {
   LogIn,
   MapPinned,
   ScanHeart,
+  IdCard,
   Hospital,
   Workflow,
 } from 'lucide-react'
@@ -122,7 +123,7 @@ export default function Workspace({
   const district: Group[] = [
     { label: 'Overview', icon: LayoutDashboard, panels: [['overview', 'Overview']] },
     {
-      label: 'District intelligence twin',
+      label: 'What-if simulation',
       icon: Workflow,
       panels: [
         ...(user.role === 'supervisor' ? [] : [['simulation', 'District Intelligence Twin']]),
@@ -149,10 +150,16 @@ export default function Workspace({
         ...(admin ? [['import', 'Data imports']] : []),
       ],
     },
-    { label: 'Digital MCP Card', icon: ScanHeart, panels: [['mcp-card', 'Digital MCP Card']] },
-    { label: 'Maternal & Child Care', icon: BookHeart, panels: [['care', 'Maternal & Child Care']] },
-    { label: 'Actions', icon: ClipboardCheck, panels: [['actions', 'Actions']] },
-    { label: 'Referrals', icon: HeartHandshake, panels: [['referrals', 'Referrals']] },
+    { label: 'Digital MCP Card', icon: IdCard, panels: [['mcp-card', 'Digital MCP Card']] },
+    {
+      label: 'Care & referrals',
+      icon: BookHeart,
+      panels: [
+        ['care', 'Maternal & Child Care'],
+        ['actions', 'Actions'],
+        ['referrals', 'Referrals'],
+      ],
+    },
     {
       label: 'Centres',
       icon: MapPinned,
@@ -169,7 +176,7 @@ export default function Workspace({
     { label: 'Referrals', icon: HeartHandshake, panels: [['referrals', 'Referrals']] },
     { label: 'Child reports', icon: Baby, panels: [['reports', 'Child reports']] },
     { label: 'Maternal & Child Care', icon: BookHeart, panels: [['care', 'Maternal & Child Care']] },
-    { label: 'Digital MCP Card', icon: ScanHeart, panels: [['mcp-card', 'Digital MCP Card']] },
+    { label: 'Digital MCP Card', icon: IdCard, panels: [['mcp-card', 'Digital MCP Card']] },
   ]
   const groups = isWorker ? worker : district
   const group = groups.find((g) => g.panels.some((p) => p[0] === page)) || groups[0]
@@ -234,7 +241,12 @@ export default function Workspace({
     else if (/maternal|pregnan|गर्भ|मातृ|माता/i.test(raw)) go('care')
     else if (/refer|रेफ|संदर्भ/i.test(raw)) go('referrals')
     else if (/action|task|कार्य|काम/i.test(raw)) go('actions')
-    else show('Try speaking again', 'Say briefing, child reports, maternal care or referrals in Daily tasks.', 'info')
+    else
+      show(
+        'Try speaking again',
+        'Say briefing, child reports, maternal care or referrals in Daily tasks.',
+        'info',
+      )
   }
   if (busy) return <PageLoading label={tr('Preparing your workspace')} />
   if (!overview && !isWorker)
@@ -279,7 +291,9 @@ export default function Workspace({
     />
   )
   const content = isWorker ? (
-    panel === 'mcp-card' ? mcpCard : panel === 'care' ? (
+    panel === 'mcp-card' ? (
+      mcpCard
+    ) : panel === 'care' ? (
       care
     ) : (
       <WorkerWorkspace
@@ -308,7 +322,13 @@ export default function Workspace({
       canRecalculate={['admin', 'supervisor'].includes(user.role)}
     />
   ) : panel === 'trust-checker' ? (
-    <DistrictLab page="quality" children={children} actions={actions} referrals={referrals} centres={centres} />
+    <DistrictLab
+      page="quality"
+      children={children}
+      actions={actions}
+      referrals={referrals}
+      centres={centres}
+    />
   ) : panel === 'children' ? (
     <ChildDirectory children={children} onReload={refresh} />
   ) : panel === 'actions' ? (
@@ -399,7 +419,9 @@ export default function Workspace({
             onClick={() => {
               silence()
               if (guest) {
-                try { sessionStorage.removeItem('ps-guest-mcp-previews') } catch {}
+                try {
+                  sessionStorage.removeItem('ps-guest-mcp-previews')
+                } catch {}
               }
               onLogout()
             }}
@@ -485,10 +507,12 @@ export default function Workspace({
           {isWorker && panel === 'daily' && (
             <div className="voice-nav">
               <Dictate label="Ask by voice" receive={voiceNav} translateToEnglish />
-              <small>{tr('Say briefing, child reports, maternal care or referrals in Daily tasks.')}</small>
+              <small>
+                {tr('Say briefing, child reports, maternal care or referrals in Daily tasks.')}
+              </small>
             </div>
           )}
-          <div key={panel} className={"ps-screen view-" + panel}>
+          <div key={panel} className={'ps-screen view-' + panel}>
             {workerView && !centre ? tr('No centres yet') : content}
           </div>
           <footer>{tr('PoshanSetu · Decision support, not clinical diagnosis')}</footer>

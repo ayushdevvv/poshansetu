@@ -1,0 +1,3 @@
+Tesseract language models, tessdata_fast (4.0.0_best_int), distributed through @tesseract.js-data version 1.0.0.
+Copyright the Tesseract contributors. Licensed under the Apache License 2.0 (included in tesseract-js.txt).
+https://github.com/tesseract-ocr/tessdata_fast

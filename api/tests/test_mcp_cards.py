@@ -16,7 +16,9 @@ from app.security import create_access_token
 
 @pytest.fixture()
 def world():
-    engine = create_engine("sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool)
+    engine = create_engine(
+        "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
+    )
     Base.metadata.create_all(engine)
     factory = sessionmaker(bind=engine, expire_on_commit=False, autoflush=False)
 
@@ -108,14 +110,20 @@ def test_mcp_card_create_list_and_edit(world):
     assert saved["record_type"] == "maternal"
     assert saved["data"]["haemoglobin"] == "10.5"
     assert set(saved["verified_fields"]) == {
-        "mother_name", "haemoglobin", "blood_pressure", "anc_visit_history"
+        "mother_name",
+        "haemoglobin",
+        "blood_pressure",
+        "anc_visit_history",
     }
     assert saved["verified_at"]
 
     assert len(call("worker", "GET", "/mcp-cards?centre_id=1").json()) == 1
     assert call("worker", "GET", "/mcp-cards?centre_id=2").status_code == 403
 
-    edited = card_payload(data={"mother_name": "Example Mother", "haemoglobin": "11.0"}, verified_fields=["mother_name", "haemoglobin"])
+    edited = card_payload(
+        data={"mother_name": "Example Mother", "haemoglobin": "11.0"},
+        verified_fields=["mother_name", "haemoglobin"],
+    )
     update = call("worker", "PATCH", "/mcp-cards/" + saved["id"], edited)
     assert update.status_code == 200, update.text
     assert update.json()["data"]["haemoglobin"] == "11.0"
@@ -124,7 +132,9 @@ def test_mcp_card_create_list_and_edit(world):
 
 def test_mcp_card_rejects_unknown_fields_and_cross_centre_links(world):
     call, _ = world
-    unknown = card_payload(data={"diagnosis": "not allowed"}, verified_fields=["diagnosis"])
+    unknown = card_payload(
+        data={"diagnosis": "not allowed"}, verified_fields=["diagnosis"]
+    )
     assert call("worker", "POST", "/mcp-cards", unknown).status_code == 422
     outside = card_payload(centre_id=2)
     assert call("worker", "POST", "/mcp-cards", outside).status_code == 403
@@ -153,7 +163,9 @@ def test_guest_can_run_transient_ocr_without_login_or_centre(world, monkeypatch)
     from app.mcp_cards import OCR_ATTEMPTS
 
     OCR_ATTEMPTS.clear()
-    monkeypatch.setattr(pytesseract, "get_languages", lambda config="": ["eng", "hin", "mar"])
+    monkeypatch.setattr(
+        pytesseract, "get_languages", lambda config="": ["eng", "hin", "mar"]
+    )
     monkeypatch.setattr(
         pytesseract,
         "image_to_string",
@@ -204,7 +216,11 @@ def test_script_fallback_ocr_returns_explicit_review_mode(world, monkeypatch):
 
     OCR_ATTEMPTS.clear()
     monkeypatch.setattr(pytesseract, "get_languages", lambda config="": ["eng", "hin"])
-    monkeypatch.setattr(pytesseract, "image_to_string", lambda picture, lang, config, timeout=None: "मां का नाम: सावित्री")
+    monkeypatch.setattr(
+        pytesseract,
+        "image_to_string",
+        lambda picture, lang, config, timeout=None: "मां का नाम: सावित्री",
+    )
     image = Image.new("RGB", (120, 80), "white")
     buffer = BytesIO()
     image.save(buffer, format="PNG")
@@ -223,3 +239,109 @@ def test_script_fallback_ocr_returns_explicit_review_mode(world, monkeypatch):
     assert payload["language_packs"] == ["hin", "eng"]
     assert payload["language_mode"] == "script_fallback"
     assert payload["image_retained"] is False
+
+
+def test_distinct_birth_dates_and_preserved_symbols():
+    from app.mcp_reader import parse
+
+    data = parse(
+        "Mother Name: Example Mother | Mother DOB: 03/04/1999 Child DOB: 04/09/2025\nBlood group: B-\nWard note without a label"
+    )
+    assert data["suggestions"] == {
+        "mother_name": "Example Mother",
+        "mother_date_of_birth": "03/04/1999",
+        "child_date_of_birth": "04/09/2025",
+        "blood_group": "B-",
+    }
+    assert "lmp" in data["missing_fields"] and len(data["missing_fields"]) == 36
+    assert "Ward note without a label" in data["unmatched_lines"]
+    assert parse("DOB: 03/05/2025", "child")["suggestions"] == {
+        "child_date_of_birth": "03/05/2025"
+    }
+
+
+def test_regional_text_and_conflicting_entries():
+    from app.mcp_reader import parse
+
+    result = parse(
+        "आईचे नाव: सीमा\nमाता की आयु: २६\nबाळाचे नाव: ईशा\nBP: 112/75\nBP: 125/78\nBP: 112/75"
+    )
+    assert result["suggestions"] == {
+        "mother_name": "सीमा",
+        "mother_age": "26",
+        "child_name": "ईशा",
+    }
+    assert result["conflicts"] == {"blood_pressure": ["112/75", "125/78"]}
+    assert "blood_pressure" in result["missing_fields"]
+
+
+def test_mcp_duplicate_number_and_stale_edits(world):
+    call, _ = world
+    data = card_payload(data={"card_number": "AB-989"}, verified_fields=["card_number"])
+    path = "/mcp-cards"
+    r = call("worker", "POST", path, data)
+    assert r.status_code == 200, r.text
+    other = card_payload(
+        data={"card_number": "ab-989"}, verified_fields=["card_number"]
+    )
+    assert call("asha", "POST", path, other).status_code == 409
+    edit = path + "/" + r.json()["id"]
+    assert (
+        call(
+            "worker", "PATCH", edit, dict(data, expected_updated_at="2020-12-01")
+        ).status_code
+        == 409
+    )
+    assert (
+        call(
+            "worker",
+            "PATCH",
+            edit,
+            dict(data, expected_updated_at=r.json()["updated_at"]),
+        ).status_code
+        == 200
+    )
+
+
+def test_mcp_bad_image_returns_actionable_error(world):
+    call, _ = world
+    for media, expected in [("image/jpeg", 422), ("text/plain", 415)]:
+        r = call(
+            "guest",
+            "POST",
+            "/public/mcp-cards/extract",
+            files={"image": ("bad.jpg", b"broken", media)},
+            data={"record_type": "maternal"},
+        )
+        assert r.status_code == expected
+
+
+def test_real_server_ocr_without_system_binary(world, monkeypatch):
+    import io, pytesseract
+    from PIL import Image, ImageDraw, ImageFont
+
+    pytest.importorskip("tesserocr")
+    monkeypatch.setattr(pytesseract, "get_languages", lambda config="": [])
+    canvas = Image.new("RGB", (1024, 400), "white")
+    ImageDraw.Draw(canvas).multiline_text(
+        (50, 45),
+        "Mother Name: Savita Patil\nMother Age: 27\nBP: 120/80",
+        fill="black",
+        font=ImageFont.load_default(size=44),
+        spacing=22,
+    )
+    buf = io.BytesIO()
+    canvas.save(buf, format="PNG")
+    call, _ = world
+    r = call(
+        "guest",
+        "POST",
+        "/public/mcp-cards/extract",
+        files={"image": ("printed.png", buf.getvalue(), "image/png")},
+        data={"record_type": "maternal", "language": "auto"},
+    )
+    assert r.status_code == 200, r.text
+    result = r.json()
+    assert result["suggestions"].get("mother_age") == "27", result
+    assert result["suggestions"].get("blood_pressure") == "120/80", result
+    assert not result["persistent"] and not result["image_retained"]

@@ -1,0 +1,822 @@
+{
+ "fields": [
+  {
+   "key": "card_number",
+   "label": "MCP card number",
+   "group": "Identification",
+   "aliases": [
+    "MCP card number",
+    "एमसीपी कार्ड नंबर",
+    "एमसीपी कार्ड क्रमांक",
+    "MCP Card No",
+    "MCP number",
+    "MCP no",
+    "card no",
+    "card number",
+    "MCP ID",
+    "MCP card ID",
+    "एमसीपी कार्ड संख्या",
+    "कार्ड क्रमांक",
+    "कार्ड नंबर",
+    "कार्ड संख्या",
+    "एम सी पी कार्ड क्र",
+    "MCP card",
+    "MCP card serial no",
+    "MCP registration number"
+   ],
+   "maternalOnly": false,
+   "multiline": false
+  },
+  {
+   "key": "rch_id",
+   "label": "RCH ID",
+   "group": "Identification",
+   "aliases": [
+    "RCH ID",
+    "आरसीएच आईडी",
+    "आरसीएच क्रमांक",
+    "RCH number",
+    "RCH no",
+    "RCH code",
+    "MCTS ID",
+    "आरसीएच नंबर"
+   ],
+   "maternalOnly": false,
+   "multiline": false
+  },
+  {
+   "key": "registration_date",
+   "label": "Registration date",
+   "group": "Identification",
+   "aliases": [
+    "Registration date",
+    "पंजीकरण की तारीख",
+    "नोंदणी दिनांक",
+    "date of registration",
+    "reg date",
+    "पंजीकरण दिनांक",
+    "नोंदणी तारीख"
+   ],
+   "maternalOnly": false,
+   "multiline": false
+  },
+  {
+   "key": "mother_name",
+   "label": "Mother name",
+   "group": "Identification",
+   "aliases": [
+    "Mother name",
+    "माता का नाम",
+    "आईचे नाव",
+    "mother's name",
+    "name of mother",
+    "name of the mother",
+    "name of pregnant woman",
+    "mother or caregiver name",
+    "caregiver name",
+    "मां का नाम",
+    "माँ का नाम",
+    "गर्भवती महिला का नाम",
+    "गर्भवतीचे नाव",
+    "मातेचे नाव",
+    "आईचे नांव",
+    "Name of the pregnant woman",
+    "Name of Pregnant Mother",
+    "Name of woman",
+    "Name of pregnant lady",
+    "Pregnant woman name",
+    "महिला का नाम",
+    "गर्भवती का नाम",
+    "मातेचे संपूर्ण नाव"
+   ],
+   "maternalOnly": false,
+   "multiline": false
+  },
+  {
+   "key": "father_name",
+   "label": "Father or partner name",
+   "group": "Identification",
+   "aliases": [
+    "Father or partner name",
+    "पिता या पति का नाम",
+    "वडील किंवा पतीचे नाव",
+    "husband name",
+    "husband's name",
+    "name of husband",
+    "father name",
+    "father's name",
+    "name of father",
+    "पति का नाम",
+    "पिता का नाम",
+    "पतीचे नाव",
+    "वडिलांचे नाव",
+    "Name of husband/father",
+    "Husband or father name",
+    "Name of the husband"
+   ],
+   "maternalOnly": false,
+   "multiline": false
+  },
+  {
+   "key": "phone",
+   "label": "Contact number",
+   "group": "Identification",
+   "aliases": [
+    "Contact number",
+    "संपर्क नंबर",
+    "संपर्क क्रमांक",
+    "mobile no",
+    "phone number",
+    "mobile number",
+    "phone",
+    "mobile",
+    "contact no",
+    "मोबाइल नंबर",
+    "मोबाईल क्रमांक"
+   ],
+   "maternalOnly": false,
+   "multiline": false
+  },
+  {
+   "key": "address",
+   "label": "Address",
+   "group": "Identification",
+   "aliases": [
+    "Address",
+    "पता",
+    "पत्ता",
+    "residential address",
+    "home address",
+    "स्थायी पता"
+   ],
+   "maternalOnly": false,
+   "multiline": true
+  },
+  {
+   "key": "village",
+   "label": "Village or ward",
+   "group": "Identification",
+   "aliases": [
+    "Village or ward",
+    "गाँव या वार्ड",
+    "गाव किंवा प्रभाग",
+    "village",
+    "ward",
+    "गाँव",
+    "गांव",
+    "गाव"
+   ],
+   "maternalOnly": false,
+   "multiline": false
+  },
+  {
+   "key": "district",
+   "label": "District",
+   "group": "Identification",
+   "aliases": [
+    "District",
+    "जिला",
+    "जिल्हा",
+    "district name",
+    "ज़िला"
+   ],
+   "maternalOnly": false,
+   "multiline": false
+  },
+  {
+   "key": "centre",
+   "label": "Anganwadi centre",
+   "group": "Centre and care team",
+   "aliases": [
+    "Anganwadi centre",
+    "आंगनवाड़ी केंद्र",
+    "अंगणवाडी केंद्र",
+    "AWC name",
+    "name of AWC",
+    "anganwadi center",
+    "AWC",
+    "आँगनवाड़ी केंद्र",
+    "अंगणवाडी"
+   ],
+   "maternalOnly": false,
+   "multiline": false
+  },
+  {
+   "key": "facility",
+   "label": "Health facility",
+   "group": "Centre and care team",
+   "aliases": [
+    "Health facility",
+    "स्वास्थ्य केंद्र",
+    "आरोग्य केंद्र",
+    "name of health facility",
+    "sub centre",
+    "PHC name",
+    "PHC",
+    "CHC",
+    "hospital name",
+    "उपकेंद्र"
+   ],
+   "maternalOnly": false,
+   "multiline": false
+  },
+  {
+   "key": "asha_name",
+   "label": "ASHA name",
+   "group": "Centre and care team",
+   "aliases": [
+    "ASHA name",
+    "आशा का नाम",
+    "आशाचे नाव",
+    "name of ASHA",
+    "ASHA worker",
+    "आशा कार्यकर्ता का नाम"
+   ],
+   "maternalOnly": false,
+   "multiline": false
+  },
+  {
+   "key": "anm_name",
+   "label": "ANM name",
+   "group": "Centre and care team",
+   "aliases": [
+    "ANM name",
+    "एएनएम का नाम",
+    "एएनएमचे नाव",
+    "name of ANM",
+    "ANM worker"
+   ],
+   "maternalOnly": false,
+   "multiline": false
+  },
+  {
+   "key": "mother_date_of_birth",
+   "label": "Mother date of birth",
+   "group": "Mother details",
+   "aliases": [
+    "Mother date of birth",
+    "माता की जन्म तिथि",
+    "आईची जन्मतारीख",
+    "mother dob",
+    "mother's dob",
+    "mother's date of birth",
+    "date of birth of mother",
+    "माता जन्म तिथि",
+    "माँ की जन्म तिथि",
+    "आईचा जन्म दिनांक"
+   ],
+   "maternalOnly": true,
+   "multiline": false
+  },
+  {
+   "key": "mother_age",
+   "label": "Mother age",
+   "group": "Mother details",
+   "aliases": [
+    "Mother age",
+    "माता की उम्र",
+    "आईचे वय",
+    "mother's age",
+    "age of mother",
+    "age of the mother",
+    "माता की आयु",
+    "माँ की उम्र",
+    "मातेचे वय",
+    "Age of pregnant woman",
+    "Age of woman",
+    "महिला की आयु",
+    "गर्भवतीचे वय"
+   ],
+   "maternalOnly": true,
+   "multiline": false
+  },
+  {
+   "key": "blood_group",
+   "label": "Blood group",
+   "group": "Mother details",
+   "aliases": [
+    "Blood group",
+    "रक्त समूह",
+    "रक्तगट",
+    "blood grp",
+    "mother blood group",
+    "mother's blood group",
+    "ब्लड ग्रुप",
+    "रक्त गट"
+   ],
+   "maternalOnly": true,
+   "multiline": false
+  },
+  {
+   "key": "gravida",
+   "label": "Gravida",
+   "group": "Pregnancy history",
+   "aliases": [
+    "Gravida",
+    "गर्भधारण की संख्या",
+    "गर्भधारणांची संख्या",
+    "gravidity",
+    "total pregnancies",
+    "number of pregnancies",
+    "गर्भावस्था की संख्या"
+   ],
+   "maternalOnly": true,
+   "multiline": false
+  },
+  {
+   "key": "para",
+   "label": "Para",
+   "group": "Pregnancy history",
+   "aliases": [
+    "Para",
+    "प्रसव की संख्या",
+    "प्रसूतींची संख्या",
+    "parity",
+    "number of deliveries"
+   ],
+   "maternalOnly": true,
+   "multiline": false
+  },
+  {
+   "key": "lmp",
+   "label": "Last menstrual period (LMP)",
+   "group": "Pregnancy history",
+   "aliases": [
+    "Last menstrual period (LMP)",
+    "अंतिम माहवारी की तारीख",
+    "शेवटच्या पाळीची तारीख",
+    "LMP",
+    "date of LMP",
+    "last menstrual period",
+    "last menstrual period date",
+    "अंतिम मासिक धर्म",
+    "अंतिम माहवारी",
+    "एलएमपी",
+    "शेवटची मासिक पाळी"
+   ],
+   "maternalOnly": true,
+   "multiline": false
+  },
+  {
+   "key": "edd",
+   "label": "Expected date of delivery (EDD)",
+   "group": "Pregnancy history",
+   "aliases": [
+    "Expected date of delivery (EDD)",
+    "प्रसव की संभावित तारीख",
+    "प्रसूतीची अपेक्षित तारीख",
+    "EDD",
+    "expected delivery date",
+    "estimated delivery date",
+    "expected date of delivery",
+    "expected delivery",
+    "due date",
+    "ईडीडी",
+    "प्रसव की अनुमानित तिथि",
+    "संभाव्य प्रसूती दिनांक"
+   ],
+   "maternalOnly": true,
+   "multiline": false
+  },
+  {
+   "key": "haemoglobin",
+   "label": "Haemoglobin (Hb)",
+   "group": "ANC observations",
+   "aliases": [
+    "Haemoglobin (Hb)",
+    "हीमोग्लोबिन",
+    "हिमोग्लोबिन",
+    "Hb",
+    "haemoglobin",
+    "hemoglobin",
+    "HB level",
+    "एचबी"
+   ],
+   "maternalOnly": true,
+   "multiline": false
+  },
+  {
+   "key": "blood_pressure",
+   "label": "Blood pressure",
+   "group": "ANC observations",
+   "aliases": [
+    "Blood pressure",
+    "रक्तचाप",
+    "रक्तदाब",
+    "BP",
+    "B/P",
+    "बीपी"
+   ],
+   "maternalOnly": true,
+   "multiline": false
+  },
+  {
+   "key": "mother_weight",
+   "label": "Mother weight",
+   "group": "ANC observations",
+   "aliases": [
+    "Mother weight",
+    "माता का वजन",
+    "आईचे वजन",
+    "mother's weight",
+    "maternal weight",
+    "weight of mother"
+   ],
+   "maternalOnly": true,
+   "multiline": false
+  },
+  {
+   "key": "mother_height",
+   "label": "Mother height",
+   "group": "ANC observations",
+   "aliases": [
+    "Mother height",
+    "माता की लंबाई",
+    "आईची उंची",
+    "mother's height",
+    "maternal height"
+   ],
+   "maternalOnly": true,
+   "multiline": false
+  },
+  {
+   "key": "anc_visit_history",
+   "label": "ANC visit history",
+   "group": "ANC observations",
+   "aliases": [
+    "ANC visit history",
+    "प्रसव पूर्व जाँच का इतिहास",
+    "प्रसूतीपूर्व भेटींची नोंद",
+    "ANC visits",
+    "ANC visit",
+    "antenatal visits",
+    "antenatal history",
+    "ANC history",
+    "प्रसव पूर्व जाँच",
+    "एएनसी भेट"
+   ],
+   "maternalOnly": true,
+   "multiline": true
+  },
+  {
+   "key": "tests",
+   "label": "Tests and results",
+   "group": "ANC observations",
+   "aliases": [
+    "Tests and results",
+    "जाँच और परिणाम",
+    "चाचण्या व निष्कर्ष",
+    "investigations",
+    "lab results",
+    "test results",
+    "जाँच रिपोर्ट",
+    "तपासणी अहवाल"
+   ],
+   "maternalOnly": true,
+   "multiline": true
+  },
+  {
+   "key": "supplements",
+   "label": "Supplements recorded",
+   "group": "ANC observations",
+   "aliases": [
+    "Supplements recorded",
+    "दर्ज पूरक आहार और दवाएँ",
+    "नोंदवलेली पूरक औषधे",
+    "IFA tablets",
+    "iron tablets",
+    "supplements",
+    "आयरन की गोलियाँ"
+   ],
+   "maternalOnly": true,
+   "multiline": true
+  },
+  {
+   "key": "child_name",
+   "label": "Child name",
+   "group": "Birth and child details",
+   "aliases": [
+    "Child name",
+    "बच्चे का नाम",
+    "बाळाचे नाव",
+    "child's name",
+    "name of child",
+    "name of the child",
+    "baby name",
+    "baby's name",
+    "बालक का नाम",
+    "शिशु का नाम",
+    "बालकाचे नाव",
+    "मुलाचे नाव",
+    "Name of the baby",
+    "Name of baby",
+    "Name of newborn",
+    "नवजात का नाम",
+    "बच्ची का नाम",
+    "बालिकेचे नाव"
+   ],
+   "maternalOnly": false,
+   "multiline": false
+  },
+  {
+   "key": "child_date_of_birth",
+   "label": "Child date of birth",
+   "group": "Birth and child details",
+   "aliases": [
+    "Child date of birth",
+    "शिशु की जन्म तिथि",
+    "बाळाची जन्मतारीख",
+    "child DOB",
+    "baby DOB",
+    "child's date of birth",
+    "date of birth of child",
+    "date of delivery",
+    "delivery date",
+    "बच्चे की जन्म तिथि",
+    "प्रसव की तारीख",
+    "बाळाचा जन्म दिनांक",
+    "Date of birth of the child",
+    "Baby date of birth",
+    "शिशु जन्म दिनांक"
+   ],
+   "maternalOnly": false,
+   "multiline": false
+  },
+  {
+   "key": "child_sex",
+   "label": "Child sex",
+   "group": "Birth and child details",
+   "aliases": [
+    "Child sex",
+    "बच्चे का लिंग",
+    "बालकाचे लिंग",
+    "sex of child",
+    "child gender",
+    "sex of baby",
+    "gender",
+    "sex",
+    "लिंग"
+   ],
+   "maternalOnly": false,
+   "multiline": false
+  },
+  {
+   "key": "birth_weight",
+   "label": "Birth weight",
+   "group": "Birth and child details",
+   "aliases": [
+    "Birth weight",
+    "जन्म के समय वजन",
+    "जन्माचे वजन",
+    "weight at birth",
+    "birth wt",
+    "baby birth weight",
+    "जन्म वजन",
+    "जन्म के समय वज़न",
+    "जन्मावेळचे वजन",
+    "Weight of baby at birth",
+    "Weight at the time of birth"
+   ],
+   "maternalOnly": false,
+   "multiline": false
+  },
+  {
+   "key": "birth_place",
+   "label": "Place of birth",
+   "group": "Birth and child details",
+   "aliases": [
+    "Place of birth",
+    "जन्म स्थान",
+    "जन्मस्थळ",
+    "place of delivery",
+    "birth place",
+    "delivery place",
+    "जन्म का स्थान",
+    "प्रसूतीचे ठिकाण"
+   ],
+   "maternalOnly": false,
+   "multiline": false
+  },
+  {
+   "key": "birth_details",
+   "label": "Birth details",
+   "group": "Birth and child details",
+   "aliases": [
+    "Birth details",
+    "जन्म विवरण",
+    "जन्म तपशील",
+    "delivery details",
+    "mode of delivery",
+    "type of delivery",
+    "delivery type",
+    "प्रसव का प्रकार",
+    "प्रसूतीचा प्रकार"
+   ],
+   "maternalOnly": false,
+   "multiline": true
+  },
+  {
+   "key": "breastfeeding_guidance",
+   "label": "Breastfeeding guidance",
+   "group": "Child services",
+   "aliases": [
+    "Breastfeeding guidance",
+    "स्तनपान परामर्श",
+    "स्तनपान मार्गदर्शन",
+    "breastfeeding",
+    "breast feeding",
+    "स्तनपान"
+   ],
+   "maternalOnly": false,
+   "multiline": true
+  },
+  {
+   "key": "immunisation_history",
+   "label": "Immunisation history",
+   "group": "Child services",
+   "aliases": [
+    "Immunisation history",
+    "टीकाकरण का विवरण",
+    "लसीकरणाची नोंद",
+    "immunization history",
+    "vaccines",
+    "vaccine",
+    "vaccination history",
+    "immunisation",
+    "immunization",
+    "vaccination",
+    "टीकाकरण",
+    "लसीकरण"
+   ],
+   "maternalOnly": false,
+   "multiline": true
+  },
+  {
+   "key": "nutrition_services",
+   "label": "Nutrition services",
+   "group": "Child services",
+   "aliases": [
+    "Nutrition services",
+    "पोषण सेवाएँ",
+    "पोषण सेवा",
+    "nutrition",
+    "nutrition service",
+    "पोषण"
+   ],
+   "maternalOnly": false,
+   "multiline": true
+  },
+  {
+   "key": "growth_history",
+   "label": "Growth measurements",
+   "group": "Child services",
+   "aliases": [
+    "Growth measurements",
+    "विकास के माप",
+    "वाढीची मोजमापे",
+    "growth monitoring",
+    "growth record",
+    "growth history",
+    "child weight",
+    "बालक का वजन",
+    "बालकाचे वजन"
+   ],
+   "maternalOnly": false,
+   "multiline": true
+  },
+  {
+   "key": "follow_up_records",
+   "label": "Follow-up records",
+   "group": "Follow-up",
+   "aliases": [
+    "Follow-up records",
+    "अनुवर्ती भेंटों का विवरण",
+    "पुढील भेटींची नोंद",
+    "follow up",
+    "follow up records",
+    "next visit",
+    "next visit date",
+    "follow-up",
+    "followup",
+    "अगली भेंट",
+    "पुढील भेट"
+   ],
+   "maternalOnly": false,
+   "multiline": true
+  },
+  {
+   "key": "referral",
+   "label": "Referral details",
+   "group": "Follow-up",
+   "aliases": [
+    "Referral details",
+    "रेफरल विवरण",
+    "संदर्भ तपशील",
+    "referral",
+    "referred to",
+    "रेफरल",
+    "संदर्भ"
+   ],
+   "maternalOnly": false,
+   "multiline": true
+  },
+  {
+   "key": "notes",
+   "label": "Additional details",
+   "group": "Follow-up",
+   "aliases": [
+    "Additional details",
+    "अन्य जानकारी",
+    "इतर माहिती",
+    "remarks",
+    "other details",
+    "notes",
+    "टिप्पणी",
+    "शेरा"
+   ],
+   "maternalOnly": false,
+   "multiline": true
+  }
+ ],
+ "languages": {
+  "auto": [
+   "eng",
+   "hin",
+   "mar"
+  ],
+  "eng": [
+   "eng"
+  ],
+  "hin": [
+   "hin"
+  ],
+  "ben": [
+   "ben"
+  ],
+  "guj": [
+   "guj"
+  ],
+  "kan": [
+   "kan"
+  ],
+  "mal": [
+   "mal"
+  ],
+  "mar": [
+   "mar"
+  ],
+  "ori": [
+   "ori"
+  ],
+  "pan": [
+   "pan"
+  ],
+  "tam": [
+   "tam"
+  ],
+  "tel": [
+   "tel"
+  ],
+  "asm": [
+   "asm"
+  ],
+  "urd": [
+   "urd"
+  ],
+  "nep": [
+   "nep"
+  ],
+  "san": [
+   "san"
+  ],
+  "kok": [
+   "hin",
+   "eng"
+  ],
+  "ks": [
+   "urd",
+   "hin"
+  ],
+  "sd": [
+   "urd",
+   "hin"
+  ],
+  "sat": [
+   "ben",
+   "ori"
+  ],
+  "mni": [
+   "ben",
+   "hin"
+  ],
+  "brx": [
+   "hin"
+  ],
+  "mai": [
+   "hin"
+  ],
+  "doi": [
+   "hin"
+  ]
+ }
+}
