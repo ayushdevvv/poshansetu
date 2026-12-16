@@ -891,8 +891,9 @@ button {
   min-width: 0;
 }
 .ps-screen .briefing {
-  background: #14364a;
-  color: white;
+  background: #fff;
+  color: #132b40;
+  border: 1px solid #dce6eb;
   border-radius: 16px;
   padding: 24px;
 }
@@ -900,12 +901,12 @@ button {
   font-size: 20px;
 }
 .ps-screen .briefing p {
-  color: #ddedf0;
+  color: #536c7a;
   margin-top: 4px;
 }
 .ps-screen .briefing .listen {
-  background: #b8f5e7;
-  border-color: transparent;
+  background: #e7f4f2;
+  border-color: #c5e6e0;
 }
 .ps-screen .work-row .work-copy {
   flex: 1;
@@ -1512,4 +1513,8 @@ button {
   .ps-frame .ps-screen .panel th{font-size:13px}
   .ps-frame .ps-screen .panel td{font-size:14px}
   .ps-frame .ps-screen .recharts-cartesian-axis-tick-value{font-size:12px!important}
+}
+
+.ps-side .ps-caption {
+  margin-top: 30px;
 }

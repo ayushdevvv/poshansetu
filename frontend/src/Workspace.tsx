@@ -46,7 +46,6 @@ import { useToast } from './components/Toast'
 import { PageLoading } from './components/Feedback'
 
 import {
-  Landmark,
   HandHeart,
   Network,
   ChartSpline,
@@ -91,9 +90,7 @@ export default function Workspace({
     [actions, setActions] = useState<Action[]>([]),
     [referrals, setReferrals] = useState<Referral[]>([])
   const { show } = useToast()
-  const [workerView, setWorkerView] = useState(false),
-    [centreChoice, setCentreChoice] = useState('')
-  const isWorker = special || user.role === 'worker' || workerView
+  const isWorker = special || user.role === 'worker'
   const workspaceRole = tr(roles[user.role])
   async function refresh() {
     if (isWorker) {
@@ -118,12 +115,12 @@ export default function Workspace({
     }
   }
   const centres = overview?.centres || []
-  const centre = centreChoice || String(user.centre_id || centres[0]?.id || '')
+  const centre = String(user.centre_id || centres[0]?.id || '')
   const admin = user.role === 'admin' && !guest
   const district: Group[] = [
     { label: 'Overview', icon: LayoutDashboard, panels: [['overview', 'Overview']] },
     {
-      label: 'What-if simulation',
+      label: user.role === 'supervisor' ? 'Resource Allocation' : 'District Intelligence Twin',
       icon: Workflow,
       panels: [
         ...(user.role === 'supervisor' ? [] : [['simulation', 'District Intelligence Twin']]),
@@ -185,10 +182,8 @@ export default function Workspace({
     const id = sessionStorage.getItem('ps-language-return')
     sessionStorage.removeItem('ps-language-return')
     if (id) {
-      const [account, mode, tab, c] = id.split('|')
+      const [account, , tab] = id.split('|')
       if (account === String(user.id)) {
-        setWorkerView(mode === 'worker' && admin)
-        setCentreChoice(c)
         setPage(tab)
       }
     }
@@ -197,11 +192,11 @@ export default function Workspace({
     const save = () =>
       sessionStorage.setItem(
         'ps-language-return',
-        [user.id, isWorker ? 'worker' : 'district', panel, centreChoice].join('|'),
+        [user.id, isWorker ? 'worker' : 'district', panel].join('|'),
       )
     window.addEventListener('before-language', save)
     return () => window.removeEventListener('before-language', save)
-  }, [panel, centreChoice, isWorker])
+  }, [panel, isWorker])
   useEffect(() => {
     let alive = true
     const update = () =>
@@ -222,12 +217,6 @@ export default function Workspace({
     setPage(id)
     setMenuOpen(false)
     window.scrollTo(0, 0)
-  }
-  function switchSection(field: boolean) {
-    go('')
-    if (field === isWorker) return
-    if (guest) onSwitch(field ? 'worker' : 'admin')
-    else if (admin) setWorkerView(field)
   }
   function voiceNav(raw: string) {
     if (/brief|summary|सारांश|जानकारी|आढावा|ब्रीफिंग/i.test(raw)) {
@@ -269,7 +258,6 @@ export default function Workspace({
       user={user}
       centres={centres}
       startCentre={centre}
-      fixedCentre={workerView}
       openChild={(id) => {
         if (isWorker) {
           sessionStorage.setItem('ps-report', String(id))
@@ -300,7 +288,6 @@ export default function Workspace({
         key={panel + centre}
         page={panel}
         readOnly={special}
-        centreId={workerView ? centre : undefined}
         openCare={() => go('care')}
         go={go}
       />
@@ -373,20 +360,6 @@ export default function Workspace({
             <X />
           </button>
         </div>
-        {guest || admin ? (
-          <div className="ps-sections">
-            <button aria-pressed={!isWorker} onClick={() => switchSection(false)}>
-              <Landmark />
-              {tr('District Authority')}
-            </button>
-            <button aria-pressed={isWorker} onClick={() => switchSection(true)}>
-              <HandHeart />
-              {tr('Worker')}
-            </button>
-          </div>
-        ) : (
-          <strong className="ps-assigned">{tr(isWorker ? 'Worker' : 'District Authority')}</strong>
-        )}
         <small className="ps-caption">{tr(isWorker ? 'Field team' : 'District workspace')}</small>
         <nav className="ps-nav side-nav">
           {groups.map((g) => (
@@ -478,18 +451,6 @@ export default function Workspace({
               </select>
             </div>
           )}
-          {workerView && (
-            <label className="ps-role">
-              {tr('Assigned centre')}
-              <select value={centre} onChange={(e) => setCentreChoice(e.target.value)}>
-                {centres.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {tr(c.name)}
-                  </option>
-                ))}
-              </select>
-            </label>
-          )}
           {group.panels.length > 1 && (
             <div className="ps-tabs">
               {group.panels.map(([id, title]) => (
@@ -513,7 +474,7 @@ export default function Workspace({
             </div>
           )}
           <div key={panel} className={'ps-screen view-' + panel}>
-            {workerView && !centre ? tr('No centres yet') : content}
+            {content}
           </div>
           <footer>{tr('PoshanSetu · Decision support, not clinical diagnosis')}</footer>
         </main>

@@ -13,3 +13,89 @@
 .public-home h3 {
   font-family: LandingManrope, Manrope, sans-serif;
 }
+
+/* Fixed navbar with section links */
+.public-home .public-nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  background: #fff;
+}
+.public-home .public-main {
+  margin-top: 78px;
+}
+.public-home .public-links {
+  display: flex;
+  gap: 8px;
+}
+.public-home .public-links button {
+  border: 0;
+  background: none;
+  padding: 10px 14px;
+  font: 600 15px 'DM Sans Variable', 'DM Sans', sans-serif;
+  color: #3d566a;
+  cursor: pointer;
+}
+.public-home .public-links button:hover {
+  color: #0c8e83;
+}
+.public-home .public-hero .button-row {
+  justify-content: flex-start;
+}
+.public-home section[id] {
+  scroll-margin-top: 78px;
+}
+.public-home .public-features {
+  width: min(1184px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 56px 0 72px;
+}
+.public-features h2 {
+  font-family: LandingManrope, Manrope, sans-serif;
+  font-size: 34px;
+  margin: 0 0 24px;
+}
+.public-features > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 16px;
+}
+.public-features article {
+  border: 1px solid #e3e8ed;
+  border-radius: 16px;
+  padding: 22px;
+}
+.public-features h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+.public-features p {
+  margin: 0;
+  color: #566579;
+}
+@media (max-width: 520px) {
+  .public-home .public-nav {
+    padding-inline: 12px;
+  }
+  .public-home .public-nav .brand > :not(.brand-mark) {
+    display: none;
+  }
+  .public-home .public-nav .brand {
+    font-size: 0;
+  }
+  .public-home .public-links button {
+    padding: 10px 6px;
+  }
+}
+
+.public-home .public-features {
+  width: auto;
+  max-width: 1184px;
+  margin: 0 auto;
+  padding-inline: 0;
+}
+@media (max-width: 1240px) {
+  .public-home .public-features {
+    margin-inline: 20px;
+  }
+}
