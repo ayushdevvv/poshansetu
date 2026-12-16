@@ -29,7 +29,7 @@ The first screen offers **District** and **Worker**. Guest work uses generated r
 | Sidebar page | What you can do |
 | --- | --- |
 | Overview | Switch between 6 and 12 months, change the trend metric, compare blocks, and review referral stages and quality flags. |
-| What if simulation | Open the Nandurbar study or compare eight scenarios under three demand levels. Choose Resource Allocation for the event-driven worker animation. |
+| District intelligence twin | Open the Nandurbar study or compare eight scenarios under three demand levels. Choose Resource Allocation for the event-driven worker animation. |
 | Child health predictor | Search by reference or centre. Select Growth estimate for a weight history and a 30-day estimate when eligible. Open the early warning list, linked timeline or model details in the same page. |
 | Data Trust Lab | Open the Data Trust Lab and Data Quality Checker as separate pages, review district data, and access data imports when permitted. |
 | Digital MCP Card | Review centre MCP cards and print worker-verified maternal and child records. District accounts have read/print access. |

@@ -4,6 +4,7 @@ import type { GuestRole } from './lib/guest'
 import { Sync } from './components/Sync'
 import { Dictate, silence } from './components/Voice'
 import { DistrictLab } from './pages/DistrictLab'
+import DistrictIntelligenceTwin from './pages/DistrictIntelligenceTwin'
 import { tr, LanguageTools, SpeechLanguageTools } from './lib/language'
 import { useEffect, useMemo, useState } from 'react'
 import {
@@ -38,7 +39,6 @@ import {
   DistrictData,
   ImportData,
   ModelReadiness,
-  SimulationPage,
   TwinPage,
   UserAccess,
 } from './pages/AdminTools'
@@ -122,10 +122,10 @@ export default function Workspace({
   const district: Group[] = [
     { label: 'Overview', icon: LayoutDashboard, panels: [['overview', 'Overview']] },
     {
-      label: 'What if simulation',
+      label: 'District intelligence twin',
       icon: Workflow,
       panels: [
-        ...(user.role === 'supervisor' ? [] : [['simulation', 'Scenario comparison']]),
+        ...(user.role === 'supervisor' ? [] : [['simulation', 'District Intelligence Twin']]),
         ['resources', 'Resource Allocation'],
       ],
     },
@@ -320,7 +320,7 @@ export default function Workspace({
   ) : panel === 'twin' ? (
     <TwinPage centres={centres} />
   ) : panel === 'simulation' ? (
-    <SimulationPage />
+    <DistrictIntelligenceTwin />
   ) : panel === 'resources' ? (
     <FieldScene />
   ) : panel === 'import' ? (

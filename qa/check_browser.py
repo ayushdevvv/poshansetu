@@ -206,7 +206,7 @@ def check_guest(browser):
     nav = page.locator("nav.side-nav button")
     assert nav.all_text_contents() == [
         "Overview",
-        "What if simulation",
+        "District intelligence twin",
         "Child health predictor",
         "About data",
         "Care & referrals",
