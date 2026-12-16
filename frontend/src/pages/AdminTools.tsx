@@ -33,6 +33,7 @@ import { Button, Spinner } from '../components/Feedback'
 import { useToast } from '../components/Toast'
 import Empty from '../components/Empty'
 import DistrictTwin from '../components/DistrictTwin'
+import ActionsPremium from './ActionsPremium'
 import type { Action, Centre, Child, Referral } from '../lib/types'
 
 const pctLabel = (value: number) => {
@@ -298,18 +299,45 @@ export function ChildDirectory({ children, onReload }: { children: Child[]; onRe
             )}
           </p>
         </div>
-        <div className="search-box">
-          <Search size={16} />
-          <input
-            placeholder={tr('Search child or centre')}
-            value={query}
-            onChange={(e) => {
-              setQuery(e.target.value)
-              setPage(0)
-            }}
-          />
-        </div>
       </div>
+      <form
+        className="panel predict-hero"
+        onSubmit={(e) => {
+          e.preventDefault()
+          const id = query.trim().toLowerCase()
+          const hit = children.find((c) => c.pseudonymous_id.toLowerCase() === id) || (filtered.length === 1 ? filtered[0] : undefined)
+          if (hit) void getForecast(hit)
+          else show('Child not found', 'Check the child ID and try again.', 'info')
+        }}
+      >
+        <div>
+          <h3>{tr('Predict growth by child ID')}</h3>
+          <p className="muted">{tr('Type a child ID to predict the 30-day weight. The full list is below.')}</p>
+        </div>
+        <div className="predict-row">
+          <div className="search-box">
+            <Search size={16} />
+            <input
+              list="child-ids"
+              aria-label={tr('Child ID')}
+              placeholder={tr('Enter child ID, e.g.') + ' ' + (children[0]?.pseudonymous_id || 'CH-1001')}
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value)
+                setPage(0)
+              }}
+            />
+            <datalist id="child-ids">
+              {children.slice(0, 200).map((c) => (
+                <option key={c.id} value={c.pseudonymous_id} />
+              ))}
+            </datalist>
+          </div>
+          <Button type="submit" loading={forecastLoading}>
+            <HeartPulse size={15} /> {tr('Predict')}
+          </Button>
+        </div>
+      </form>
       {selected && (
         <section className="panel detail-panel">
           <div className="panel-head">
@@ -682,6 +710,8 @@ export function ActionCentre({
       setBusy(null)
     }
   }
+  if ((view as string) === 'actions')
+    return <ActionsPremium actions={actions} busy={busy} onComplete={(id) => changeAction(id, 'completed')} />
   return (
     <div className="page-stack">
       <div className="welcome-row">

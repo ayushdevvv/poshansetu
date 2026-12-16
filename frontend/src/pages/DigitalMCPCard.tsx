@@ -25,6 +25,7 @@ import { tr } from '../lib/language'
 import { useToast } from '../components/Toast'
 import { Spinner } from '../components/Feedback'
 import './mcp-card.css'
+import './mcp-theme.css'
 
 type RecordType = 'maternal' | 'child'
 const GUEST_CARDS_KEY = 'ps-guest-mcp-previews'
@@ -160,6 +161,8 @@ export default function DigitalMCPCard({
   const [ocrText, setOcrText] = useState('')
   const [ocrLanguage, setOcrLanguage] = useState<string>('auto')
   const [pregnancies, setPregnancies] = useState<PregnancyOption[]>([])
+  const [typeFilter, setTypeFilter] = useState<'all' | RecordType>('all')
+  const [search, setSearch] = useState('')
   const cameraRef = useRef<HTMLInputElement>(null)
   const uploadRef = useRef<HTMLInputElement>(null)
 
@@ -401,11 +404,13 @@ export default function DigitalMCPCard({
   }
 
   function cancelDraft() {
+    if (draft && populated.length && !window.confirm(tr('Discard this card? Unsaved details will be lost.'))) return
     setDraft(null)
     setWorkerConfirmed(false)
     resetPhoto()
   }
 
+  const visibleCards = cards.filter((card) => (typeFilter === 'all' || card.record_type === typeFilter) && (!search.trim() || ((card.data.mother_name || '') + ' ' + (card.data.child_name || '') + ' ' + (card.card_number || '')).toLowerCase().includes(search.trim().toLowerCase())))
   const maternalCount = cards.filter((card) => card.record_type === 'maternal').length
   const childCount = cards.filter((card) => card.record_type === 'child').length
   const fieldLabels = (record: MCPRecord) => fieldSets[record.record_type]
@@ -414,42 +419,23 @@ export default function DigitalMCPCard({
 
   return (
     <div className="mcp-page">
-      <section className="mcp-hero">
-        <div className="mcp-hero-copy">
-          <span className="mcp-kicker"><ShieldCheck size={14} /> {tr('MOTHER & CHILD PROTECTION')}</span>
+      <header className="mcp-top">
+        <div className="mcp-top-copy">
+          <small>{tr(guest ? 'Guest preview' : readOnly && !canEdit ? 'District workspace' : 'Field team')}</small>
           <h1>{tr('Digital MCP Card')}</h1>
           <p>{tr('Bring maternal and child health history into one verified digital record.')}</p>
-          <div className="mcp-hero-meta">
-            {guest ? <><span><Camera size={14} /> {tr('Guest OCR enabled')}</span><span><Printer size={14} /> {tr('Session preview and print')}</span></> : <><span><LockKeyhole size={14} /> {tr('Centre-scoped records')}</span><span><BadgeCheck size={14} /> {tr('Worker-confirmed before saving')}</span></>}
-          </div>
         </div>
-        <div className="mcp-hero-art" aria-hidden="true">
-          <div className="mcp-art-orbit orbit-one" />
-          <div className="mcp-art-orbit orbit-two" />
-          <div className="mcp-art-card"><HeartPulse size={34} /><span>mcp</span><i /><i /><i /></div>
-          <div className="mcp-art-baby"><Baby size={38} /></div>
-          <div className="mcp-art-plus">+</div>
-        </div>
-        <div className="mcp-hero-actions">
+        <div className="mcp-top-actions">
           {canEdit ? (
             <>
-              <span>{tr('Start a new digital card')}</span>
-              <button className="mcp-hero-action maternal" onClick={() => newCard('maternal')}><HeartPulse size={18} /> {tr('Create maternal card')} <ChevronRight size={16} /></button>
-              <button className="mcp-hero-action child" onClick={() => newCard('child')}><Baby size={18} /> {tr('Create child card')} <ChevronRight size={16} /></button>
+              <button className="mcp-primary-btn" onClick={() => newCard('maternal')}><HeartPulse size={17} /> {tr('Create maternal card')}</button>
+              <button className="mcp-secondary-btn" onClick={() => newCard('child')}><Baby size={17} /> {tr('Create child card')}</button>
             </>
           ) : (
-            <>
-              <span>{tr('Card entry and verification are completed by a field worker.')}</span>
-              <button className="mcp-hero-action child" onClick={onFieldWorkerAccess}><UserRound size={18} /> {tr('Sign in as field worker')} <ChevronRight size={16} /></button>
-            </>
+            <button className="mcp-primary-btn" onClick={onFieldWorkerAccess}><UserRound size={17} /> {tr('Sign in as field worker')}</button>
           )}
         </div>
-      </section>
-
-      <section className="mcp-workflow-hint">
-        <div><strong>{tr('Where to upload a physical MCP card')}</strong><p>{guest ? tr('Guest mode can capture, extract, edit and print a session-only preview without signing in. Official centre records still require a field worker to verify and save.') : canEdit ? tr('Choose Maternal or Child above. In the next screen, use Take photo or Upload image in the Source Document panel.') : tr('Open a field-worker account to capture a card, review extracted details and submit the worker verification.')}</p></div>
-        <div className="mcp-workflow-steps"><span><Camera size={16} /> {tr('Capture')}</span><ChevronRight size={15}/><span><ScanLine size={16} /> {tr('Review')}</span><ChevronRight size={15}/><span><ShieldCheck size={16} /> {tr('Verify')}</span></div>
-      </section>
+      </header>
 
       <section className="mcp-stat-grid">
         <article className="mcp-stat mcp-stat-primary"><span className="mcp-stat-icon"><ClipboardList /></span><small>{tr('Digital records')}</small><strong>{cards.length}</strong><span>{tr('Available in this workspace')}</span></article>
@@ -463,11 +449,18 @@ export default function DigitalMCPCard({
           <section className="mcp-record-panel">
             <div className="mcp-section-heading">
               <div><span className="mcp-overline">{tr('RECORD LIBRARY')}</span><h2>{tr('Maternal and child cards')}</h2></div>
-              <span className="mcp-record-count">{cards.length} {tr('records')}</span>
+              <span className="mcp-record-count">{visibleCards.length} {tr('records')}</span>
             </div>
+            {cards.length > 0 && (
+              <div className="mcp-filter-row">
+                <input type="search" aria-label={tr('Search')} placeholder={tr('Search name or card number')} value={search} onChange={(event) => setSearch(event.target.value)} />
+                <div className="mcp-tabs">{(['all', 'maternal', 'child'] as const).map((k) => <button key={k} className={typeFilter === k ? 'on' : ''} onClick={() => setTypeFilter(k)}>{tr(k === 'all' ? 'All records' : k === 'maternal' ? 'Maternal' : 'Child')}</button>)}</div>
+              </div>
+            )}
             {cards.length ? (
               <div className="mcp-record-list">
-                {cards.map((record) => (
+                {!visibleCards.length && <p className="mcp-no-match">{tr('No matching records')}</p>}
+                {visibleCards.map((record) => (
                   <button key={record.id} className={'mcp-record-row ' + (selectedId === record.id ? 'active' : '')} onClick={() => setSelectedId(record.id)}>
                     <span className={'mcp-record-avatar ' + record.record_type}>{record.record_type === 'maternal' ? <HeartPulse /> : <Baby />}</span>
                     <span className="mcp-record-copy"><strong>{record.data.mother_name || record.data.child_name || tr(record.record_type === 'maternal' ? 'Maternal record' : 'Child record')}</strong><small>{record.card_number || record.data.child_name || record.data.mother_name || tr('Card number not entered')}</small><small>{record.centre_name || tr('Assigned centre')} · {dateLabel(record.updated_at)}</small></span>
@@ -537,17 +530,17 @@ export default function DigitalMCPCard({
               )}
               <input ref={cameraRef} className="mcp-hidden-file" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" onChange={(event) => selectPhoto(event.target.files?.[0])} />
               <input ref={uploadRef} className="mcp-hidden-file" type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => selectPhoto(event.target.files?.[0])} />
-              <label className="mcp-ocr-language"><span>{tr('Card language')}</span><select value={ocrLanguage} onChange={(event) => setOcrLanguage(event.target.value)}>{OCR_LANGUAGE_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.value === 'auto' ? tr(option.label) : option.label}</option>)}</select></label>
-              <small className="mcp-language-help">{tr('Dedicated OCR packs are used where available. Script-based options need closer manual checking, and the worker must confirm every populated field.')}</small>
+              <label className="mcp-ocr-language"><span>{tr('Card language')}</span><select value={ocrLanguage} onChange={(event) => setOcrLanguage(event.target.value)}>{OCR_LANGUAGE_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.value === 'auto' ? tr(option.label) : option.label.replace(' · script fallback', '')}</option>)}</select></label>
+              {OCR_LANGUAGE_OPTIONS.find((option) => option.value === ocrLanguage)?.label.includes('script fallback') && <small className="mcp-language-help">{tr('Check every character against the physical card for this language.')}</small>}
               <button className="mcp-extract-btn" disabled={!photo || extracting || readOnly || (!guest && !centreId)} onClick={() => void runExtraction()}>{extracting ? <><Spinner /> {tr('Reading card image')}</> : <><ScanLine size={17} /> {tr('Extract text for review')}</>}</button>
-              <div className="mcp-privacy-note"><LockKeyhole size={15} /><span>{tr('The uploaded image is processed in memory for OCR and is not retained. Extracted fields are suggestions and must be reviewed.')}</span></div>
+              <div className="mcp-privacy-note"><LockKeyhole size={15} /><span>{tr('Card images are not stored. Extracted fields are suggestions and must be reviewed.')}</span></div>
               {!centreId && !guest && <p className="mcp-setup-warning">{tr('This field-worker account has no centre assigned. Ask the district administrator to assign a centre before saving an official record. Guest and image preview remain available.')}</p>}
               {guest && <p className="mcp-guest-note">{tr('No login is needed for camera capture, image upload, OCR extraction, editing or printing. Guest cards stay in this browser session. Official centre records require authenticated field-worker verification.')}</p>}
               {ocrText && <details className="mcp-ocr-text"><summary>{tr('View captured text')}</summary><pre>{ocrText}</pre></details>}
             </section>
 
             <section className="mcp-fields-card">
-              <div className="mcp-card-heading"><div><span className="mcp-overline">{tr('REVIEW AND CORRECT')}</span><h3>{tr('Digital record details')}</h3><p>{tr('Every populated field must be checked against the physical card.')}</p></div><span className="mcp-field-count">{draft.verified_fields.length}/{populated.length} {tr('confirmed')}</span></div>
+              <div className="mcp-card-heading"><div><span className="mcp-overline">{tr('REVIEW AND CORRECT')}</span><h3>{tr('Digital record details')}</h3><p>{tr('Every populated field must be checked against the physical card.')}</p></div><div className="mcp-count-box"><span className="mcp-field-count">{draft.verified_fields.length}/{populated.length} {tr('confirmed')}</span>{unverified.length > 0 && <button className="mcp-link-btn" onClick={() => setDraft((current) => current ? { ...current, verified_fields: [...new Set([...current.verified_fields, ...populated.map((field) => field.key)])] } : current)}><CheckCircle2 size={14} /> {tr('Mark all as checked')}</button>}</div></div>
               {draft.record_type === 'maternal' && pregnancies.length > 0 && <label className="mcp-link-select"><span><Link2 size={15} /> {tr('Link to pregnancy record')}</span><select value={draft.linked_pregnancy_id} onChange={(event) => setDraft((current) => current ? { ...current, linked_pregnancy_id: event.target.value } : current)}><option value="">{tr('No linked pregnancy')}</option>{pregnancies.map((item) => <option key={item.id} value={item.id}>{item.code} · {tr('EDD')} {item.expected_on || '—'}</option>)}</select></label>}
               <div className="mcp-field-groups">
                 {Object.entries(groups).map(([group, groupFields]) => <section className="mcp-field-group" key={group}><h4>{tr(group)}</h4><div className="mcp-input-grid">{groupFields.map((field) => {
@@ -563,7 +556,7 @@ export default function DigitalMCPCard({
         </section>
       )}
 
-      <div className="mcp-footer-note"><ShieldCheck size={15} /> {tr(guest ? 'Guest scans and previews are temporary. PoshanSetu stores official centre records only after authenticated field-worker verification. The original physical card remains the source document.' : 'PoshanSetu stores only worker-confirmed details. The original physical card remains the source document.')}</div>
+      <footer className="mcp-foot"><span>PoshanSetu · Team NAVKALP · India @71/100 Challenge</span><span>{tr(guest ? 'Guest previews are temporary and are not official records.' : 'Prototype · No live clinical or government data')}</span></footer>
     </div>
   )
 }

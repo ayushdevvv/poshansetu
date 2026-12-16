@@ -1,0 +1,24 @@
+.dit.ap{min-height:100%}
+.dit .ap-hero{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:stretch}
+.dit .ap-ring{--p:0%;border-radius:12px;background:linear-gradient(135deg,#0b5f49,#08775a);display:grid;place-items:center;padding:12px}
+.dit .ap-ring>div{width:104px;height:104px;border-radius:50%;display:grid;place-content:center;text-align:center;color:#fff;background:conic-gradient(#fff var(--p),rgba(255,255,255,.22) 0);position:relative}
+.dit .ap-ring>div::before{content:"";position:absolute;inset:9px;border-radius:50%;background:#0a6a52}
+.dit .ap-ring b,.dit .ap-ring span{position:relative}.dit .ap-ring b{font-size:22px}.dit .ap-ring span{font-size:11px;opacity:.85}
+.dit .ap-kpis .card{gap:4px;position:relative;overflow:hidden}.dit .ap-kpis span{color:#5f7184}.dit .ap-kpis h2{font-size:26px}
+.dit .ap-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:#08775a}
+.dit .ap-bar.r{background:#c0392b}.dit .ap-bar.y{background:#d08a1e}.dit .ap-bar.n{background:#b7c2c9}
+.dit .ap-focus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
+.dit .ap-card{background:#fff;border:1px solid #e3e9ea;border-left:4px solid #08775a;border-radius:10px;padding:11px;display:grid;gap:6px;box-shadow:0 1px 2px rgba(20,38,58,.04);transition:transform .15s,box-shadow .15s}
+.dit .ap-card:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(20,38,58,.09)}
+.dit .ap-card.sev-r{border-left-color:#c0392b}.dit .ap-card.sev-y{border-left-color:#d08a1e}
+.dit .ap-card strong{font-size:13px}.dit .ap-card small{color:#5f7184}
+.dit .ap-row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.dit .ap-code{color:#08775a}.dit .ap-meta{color:#5f7184}.dit .ap-late{color:#a32b2b;font-weight:700}
+.dit .ap-do{justify-content:flex-end}
+.dit .ap-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dit .ap-col{background:#f5f7f8;border-radius:10px;padding:9px;display:grid;gap:8px;align-content:start}
+.dit .ap-col-head{display:flex;justify-content:space-between;align-items:center}
+.dit .ap-empty{color:#738494;text-align:center;padding:10px}
+.dit .chip.r{background:#fbe6e6;color:#a32b2b}
+.dit .ap-sev{margin-right:auto}
+@media(max-width:1000px){.dit .ap-hero,.dit .ap-focus,.dit .ap-board{grid-template-columns:1fr}.dit .ap-ring{justify-self:start}}

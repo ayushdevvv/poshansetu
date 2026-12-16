@@ -5403,5 +5403,235 @@
     "Dedicated OCR packs are used where available. Script-based options need closer manual checking, and the worker must confirm every populated field.",
     "जहाँ उपलब्ध हों वहाँ समर्पित OCR भाषा मॉडल उपयोग किए जाते हैं। लिपि-आधारित विकल्पों की अधिक सावधानी से जाँच करें और हर भरे हुए फ़ील्ड की पुष्टि फील्ड वर्कर द्वारा की जानी चाहिए।",
     "जिथे उपलब्ध आहेत तिथे स्वतंत्र OCR भाषा मॉडेल वापरले जातात. लिपी-आधारित पर्याय अधिक काळजीपूर्वक तपासा आणि प्रत्येक भरलेल्या फील्डची पुष्टी क्षेत्रीय कर्मचाऱ्याने करणे आवश्यक आहे."
+  ],
+  "Overdue": [
+    "Overdue",
+    "विलंबित",
+    "विलंबित"
+  ],
+  "Actions & Tasks": [
+    "Actions & Tasks",
+    "कार्रवाई और कार्य",
+    "कृती आणि कामे"
+  ],
+  "Triage priority actions and coordinate the district’s open work.": [
+    "Triage priority actions and coordinate the district’s open work.",
+    "प्राथमिकता वाली कार्रवाइयों को छाँटें और जिले के खुले कार्यों का समन्वय करें।",
+    "प्राधान्याच्या कृती निवडा आणि जिल्ह्याच्या खुल्या कामांचे समन्वय करा."
+  ],
+  "Focus queue": [
+    "Focus queue",
+    "प्राथमिकता कतार",
+    "प्राधान्य रांग"
+  ],
+  "Highest priority and earliest due first": [
+    "Highest priority and earliest due first",
+    "सबसे ऊँची प्राथमिकता और सबसे पहले देय पहले",
+    "सर्वोच्च प्राधान्य आणि सर्वात लवकर देय आधी"
+  ],
+  "Board": [
+    "Board",
+    "बोर्ड",
+    "बोर्ड"
+  ],
+  "List": [
+    "List",
+    "सूची",
+    "यादी"
+  ],
+  "Filter records...": [
+    "Filter records...",
+    "रिकॉर्ड फ़िल्टर करें...",
+    "नोंदी फिल्टर करा..."
+  ],
+  "Switch to list view": [
+    "Switch to list view",
+    "सूची दृश्य पर जाएँ",
+    "यादी दृश्यावर जा"
+  ],
+  "Concern": [
+    "Concern",
+    "चिंता",
+    "चिंता"
+  ],
+  "Assigned role": [
+    "Assigned role",
+    "सौंपी गई भूमिका",
+    "नेमलेली भूमिका"
+  ],
+  "Priority": [
+    "Priority",
+    "प्राथमिकता",
+    "प्राधान्य"
+  ],
+  "Current status": [
+    "Current status",
+    "वर्तमान स्थिति",
+    "सध्याची स्थिती"
+  ],
+  "Prototype · No live clinical or government data": [
+    "Prototype · No live clinical or government data",
+    "प्रोटोटाइप · कोई लाइव क्लिनिकल या सरकारी डेटा नहीं",
+    "प्रोटोटाइप · प्रत्यक्ष वैद्यकीय किंवा सरकारी डेटा नाही"
+  ],
+  "Predict growth by child ID": [
+    "Predict growth by child ID",
+    "बच्चे की आईडी से वृद्धि का अनुमान लगाएँ",
+    "मुलाच्या आयडीवरून वाढीचा अंदाज लावा"
+  ],
+  "Type a child ID to predict the 30-day weight. The full list is below.": [
+    "Type a child ID to predict the 30-day weight. The full list is below.",
+    "30 दिन के वज़न का अनुमान लगाने के लिए बच्चे की आईडी लिखें। पूरी सूची नीचे है।",
+    "30 दिवसांच्या वजनाचा अंदाज लावण्यासाठी मुलाचा आयडी टाका. संपूर्ण यादी खाली आहे."
+  ],
+  "Child ID": [
+    "Child ID",
+    "बच्चे की आईडी",
+    "मुलाचा आयडी"
+  ],
+  "Enter child ID, e.g.": [
+    "Enter child ID, e.g.",
+    "बच्चे की आईडी दर्ज करें, जैसे",
+    "मुलाचा आयडी टाका, उदा."
+  ],
+  "Predict": [
+    "Predict",
+    "अनुमान लगाएँ",
+    "अंदाज लावा"
+  ],
+  "Centre Performance": [
+    "Centre Performance",
+    "केंद्र प्रदर्शन",
+    "केंद्र कामगिरी"
+  ],
+  "Compare centre coverage, data quality and the field workforce in one view.": [
+    "Compare centre coverage, data quality and the field workforce in one view.",
+    "केंद्र कवरेज, डेटा गुणवत्ता और फ़ील्ड कार्यबल की एक ही दृश्य में तुलना करें।",
+    "केंद्र व्याप्ती, डेटा गुणवत्ता आणि क्षेत्रीय मनुष्यबळ यांची एकाच दृश्यात तुलना करा."
+  ],
+  "All blocks": [
+    "All blocks",
+    "सभी ब्लॉक",
+    "सर्व ब्लॉक"
+  ],
+  "field workers": [
+    "field workers",
+    "फ़ील्ड कर्मी",
+    "क्षेत्रीय कर्मचारी"
+  ],
+  "Village operations map": [
+    "Village operations map",
+    "गाँव संचालन मानचित्र",
+    "गाव कामकाज नकाशा"
+  ],
+  "Heatmap": [
+    "Heatmap",
+    "हीटमैप",
+    "हीटमॅप"
+  ],
+  "Routes": [
+    "Routes",
+    "मार्ग",
+    "मार्ग"
+  ],
+  "Zoom in": [
+    "Zoom in",
+    "ज़ूम इन",
+    "झूम इन"
+  ],
+  "Zoom out": [
+    "Zoom out",
+    "ज़ूम आउट",
+    "झूम आउट"
+  ],
+  "Reset view": [
+    "Reset view",
+    "दृश्य रीसेट करें",
+    "दृश्य रीसेट करा"
+  ],
+  "Schematic positions. Individual child records are never plotted.": [
+    "Schematic positions. Individual child records are never plotted.",
+    "स्थान योजनाबद्ध हैं। व्यक्तिगत बच्चों के रिकॉर्ड कभी नहीं दिखाए जाते।",
+    "स्थाने आकृतीबद्ध आहेत. वैयक्तिक मुलांच्या नोंदी कधीही दर्शविल्या जात नाहीत."
+  ],
+  "Workers overview": [
+    "Workers overview",
+    "कर्मी अवलोकन",
+    "कर्मचारी आढावा"
+  ],
+  "Pending assignments": [
+    "Pending assignments",
+    "लंबित कार्य",
+    "प्रलंबित नेमणुका"
+  ],
+  "Selected centre": [
+    "Selected centre",
+    "चयनित केंद्र",
+    "निवडलेले केंद्र"
+  ],
+  "Centre Directory": [
+    "Centre Directory",
+    "केंद्र निर्देशिका",
+    "केंद्र निर्देशिका"
+  ],
+  "Search centre or block...": [
+    "Search centre or block...",
+    "केंद्र या ब्लॉक खोजें...",
+    "केंद्र किंवा ब्लॉक शोधा..."
+  ],
+  "Classification": [
+    "Classification",
+    "वर्गीकरण",
+    "वर्गीकरण"
+  ],
+  "All classifications": [
+    "All classifications",
+    "सभी वर्गीकरण",
+    "सर्व वर्गीकरणे"
+  ],
+  "Registered children": [
+    "Registered children",
+    "पंजीकृत बच्चे",
+    "नोंदणीकृत मुले"
+  ],
+  "Workers": [
+    "Workers",
+    "कर्मी",
+    "कर्मचारी"
+  ],
+  "No matching centres": [
+    "No matching centres",
+    "कोई मेल खाता केंद्र नहीं",
+    "जुळणारी केंद्रे नाहीत"
+  ],
+  "Discard this card? Unsaved details will be lost.": [
+    "Discard this card? Unsaved details will be lost.",
+    "इस कार्ड को हटाएँ? सहेजे नहीं गए विवरण खो जाएँगे।",
+    "हे कार्ड रद्द करायचे? जतन न केलेले तपशील गमावले जातील."
+  ],
+  "Search name or card number": [
+    "Search name or card number",
+    "नाम या कार्ड नंबर खोजें",
+    "नाव किंवा कार्ड क्रमांक शोधा"
+  ],
+  "Check every character against the physical card for this language.": [
+    "Check every character against the physical card for this language.",
+    "इस भाषा के लिए हर अक्षर को भौतिक कार्ड से मिलाएँ।",
+    "या भाषेसाठी प्रत्येक अक्षर प्रत्यक्ष कार्डशी पडताळून पाहा."
+  ],
+  "Card images are not stored. Extracted fields are suggestions and must be reviewed.": [
+    "Card images are not stored. Extracted fields are suggestions and must be reviewed.",
+    "कार्ड की छवियाँ सहेजी नहीं जातीं। निकाले गए फ़ील्ड सुझाव हैं और उनकी समीक्षा आवश्यक है।",
+    "कार्डच्या प्रतिमा साठवल्या जात नाहीत. काढलेली फील्ड सूचना आहेत आणि त्यांचा आढावा घेणे आवश्यक आहे."
+  ],
+  "Mark all as checked": [
+    "Mark all as checked",
+    "सभी को जाँचा हुआ चिह्नित करें",
+    "सर्व तपासलेले म्हणून चिन्हांकित करा"
+  ],
+  "Guest previews are temporary and are not official records.": [
+    "Guest previews are temporary and are not official records.",
+    "अतिथि पूर्वावलोकन अस्थायी हैं और आधिकारिक रिकॉर्ड नहीं हैं।",
+    "अतिथी पूर्वावलोकन तात्पुरते आहेत आणि अधिकृत नोंदी नाहीत."
   ]
 }

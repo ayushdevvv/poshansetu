@@ -5,6 +5,7 @@ import { Sync } from './components/Sync'
 import { Dictate, silence } from './components/Voice'
 import { DistrictLab } from './pages/DistrictLab'
 import DistrictIntelligenceTwin from './pages/DistrictIntelligenceTwin'
+import CentrePerformance from './pages/CentrePerformance'
 import { tr, LanguageTools, SpeechLanguageTools } from './lib/language'
 import { useEffect, useMemo, useState } from 'react'
 import {
@@ -39,7 +40,6 @@ import {
   DistrictData,
   ImportData,
   ModelReadiness,
-  TwinPage,
   UserAccess,
 } from './pages/AdminTools'
 import { useToast } from './components/Toast'
@@ -318,7 +318,7 @@ export default function Workspace({
   ) : panel === 'care' ? (
     care
   ) : panel === 'twin' ? (
-    <TwinPage centres={centres} />
+    <CentrePerformance centres={centres} actions={actions} referrals={referrals} />
   ) : panel === 'simulation' ? (
     <DistrictIntelligenceTwin />
   ) : panel === 'resources' ? (

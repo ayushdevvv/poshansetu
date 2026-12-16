@@ -1,0 +1,62 @@
+/* Digital MCP Card: aligned with the PoshanSetu workspace theme (same look as the twin, centre and action pages). */
+.mcp-page{--mcp-ink:#14263a;--mcp-muted:#5f7184;--mcp-line:#e3e9ea;--mcp-green:#08775a;font-size:14px;gap:12px;padding:8px 8px 20px;background:#f7f9fa}
+.mcp-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.mcp-top-copy small{color:#08775a;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:.06em}
+.mcp-top-copy h1{margin:2px 0 0;font-size:22px;color:#14263a;letter-spacing:-.01em}
+.mcp-top-copy p{margin:3px 0 0;color:#5f7184;font-size:13px}
+.mcp-top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.mcp-primary-btn,.mcp-secondary-btn,.mcp-cancel-btn{min-height:38px;border-radius:8px;padding:0 14px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:7px;cursor:pointer}
+.mcp-primary-btn{background:#08775a;border:1px solid #08775a;color:#fff}
+.mcp-primary-btn:hover:not(:disabled){background:#06654d}
+.mcp-primary-btn:disabled{opacity:.5;cursor:not-allowed}
+.mcp-secondary-btn,.mcp-cancel-btn{background:#fff;border:1px solid #dde4e6;color:#14263a}
+.mcp-secondary-btn:hover,.mcp-cancel-btn:hover{border-color:#08775a;color:#08775a}
+
+.mcp-stat-grid{gap:10px}
+.mcp-stat,.mcp-stat-primary{min-height:0;padding:12px 14px;border:1px solid #e3e9ea;border-radius:10px;background:#fff;box-shadow:none;display:grid;gap:2px}
+.mcp-stat-primary{border-top:3px solid #08775a}
+.mcp-stat .mcp-stat-icon,.mcp-stat>span:last-child{display:none}
+.mcp-stat small,.mcp-stat-primary small{font-size:12px;color:#5f7184}
+.mcp-stat strong,.mcp-stat-primary strong{font-size:24px;color:#14263a}
+.mcp-stat-primary strong{color:#08775a}
+
+.mcp-record-panel,.mcp-detail-panel,.mcp-capture-card,.mcp-fields-card,.mcp-stepbar{border:1px solid #e3e9ea;border-radius:10px;box-shadow:none;background:#fff}
+.mcp-record-panel{padding:14px}.mcp-detail-panel{padding:18px}.mcp-capture-card,.mcp-fields-card{padding:16px}
+.mcp-section-heading h2,.mcp-card-heading h3{font-size:16px;color:#14263a}
+.mcp-overline{font-size:10.5px;letter-spacing:.07em;color:#08775a}
+.mcp-record-count,.mcp-field-count{font-size:12px;padding:3px 9px;border-radius:6px;background:#e6f4ee;color:#08775a;font-weight:700}
+.mcp-filter-row{display:grid;gap:8px;margin:2px 0 10px}
+.mcp-filter-row input{height:36px;border:1px solid #dde4e6;border-radius:8px;padding:0 11px;font:inherit;font-size:13px}
+.mcp-filter-row input:focus,.mcp-input-field input:focus,.mcp-input-field textarea:focus{outline:2px solid #bfe3d6;border-color:#08775a}
+.mcp-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.mcp-tabs button{border:1px solid #dde4e6;background:#fff;border-radius:7px;padding:5px 11px;font:inherit;font-size:12px;cursor:pointer;color:#14263a}
+.mcp-tabs button.on{background:#e6f4ee;color:#08775a;border-color:#bfe3d6;font-weight:700}
+.mcp-no-match{color:#738494;text-align:center;padding:16px 0;margin:0}
+.mcp-record-row{padding:10px 11px;border-radius:9px}
+.mcp-record-row.active{border-color:#08775a;background:#f1faf6}
+.mcp-record-copy strong{font-size:14px}.mcp-record-copy small{font-size:12px}
+.mcp-record-avatar{width:36px;height:36px}
+.mcp-detail-top h2{font-size:20px}
+.mcp-detail-group h3{font-size:14px}.mcp-detail-fields p{font-size:14px}
+
+.mcp-stepbar{padding:10px 14px}
+.mcp-editor-heading h2{font-size:20px}.mcp-editor-heading p{font-size:13px}
+.mcp-upload-drop{min-height:220px;background:#f7f9fa;border-color:#b8d3ca}
+.mcp-image-preview{min-height:220px}
+.mcp-upload-actions button{height:38px;border-radius:8px;font-size:13px}
+.mcp-extract-btn{min-height:42px;border-radius:8px;background:#08775a;font-size:14px}
+.mcp-privacy-note{font-size:12px;padding:9px 11px;background:#f5f7f8;border-radius:8px}
+.mcp-language-help{display:block;margin-top:6px;font-size:12px;color:#97640c;background:#fdf1d8;padding:6px 9px;border-radius:7px}
+.mcp-input-field>span{font-size:13px}
+.mcp-input-field input{height:40px;font-size:14px;border-radius:8px}
+.mcp-input-field textarea{font-size:14px;border-radius:8px;min-height:74px}
+.mcp-field-group h4{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#08775a}
+.mcp-count-box{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.mcp-link-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid #bfe3d6;background:#fff;color:#08775a;border-radius:7px;padding:4px 9px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.mcp-link-btn:hover{background:#e6f4ee}
+.mcp-verification-box{border-radius:10px;background:#f1faf6;border-color:#cfe6dc;padding:13px}
+.mcp-save-row{position:sticky;bottom:0;z-index:3;background:#fff;border-top:1px solid #e3e9ea;margin:12px -16px -16px;padding:12px 16px;border-radius:0 0 10px 10px;justify-content:flex-end}
+
+.mcp-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#738494;font-size:12px;padding-top:4px}
+@media(max-width:700px){.mcp-top-actions{width:100%}.mcp-top-actions button{flex:1}.mcp-save-row{flex-wrap:wrap}}
+@media print{.mcp-top,.mcp-foot,.mcp-filter-row{display:none!important}}
