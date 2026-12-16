@@ -8,6 +8,7 @@ import time
 from io import BytesIO
 from uuid import uuid4
 
+from starlette.concurrency import run_in_threadpool
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -33,6 +34,8 @@ OCR_ATTEMPTS: dict[str, deque] = defaultdict(deque)
 OCR_WINDOW_SECONDS = 600
 OCR_REQUEST_LIMIT = 12
 MAX_IMAGE_BYTES = 8 * 1024 * 1024
+OCR_MAX_SIDE = 2600
+OCR_TIMEOUT_SECONDS = 170
 
 # The same 23 Indian language choices exposed by the app's speech input menu.
 # A language with an available Tesseract traineddata file uses its own model.
@@ -317,9 +320,20 @@ async def extract_mcp_card(
             }
             requested = ", ".join(names[c] for c in OCR_LANGUAGE_MAP[language])
             raise HTTPException(503, f"The requested OCR language pack is not installed: {requested}.")
-        text = pytesseract.image_to_string(picture, lang="+".join(preferred), config="--psm 6")
+        # Phone photos are often 12 MP or more; OCR accuracy does not improve past this size and it is much slower.
+        if max(picture.size) > OCR_MAX_SIDE:
+            picture.thumbnail((OCR_MAX_SIDE, OCR_MAX_SIDE))
+        # Tesseract is CPU-bound: run it in a worker thread so the API keeps answering other requests,
+        # and stop it just before the 3 minute client limit.
+        text = await run_in_threadpool(
+            pytesseract.image_to_string, picture, lang="+".join(preferred), config="--psm 6", timeout=OCR_TIMEOUT_SECONDS
+        )
     except HTTPException:
         raise
+    except RuntimeError as error:
+        if "timeout" in str(error).lower():
+            raise HTTPException(504, "Reading the card took too long. Try a clearer, smaller photo or enter the details manually.")
+        raise HTTPException(503, "Card extraction is temporarily unavailable. You can still enter the details manually.")
     except Exception:
         raise HTTPException(503, "Card extraction is temporarily unavailable. You can still enter the details manually.")
     return {

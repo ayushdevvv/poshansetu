@@ -491,7 +491,7 @@ async def voice_speak(payload: VoiceSpeakIn, request: Request):
 
     headers = {"api-subscription-key": settings.sarvam_api_key}
     try:
-        async with httpx.AsyncClient(timeout=httpx.Timeout(35.0, connect=8.0)) as client:
+        async with httpx.AsyncClient(timeout=httpx.Timeout(170.0, connect=15.0)) as client:
             if source != target:
                 translated = await client.post(
                     "https://api.sarvam.ai/translate",
@@ -572,7 +572,7 @@ async def voice_transcribe(
         "mode": "translate" if translate_to_english else "transcribe",
     }
     try:
-        async with httpx.AsyncClient(timeout=httpx.Timeout(40.0, connect=8.0)) as client:
+        async with httpx.AsyncClient(timeout=httpx.Timeout(170.0, connect=15.0)) as client:
             response = await client.post(
                 "https://api.sarvam.ai/speech-to-text",
                 headers=headers,

@@ -157,7 +157,7 @@ def test_guest_can_run_transient_ocr_without_login_or_centre(world, monkeypatch)
     monkeypatch.setattr(
         pytesseract,
         "image_to_string",
-        lambda picture, lang, config: "MCP Card No: MH-1042\nMother Name: Savita Patil\nHb: 10.4",
+        lambda picture, lang, config, timeout=None: "MCP Card No: MH-1042\nMother Name: Savita Patil\nHb: 10.4",
     )
     image = Image.new("RGB", (120, 80), "white")
     buffer = BytesIO()
@@ -204,7 +204,7 @@ def test_script_fallback_ocr_returns_explicit_review_mode(world, monkeypatch):
 
     OCR_ATTEMPTS.clear()
     monkeypatch.setattr(pytesseract, "get_languages", lambda config="": ["eng", "hin"])
-    monkeypatch.setattr(pytesseract, "image_to_string", lambda picture, lang, config: "मां का नाम: सावित्री")
+    monkeypatch.setattr(pytesseract, "image_to_string", lambda picture, lang, config, timeout=None: "मां का नाम: सावित्री")
     image = Image.new("RGB", (120, 80), "white")
     buffer = BytesIO()
     image.save(buffer, format="PNG")

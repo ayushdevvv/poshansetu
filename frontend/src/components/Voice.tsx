@@ -298,7 +298,7 @@ export function Dictate({
       const response = await fetch(`${API_BASE}/public/voice/transcribe`, {
         method: 'POST',
         body: form,
-        signal: AbortSignal.timeout(45000),
+        signal: AbortSignal.timeout(180_000),
       })
       const body = await response.json().catch(() => ({}))
       if (id !== generation.current) return

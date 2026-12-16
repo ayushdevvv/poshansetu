@@ -4,6 +4,8 @@ import { guestRole, guestRead, guestWrite, guestForecastBody, guestReady } from 
 export const API_BASE = (
   import.meta.env.VITE_API_URL || (location.port === '8000' ? '/api/v1' : 'http://localhost:8000/api/v1')
 ).replace(/\/$/, '')
+// Card OCR, simulations and large reads can take a couple of minutes, so every request gets 3 minutes.
+export const REQUEST_TIMEOUT_MS = 180_000
 export type ApiError = Error & { status?: number; code?: string; latest?: Record<string, unknown> }
 let token: string | null = null
 try {
@@ -85,10 +87,7 @@ async function network<T>(path: string, options: RequestInit = {}): Promise<T> {
     headers.set('Content-Type', 'application/json')
 
   const controller = new AbortController()
-  const timeoutId = window.setTimeout(
-    () => controller.abort(),
-    path.includes('simulation/run') ? 120_000 : 15000,
-  )
+  const timeoutId = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS)
   const forwardAbort = () => controller.abort(options.signal?.reason)
   if (options.signal) {
     if (options.signal.aborted) forwardAbort()
